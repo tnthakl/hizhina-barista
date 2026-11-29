@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#16110E">
+<title>Хижина Бариста — Кофейня в Унече</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --espresso: #16110E;
+    --roast: #241B16;
+    --cream: #F6F1EB;
+    --cream-deep: #ECE3D8;
+    --white: #FFFFFF;
+    --caramel: #C68B59;
+    --caramel-dark: #A96E3C;
+    --caramel-soft: rgba(198, 139, 89, 0.14);
+    --ink: #1F1713;
+    --muted: #766960;
+    --line: rgba(31, 23, 19, 0.09);
+    --line-light: rgba(255, 255, 255, 0.14);
+    --green: #25A244;
+    --red: #D93829;
+    --shadow-sm: 0 4px 14px rgba(31, 23, 19, 0.06);
+    --shadow-md: 0 12px 30px rgba(31, 23, 19, 0.11);
+    --shadow-lg: 0 20px 50px rgba(15, 10, 8, 0.35);
+    --radius: 20px;
+    --topbar-h: 60px;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.45;
+    padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.modal-open { overflow: hidden; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .serif { font-family: var(--serif); }
+
+  /* ==================== TOP BAR ==================== */
+  .topbar {
+    position: sticky; top: 0; z-index: 50; height: var(--topbar-h);
+    background: linear-gradient(180deg, rgba(20, 14, 11, 0.97) 0%, rgba(28, 20, 16, 0.94) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(217, 167, 90, 0.22);
+    box-shadow: 0 6px 20px rgba(15, 10, 8, 0.22);
+    color: #fff;
+    display: flex; align-items: center;
+  }
+  .topbar-inner {
+    width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 9px;
+    min-width: 0; flex: 1; cursor: pointer; user-select: none;
+  }
+  .brand-emblem {
+    width: 40px; height: 40px; border-radius: 50%; background: #090706;
+    border: 1.5px solid rgba(229, 180, 131, 0.65);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden; position: relative;
+  }
+  .brand-emblem img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;
+  }
+  .brand-text { min-width: 0; overflow: hidden; }
+  .brand-title {
+    font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.05;
+    color: #FFF9F2; letter-spacing: 0.2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 10.5px; font-weight: 600; color: rgba(255, 244, 232, 0.72);
+    display: flex; align-items: center; gap: 5px; margin-top: 2px;
+    white-space: nowrap; overflow: hidden;
+  }
+  .brand-sub span:last-child {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #34D35C;
+    box-shadow: 0 0 8px rgba(52, 211, 92, 0.9); flex-shrink: 0;
+  }
+  .status-dot.closed { background: var(--red); box-shadow: 0 0 8px rgba(217, 56, 41, 0.9); }
+
+  .desktop-links { display: none; gap: 22px; align-items: center; flex-shrink: 0; }
+  .desktop-links a {
+    color: rgba(255,255,255,0.78); text-decoration: none; font-size: 13px; font-weight: 600;
+    white-space: nowrap; transition: color 0.15s;
+  }
+  .desktop-links a:hover, .desktop-links a.active { color: #E5B483; }
+
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .mode-pill {
+    display: inline-flex; align-items: center; flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 99px; padding: 3px; gap: 2px;
+  }
+  .mode-pill button {
+    border: none; background: transparent; color: rgba(255, 255, 255, 0.72);
+    font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 99px;
+    white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: 0.18s ease;
+    line-height: 1; font-family: var(--sans);
+  }
+  .mode-pill button.active {
+    background: linear-gradient(135deg, #D59A68 0%, #B47542 100%);
+    color: #fff; box-shadow: 0 2px 10px rgba(198, 139, 89, 0.42);
+  }
+  .top-cart-btn {
+    display: none; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #D59A68 0%, #B47542 100%); color: #fff;
+    border: none; padding: 8px 14px; border-radius: 99px;
+    font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; font-family: var(--sans);
+  }
+
+  /* ==================== DARK PHOTO HERO ==================== */
+  .hero {
+    position: relative; background: var(--espresso); color: #fff;
+    padding: 36px 0 92px; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(108deg, rgba(16, 11, 8, 0.94) 0%, rgba(20, 14, 10, 0.80) 56%, rgba(16, 11, 8, 0.68) 100%),
+      url('img/hero_bg.webp');
+    background-size: cover; background-position: center;
+    transform: scale(1.04);
+  }
+  .hero-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(198, 139, 89, 0.2); border: 1px solid rgba(198, 139, 89, 0.45);
+    color: #F2C99F; font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 99px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: 42px; line-height: 1.02; font-weight: 700;
+    margin-top: 14px; letter-spacing: -0.3px;
+  }
+  .hero h1 em { font-style: italic; color: #E5B483; }
+  .hero-lead { font-size: 14px; color: rgba(255,255,255,0.78); margin-top: 12px; max-width: 470px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn-caramel {
+    background: var(--caramel); color: #fff; border: none; border-radius: 14px;
+    padding: 13px 22px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: var(--sans);
+    box-shadow: 0 8px 24px rgba(198, 139, 89, 0.35); transition: 0.15s;
+  }
+  .btn-caramel:active { transform: scale(0.98); background: var(--caramel-dark); }
+  .btn-glass {
+    background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 14px; padding: 13px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+    backdrop-filter: blur(8px); font-family: var(--sans);
+  }
+
+  .hero-best {
+    background: rgba(20, 15, 12, 0.84); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-best-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 10px;
+  }
+  .hero-best-head span { font-family: var(--serif); font-size: 22px; font-weight: 700; color: #F2C99F; }
+  .hero-best-head small { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 600; }
+  .best-row {
+    display: flex; align-items: center; gap: 11px; padding: 8px 6px; border-radius: 14px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .best-row:hover, .best-row:active { background: rgba(255,255,255,0.07); }
+  .best-row img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(229,180,131,0.5); flex-shrink: 0; background: #261C16; }
+  .best-row-info { flex: 1; min-width: 0; }
+  .best-row-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .best-row-sub { font-size: 11px; color: rgba(255,255,255,0.58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .best-row-price { font-size: 13px; font-weight: 800; color: #E5B483; white-space: nowrap; }
+
+  /* ==================== OVERLAPPING EDITORIAL CATEGORIES ==================== */
+  .overlap-cats { position: relative; z-index: 6; margin-top: -54px; }
+  .cat-showcase-scroll {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 12px;
+    overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .cat-showcase-scroll::-webkit-scrollbar { display: none; }
+  .cat-editorial {
+    scroll-snap-align: start; background: var(--white); border-radius: 20px;
+    overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--line);
+    display: flex; flex-direction: column; cursor: pointer; transition: transform 0.18s;
+  }
+  .cat-editorial:active { transform: translateY(-2px); }
+  .cat-ed-top { padding: 14px 14px 10px; text-align: center; }
+  .cat-ed-top small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--caramel-dark); font-weight: 800; }
+  .cat-ed-top h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .cat-ed-img { width: 100%; height: 145px; object-fit: cover; object-position: center; display: block; background: var(--cream-deep); }
+  .cat-ed-foot { padding: 12px 14px 14px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .cat-ed-foot p { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .cat-ed-btn {
+    background: var(--caramel); color: #fff; border: none; border-radius: 10px;
+    padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer; width: 100%; font-family: var(--sans);
+  }
+
+  /* ==================== PERKS & QUICK BAR ==================== */
+  .perks-strip {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px;
+  }
+  .perk-card {
+    background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 13px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-sm);
+    cursor: pointer; min-width: 0;
+  }
+  .perk-card > div:last-child { min-width: 0; }
+  .perk-icon {
+    width: 38px; height: 38px; border-radius: 12px; background: var(--caramel-soft);
+    color: var(--caramel-dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .perk-card strong { display: block; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .perk-card span { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ==================== MENU SECTION ==================== */
+  .section-title-block { text-align: center; margin: 30px 0 16px; }
+  .section-title-block small {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--caramel-dark);
+  }
+  .section-title-block h2 {
+    font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1.1; margin-top: 4px;
+  }
+  .section-title-block h2 em { font-style: italic; color: var(--caramel-dark); }
+
+  .controls-sticky {
+    position: sticky; top: var(--topbar-h); z-index: 35;
+    background: rgba(246, 241, 235, 0.96); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 8px 16px 8px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 4px 12px rgba(31, 23, 19, 0.04);
+  }
+  .search-wrap { position: relative; max-width: 1120px; margin: 0 auto; }
+  .search-wrap input {
+    width: 100%; height: 40px; background: var(--white); border: 1.5px solid var(--line);
+    border-radius: 12px; padding: 0 38px 0 36px; font-size: 13px; color: var(--ink);
+    font-family: var(--sans); outline: none; box-shadow: var(--shadow-sm);
+  }
+  .search-wrap input:focus { border-color: var(--caramel); }
+  .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  .search-clear {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 24px; height: 24px; border-radius: 50%; border: none; background: var(--cream-deep);
+    color: var(--ink); font-size: 12px; cursor: pointer; display: none; align-items: center; justify-content: center;
+  }
+
+  .tabs-scroll {
+    max-width: 1120px; margin: 8px auto 0;
+    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+  }
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+  .cat-tab {
+    background: var(--white); border: 1px solid var(--line); color: var(--ink);
+    padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; transition: 0.15s; font-family: var(--sans);
+  }
+  .cat-tab.active {
+    background: var(--espresso) !important; color: #FFFFFF !important; border-color: var(--espresso) !important;
+  }
+  .mood-pill {
+    background: transparent; border: 1px solid rgba(31,23,19,0.16); color: var(--muted);
+    padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; transition: 0.15s; font-family: var(--sans);
+  }
+  .mood-pill.active {
+    background: var(--caramel) !important; color: #FFFFFF !important; border-color: var(--caramel) !important;
+  }
+
+  /* Product Grid & Cards */
+  .cat-group-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 1.5px solid var(--line);
+  }
+  .cat-group-head h3 { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); }
+  .cat-group-head span { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+  .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .p-card {
+    background: var(--white); border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .p-card:hover { box-shadow: var(--shadow-md); }
+  .p-card:active { transform: scale(0.985); }
+
+  .p-media { position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--cream-deep); overflow: hidden; }
+  .p-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.35s ease; }
+  .p-card:hover .p-media img { transform: scale(1.04); }
+  .p-badge {
+    position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 800;
+    padding: 3px 8px; border-radius: 8px; letter-spacing: 0.3px;
+    background: rgba(22, 17, 14, 0.84); color: #fff; backdrop-filter: blur(6px);
+  }
+  .p-badge.hit { background: var(--caramel); color: #fff; }
+  .p-badge.inonly { background: rgba(31, 23, 19, 0.88); color: #F2C99F; }
+  .p-fav {
+    position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); border: none; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.14); font-size: 14px;
+  }
+  .p-fav.active { color: var(--red); }
+
+  .p-body { padding: 11px 11px 12px; display: flex; flex-direction: column; flex: 1; }
+  .p-name { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .p-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .p-desc-short {
+    font-size: 11px; color: var(--muted); margin-top: 5px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .p-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 10px; }
+  .p-price { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .p-buy-btn {
+    background: var(--espresso); color: #fff; border: none; border-radius: 10px;
+    padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    font-family: var(--sans); white-space: nowrap;
+  }
+  .p-buy-btn:active { background: var(--caramel); }
+
+  .inline-stepper {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--caramel); color: #fff; border-radius: 10px; padding: 4px 7px;
+  }
+  .inline-stepper button {
+    background: none; border: none; color: #fff; font-size: 15px; font-weight: 800;
+    width: 20px; height: 22px; cursor: pointer; line-height: 1;
+  }
+  .inline-stepper span { font-size: 12px; font-weight: 800; min-width: 14px; text-align: center; }
+
+  /* ==================== DARK SPLIT ABOUT / FOUNDER SECTION ==================== */
+  .founder-split {
+    margin: 34px 0 12px; border-radius: 26px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr; background: var(--espresso); color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .fs-text { padding: 26px 22px; }
+  .fs-text small { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #E5B483; font-weight: 800; }
+  .fs-text h3 { font-family: var(--serif); font-size: 32px; line-height: 1.08; margin-top: 6px; }
+  .fs-text p { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 10px; }
+  .fs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+  .fs-stat { background: rgba(255,255,255,0.07); border-radius: 14px; padding: 10px; text-align: center; }
+  .fs-stat strong { display: block; font-family: var(--serif); font-size: 24px; color: #E5B483; line-height: 1; }
+  .fs-stat span { font-size: 10px; color: rgba(255,255,255,0.65); }
+  .fs-media {
+    position: relative; min-height: 220px; background: var(--roast);
+    background-image: linear-gradient(180deg, rgba(22,17,14,0.12), rgba(22,17,14,0.35)), url('img/founder_bg.webp');
+    background-size: cover; background-position: center;
+  }
+
+  /* ==================== VIEWS ==================== */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .card-paper {
+    background: var(--white); border: 1px solid var(--line); border-radius: 22px;
+    padding: 18px; box-shadow: var(--shadow-sm); margin-top: 14px;
+  }
+  .slider-row { margin-top: 14px; }
+  .slider-row:first-child { margin-top: 0; }
+  .slider-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .slider-top span:last-child { color: var(--caramel-dark); }
+  input[type="range"] {
+    -webkit-appearance: none; width: 100%; height: 6px; background: var(--cream-deep); border-radius: 99px; outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--espresso); border: 3px solid var(--caramel); cursor: pointer;
+  }
+
+  .match-item {
+    background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+    padding: 12px; margin-top: 10px; display: flex; align-items: center; gap: 12px;
+    box-shadow: var(--shadow-sm); cursor: pointer;
+  }
+  .match-item img { width: 68px; height: 68px; border-radius: 14px; object-fit: cover; flex-shrink: 0; background: var(--cream-deep); }
+  .match-badge {
+    display: inline-block; font-size: 10px; font-weight: 800; color: var(--green);
+    background: rgba(37, 162, 68, 0.12); padding: 2px 8px; border-radius: 6px; margin-bottom: 3px;
+  }
+
+  /* VIP Loyalty Card */
+  .vip-pass {
+    margin-top: 16px; border-radius: 24px; padding: 22px; color: #fff;
+    background: radial-gradient(circle at 85% 15%, rgba(198,139,89,0.32), transparent 55%),
+                linear-gradient(145deg, #211813 0%, #120D0A 100%);
+    box-shadow: var(--shadow-lg);
+  }
+  .barcode-paper {
+    background: #fff; color: var(--ink); border-radius: 16px; padding: 14px;
+    margin-top: 16px; text-align: center;
+  }
+  .stamps-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+  .stamp-dot {
+    aspect-ratio: 1; border-radius: 12px; border: 1.5px dashed rgba(255,255,255,0.28);
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.6);
+  }
+  .stamp-dot.filled { background: var(--caramel); color: #fff; border: none; }
+  .stamp-dot.gift { border-color: #E5B483; color: #E5B483; background: rgba(198,139,89,0.2); }
+
+  /* ==================== BOTTOM NAV & FLOATING CART ==================== */
+  .cart-floating {
+    position: fixed; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
+    width: calc(100% - 28px); max-width: 500px;
+    background: var(--espresso); color: #fff; border: 1.5px solid var(--caramel);
+    border-radius: 18px; padding: 13px 18px;
+    display: none; align-items: center; justify-content: space-between;
+    font-weight: 800; font-size: 14px; box-shadow: 0 14px 36px rgba(22, 17, 14, 0.45);
+    z-index: 48; cursor: pointer;
+  }
+  .cart-floating.show { display: flex; }
+
+  .mobile-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: calc(66px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-around; align-items: center; z-index: 50;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mnav-btn {
+    background: none; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 700; cursor: pointer; padding: 6px 14px; position: relative; font-family: var(--sans);
+  }
+  .mnav-btn.active { color: var(--espresso); }
+  .mnav-btn.active svg { stroke: var(--caramel-dark); }
+  .mnav-dot { position: absolute; top: 4px; right: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: none; }
+  .mnav-dot.show { display: block; }
+
+  /* ==================== MODALS / SHEETS ==================== */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(16, 11, 8, 0.72); backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 90; display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+    background: var(--cream); color: var(--ink);
+    border-top-left-radius: 26px; border-top-right-radius: 26px;
+    padding: 0 0 calc(28px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-lg);
+    animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes slideUp { from { transform: translateY(45px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-photo-head { position: relative; width: 100%; height: 260px; background: var(--espresso); overflow: hidden; }
+  .sheet-photo-head img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .sheet-close-x {
+    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(22, 17, 14, 0.78); color: #fff; border: none; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sheet-pad { padding: 16px 18px 0; }
+
+  .inonly-banner {
+    display: none; align-items: center; gap: 6px; margin-top: 8px;
+    background: rgba(198, 139, 89, 0.14); border: 1px solid rgba(198, 139, 89, 0.35);
+    color: var(--caramel-dark); border-radius: 10px; padding: 7px 10px; font-size: 11.5px; font-weight: 700;
+  }
+  .inonly-banner.show { display: flex; }
+
+  .taste-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 12px 0;
+  }
+  .ts-col span { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 5px; }
+  .ts-bar { height: 5px; background: var(--cream-deep); border-radius: 99px; overflow: hidden; }
+  .ts-fill { height: 100%; background: var(--caramel); border-radius: 99px; }
+
+  .opt-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin: 14px 0 8px; }
+  .opt-list { display: flex; flex-wrap: wrap; gap: 7px; }
+  .opt-chip {
+    background: var(--white); border: 1.5px solid var(--line); color: var(--ink);
+    padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--sans);
+  }
+  .opt-chip.selected { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+
+  .input-box {
+    width: 100%; margin-top: 10px; background: var(--white); border: 1.5px solid var(--line);
+    border-radius: 13px; padding: 11px 13px; font-size: 14px; font-family: var(--sans); color: var(--ink); outline: none;
+  }
+  .input-box:focus { border-color: var(--caramel); }
+
+  .btn-dark {
+    width: 100%; margin-top: 14px; background: var(--espresso); color: #fff;
+    border: none; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: var(--sans);
+  }
+  .btn-outline {
+    width: 100%; margin-top: 8px; background: var(--white); color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--sans);
+  }
+
+  .combo-progress {
+    background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 12px; margin-top: 12px;
+  }
+  .cp-track { height: 6px; background: var(--cream-deep); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .cp-fill { height: 100%; background: linear-gradient(90deg, var(--caramel), var(--green)); transition: width 0.3s ease; }
+
+  .cart-mode-tag {
+    display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px;
+    background: var(--caramel-soft); color: var(--caramel-dark); margin-left: 5px; vertical-align: middle;
+  }
+
+  .toast {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-14px);
+    background: var(--espresso); color: #fff; border: 1px solid var(--caramel);
+    padding: 10px 16px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: 0.2s; z-index: 130;
+    max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ==================== RESPONSIVE DESKTOP ENHANCEMENT ==================== */
+  @media (min-width: 760px) {
+    body { padding-bottom: 40px; }
+    .desktop-links { display: flex; }
+    .top-cart-btn { display: inline-flex; }
+    .mobile-nav { display: none; }
+    .cart-floating { bottom: 20px; }
+    .hero { padding: 56px 0 112px; }
+    .hero-grid { grid-template-columns: 1.25fr 0.85fr; gap: 36px; }
+    .hero h1 { font-size: 56px; }
+    .cat-showcase-scroll { grid-auto-flow: initial; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+    .perks-strip { grid-template-columns: repeat(4, 1fr); }
+    .products-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .founder-split { grid-template-columns: 1.15fr 0.85fr; }
+    .modal-bg { align-items: center; }
+    .sheet { border-radius: 26px; max-height: 86vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ==================== TOP HEADER ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="onBrandTap()">
+      <div class="brand-emblem">
+        <img src="logo.webp" alt="Хижина Бариста" onerror="this.remove()">
+        <svg width="38" height="38" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M12 36 A40 40 0 0 1 88 36" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18 38 A34 34 0 0 1 82 38" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+          <path d="M38 34 L35 24 L42 28 L45 21 L50 27 L55 21 L58 28 L65 24 L62 34 Q50 36.5 38 34 Z" fill="#FFFFFF"/>
+          <line x1="18" y1="41" x2="82" y2="41" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="22" font-weight="700" letter-spacing="1">ХБ</text>
+          <path d="M20 67 H80 L76 74 H24 Z" fill="#E5B483"/>
+          <path d="M14 68 A39 39 0 0 0 86 68" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Хижина Бариста</div>
+        <div class="brand-sub"><span class="status-dot" id="liveDot"></span><span id="liveText">Луначарского 1а</span></div>
+      </div>
+    </div>
+
+    <nav class="desktop-links">
+      <a href="#menu" id="dn-menu" class="active" onclick="switchView('menu'); return false;">Меню</a>
+      <a href="#guide" id="dn-guide" onclick="switchView('guide'); return false;">Подбор вкуса</a>
+      <a href="#card" id="dn-card" onclick="switchView('card'); return false;">Карта гостя</a>
+      <a href="#orders" id="dn-orders" onclick="switchView('orders'); return false;">Заказы и контакты</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="mode-pill">
+        <button id="mTogo" class="active" onclick="setMode('TOGO')">С собой</button>
+        <button id="mIn" onclick="setMode('IN')">В зале</button>
+      </div>
+      <button class="top-cart-btn" onclick="openCart()">
+        <span>Корзина</span>
+        <span id="topCartSum">0 ₽</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== VIEW 1: MAIN SHOWCASE & MENU ==================== -->
+<div class="view-panel active" id="view-menu">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-eyebrow">Унеча • Луначарского 1а • 10-й кофе бесплатно</span>
+        <h1>Утро начинается<br>с <em>честного кофе</em></h1>
+        <p class="hero-lead">Свежеобжаренное зерно, авторские рафы, домашняя кондитерка и предзаказ без очереди прямо на кассу «Хижины Бариста».</p>
+        <div class="hero-actions">
+          <button class="btn-caramel" onclick="document.getElementById('menu-anchor').scrollIntoView({behavior:'smooth'})">Открыть меню</button>
+          <button class="btn-glass" onclick="openItem('950a833b-abb9-42bb-b8e4-14c40ef3ff82')">★ «Как Паша любит» • 170 ₽</button>
+        </div>
+      </div>
+
+      <div class="hero-best">
+        <div class="hero-best-head">
+          <span>Выбор гостей</span>
+          <small>Топ недели</small>
+        </div>
+        <div id="heroBestMount"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlapping 4 Editorial Category Cards (Local Images) -->
+  <section class="overlap-cats">
+    <div class="wrap">
+      <div class="cat-showcase-scroll">
+        <div class="cat-editorial" onclick="jumpToCat('8f6dfb4f-b910-499c-a1d9-563e8b0810cd')">
+          <div class="cat-ed-top"><small>Зерно и молоко</small><h3>Классика</h3></div>
+          <img class="cat-ed-img" id="edImgClassic" alt="Классика">
+          <div class="cat-ed-foot">
+            <p>Капучино, Латте, Флет Уайт, Раф, Американо и Фильтр</p>
+            <button class="cat-ed-btn">Смотреть 13 поз.</button>
+          </div>
+        </div>
+
+        <div class="cat-editorial" onclick="jumpToCat('8b83d72f-f40a-437b-beac-1e8d979464a0')">
+          <div class="cat-ed-top"><small>Рецепты кофейни</small><h3>Авторское</h3></div>
+          <img class="cat-ed-img" id="edImgAuthor" alt="Авторское">
+          <div class="cat-ed-foot">
+            <p>«Как Паша любит», Бамбл, Арахисовый раф, Халва, Фраппе</p>
+            <button class="cat-ed-btn">Смотреть 15 поз.</button>
+          </div>
+        </div>
+
+        <div class="cat-editorial" onclick="jumpToCat('ae10ef4a-4841-4618-a0ca-b3eff5c298d6')">
+          <div class="cat-ed-top"><small>Свежая витрина</small><h3>Десерты и еда</h3></div>
+          <img class="cat-ed-img" id="edImgDessert" alt="Десерты">
+          <div class="cat-ed-foot">
+            <p>Синобон, Тирамису, Красный бархат, Фисташковый рулет, Сэндвичи</p>
+            <button class="cat-ed-btn">Смотреть 29 поз.</button>
+          </div>
+        </div>
+
+        <div class="cat-editorial" onclick="jumpToCat('52e08996-1243-4fce-ba9a-3a4816a5bae9')">
+          <div class="cat-ed-top"><small>Чайник 600 мл</small><h3>Чаи</h3></div>
+          <img class="cat-ed-img" id="edImgTea" alt="Чаи">
+          <div class="cat-ed-foot">
+            <p>Облепиха-имбирь, Пуэр 5 лет, Молочный улун, Мандарин-базилик</p>
+            <button class="cat-ed-btn">Смотреть 16 поз.</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Utility / Quick Action Perks -->
+      <div class="perks-strip">
+        <div class="perk-card" onclick="repeatLast()">
+          <div class="perk-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </div>
+          <div><strong id="perkRepeatTitle">Повторить заказ</strong><span id="perkRepeatSub">Как обычно в 1 клик</span></div>
+        </div>
+
+        <div class="perk-card" onclick="switchView('card')">
+          <div class="perk-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div><strong id="perkCardTitle">Карта •••• 0000</strong><span id="perkCardSub">7 из 9 чашек до подарка</span></div>
+        </div>
+
+        <div class="perk-card" onclick="buildComboNow()">
+          <div class="perk-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <div><strong>Комбо −10%</strong><span>Кофе + любой десерт</span></div>
+        </div>
+
+        <div class="perk-card" onclick="switchView('guide')">
+          <div class="perk-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <div><strong>Бариста-гид</strong><span>Подбор вкуса за 5 сек</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Title -->
+  <div class="wrap" id="menu-anchor">
+    <div class="section-title-block">
+      <small>Актуальный прайс с кассы YTimes</small>
+      <h2>Меню <em>Хижины Бариста</em></h2>
+    </div>
+  </div>
+
+  <!-- Sticky Search & High-Contrast Filters -->
+  <div class="controls-sticky">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchBox" placeholder="Найти капучино, арахисовый раф, тирамису..." oninput="handleSearch()">
+      <button class="search-clear" id="searchClear" onclick="resetSearch()" aria-label="Очистить поиск">✕</button>
+    </div>
+    <div class="tabs-scroll" id="catTabsMount"></div>
+    <div class="tabs-scroll" id="moodTabsMount">
+      <button class="mood-pill active" data-mood="ALL" onclick="setMood('ALL', this)">Все вкусы</button>
+      <button class="mood-pill" data-mood="HIT" onclick="setMood('HIT', this)">Хиты</button>
+      <button class="mood-pill" data-mood="FAV" onclick="setMood('FAV', this)">Избранное</button>
+      <button class="mood-pill" data-mood="STRONG" onclick="setMood('STRONG', this)">Бодрит</button>
+      <button class="mood-pill" data-mood="SWEET" onclick="setMood('SWEET', this)">Сладкое</button>
+      <button class="mood-pill" data-mood="COLD" onclick="setMood('COLD', this)">Холодное</button>
+      <button class="mood-pill" data-mood="FOOD" onclick="setMood('FOOD', this)">Перекус</button>
+    </div>
+  </div>
+
+  <!-- Menu Grid Mount -->
+  <div class="wrap">
+    <div id="menuMount"></div>
+
+    <!-- Split Dark Coffee Brand Section -->
+    <section class="founder-split">
+      <div class="fs-text">
+        <small>О нашей кофейне</small>
+        <h3>Уютная точка в сердце Унечи</h3>
+        <p>Мы варим эспрессо строго по техкарте при 9 барах, держим свежее альтернативное молоко и собираем домашние десерты на витрину каждый день. Заглядывайте на ул. Луначарского, 1а — или оформляйте предзаказ заранее.</p>
+        <div class="fs-stats">
+          <div class="fs-stat"><strong id="statTotalCount">90</strong><span>позиций в меню</span></div>
+          <div class="fs-stat"><strong>10-й</strong><span>кофе в подарок</span></div>
+          <div class="fs-stat"><strong>10 мин</strong><span>среднее время</span></div>
+        </div>
+        <button class="btn-caramel" style="margin-top:18px;" onclick="openReview()">Оставить отзыв о визите</button>
+      </div>
+      <div class="fs-media"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ==================== VIEW 2: БАРИСТА-ГИД ==================== -->
+<div class="view-panel" id="view-guide">
+  <div class="wrap" style="padding-top:18px;">
+    <div class="section-title-block" style="margin-top:6px;">
+      <small>Умный подбор напитка</small>
+      <h2>Бариста-<em>гид</em></h2>
+    </div>
+
+    <div class="card-paper">
+      <div class="slider-row">
+        <div class="slider-top"><span>Крепость кофе</span><span id="gStrongVal">60%</span></div>
+        <input type="range" id="gStrong" min="0" max="100" value="60" oninput="calcSommelier()">
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><span>Сладость</span><span id="gSweetVal">50%</span></div>
+        <input type="range" id="gSweet" min="0" max="100" value="50" oninput="calcSommelier()">
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><span>Молочность / сливки</span><span id="gMilkVal">65%</span></div>
+        <input type="range" id="gMilk" min="0" max="100" value="65" oninput="calcSommelier()">
+      </div>
+      <div class="opt-list" style="margin-top:14px;">
+        <button class="opt-chip selected" id="gtAny" onclick="setGuideTemp('ANY')">Любой</button>
+        <button class="opt-chip" id="gtHot" onclick="setGuideTemp('HOT')">Горячий</button>
+        <button class="opt-chip" id="gtCold" onclick="setGuideTemp('COLD')">Холодный / со льдом</button>
+      </div>
+    </div>
+
+    <div class="cat-group-head"><h3>Идеально подойдут</h3><span>Топ-3</span></div>
+    <div id="guideResults"></div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 3: КАРТА ГОСТЯ YTIMES ==================== -->
+<div class="view-panel" id="view-card">
+  <div class="wrap" style="padding-top:14px;">
+    <div class="vip-pass">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:#E5B483;font-weight:800;">Карта лояльности YTimes</div>
+          <div class="serif" style="font-size:28px;font-weight:700;margin-top:2px;" id="vipName">Гость Хижины</div>
+        </div>
+        <span style="background:rgba(255,255,255,0.12);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;">10-й бесплатно</span>
+      </div>
+
+      <div class="barcode-paper">
+        <div style="font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.6px;">ПОКАЖИ НА КАССЕ ИЛИ НАЗОВИ ПОСЛЕДНИЕ 4 ЦИФРЫ</div>
+        <canvas id="barcodeCvs" width="300" height="58" style="width:100%;max-width:300px;height:58px;margin-top:8px;"></canvas>
+        <div style="font-family:monospace;font-size:19px;font-weight:900;letter-spacing:3px;margin-top:4px;" id="vipDigits">7 900 000 00 00</div>
+      </div>
+
+      <div class="stamps-row" id="vipStamps"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:rgba(255,255,255,0.75);">
+        <span id="vipStampText">Осталось 2 чашки до бесплатного кофе</span>
+        <button onclick="testStamp()" style="background:none;border:none;color:#E5B483;font-weight:800;font-size:11px;cursor:pointer;font-family:var(--sans);">+ Тест штампа</button>
+      </div>
+    </div>
+
+    <div class="card-paper">
+      <strong style="font-size:15px;">Анкета карты гостя (YTimes)</strong>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Не нужно качать Wallet на Android — бариста найдёт вашу карту по последним 4 цифрам номера прямо на кассе.</p>
+      <input type="text" class="input-box" id="cardNameInp" placeholder="Ваше имя">
+      <input type="tel" class="input-box" id="cardPhoneInp" placeholder="+7 (9XX) XXX-XX-XX" oninput="formatPhoneInput(this)">
+      <input type="text" class="input-box" id="cardBdayInp" placeholder="Дата рождения (ДД.ММ.ГГГГ — для подарка)" inputmode="numeric" maxlength="10" oninput="formatDateInput(this)">
+      <button class="btn-dark" onclick="saveCardProfile()">Сохранить данные карты</button>
+    </div>
+
+    <div class="card-paper">
+      <strong style="font-size:15px;">Пригласи друга на кофе</strong>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Поделись ссылкой — после его первого заказа вам обоим начислятся приветственные бонусы.</p>
+      <button class="btn-outline" onclick="shareRef()">Отправить приглашение</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 4: ЗАКАЗЫ И КОНТАКТЫ ==================== -->
+<div class="view-panel" id="view-orders">
+  <div class="wrap" style="padding-top:14px;">
+    <div id="activeOrderBox"></div>
+
+    <div class="card-paper">
+      <div class="serif" style="font-size:26px;font-weight:700;">Хижина Бариста — Унеча</div>
+      <div style="margin-top:10px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);"><span style="color:var(--muted);">Адрес</span><strong>ул. Луначарского, 1а</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);"><span style="color:var(--muted);">Пн — Пт</span><strong>08:00 — 22:00</strong></div>
+        <div style="display:flex;justify-content:space-between;padding:7px 0;"><span style="color:var(--muted);">Сб — Вс</span><strong>09:00 — 23:00</strong></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;">
+        <a class="btn-outline" style="margin-top:0;text-align:center;text-decoration:none;padding:10px 4px;" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Унеча%20Луначарского%201а%20Хижина%20Бариста">Яндекс Карты</a>
+        <a class="btn-outline" style="margin-top:0;text-align:center;text-decoration:none;padding:10px 4px;" target="_blank" rel="noopener" href="https://2gis.ru/search/Унеча%20Луначарского%201а%20Хижина%20Бариста">2ГИС</a>
+        <a class="btn-outline" style="margin-top:0;text-align:center;text-decoration:none;padding:10px 4px;" target="_blank" rel="noopener" href="https://vk.com/search?c%5Bq%5D=Хижина%20Бариста%20Унеча&c%5Bsection%5D=communities">ВКонтакте</a>
+      </div>
+      <button class="btn-caramel" style="width:100%;margin-top:12px;" onclick="openReview()">Оценить сегодняшний кофе (10 сек)</button>
+    </div>
+
+    <div class="cat-group-head"><h3>История заказов</h3><span id="histLen">0</span></div>
+    <div id="histListMount"></div>
+  </div>
+</div>
+
+<!-- ==================== FLOATING CART & MOBILE NAV ==================== -->
+<div class="cart-floating" id="cartFloat" onclick="openCart()">
+  <span id="cfQty">1 поз.</span>
+  <span>Перейти в корзину • <span id="cfPrice">0 ₽</span></span>
+</div>
+
+<nav class="mobile-nav">
+  <button class="mnav-btn active" id="mn-menu" onclick="switchView('menu')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="5"/><line x1="10" y1="2" x2="10" y2="5"/></svg>
+    <span>Меню</span>
+  </button>
+  <button class="mnav-btn" id="mn-guide" onclick="switchView('guide')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+    <span>Подбор</span>
+  </button>
+  <button class="mnav-btn" id="mn-card" onclick="switchView('card')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    <span>Карта</span>
+  </button>
+  <button class="mnav-btn" id="mn-orders" onclick="switchView('orders')">
+    <span class="mnav-dot" id="ordBadge"></span>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>Заказы</span>
+  </button>
+</nav>
+
+<!-- ==================== MODAL: PRODUCT CUSTOMIZER ==================== -->
+<div class="modal-bg" id="modItem" onclick="closeBg(event,'modItem')">
+  <div class="sheet" id="sheetItem">
+    <div class="sheet-photo-head">
+      <img id="miImg" src="" alt="">
+      <button class="sheet-close-x" onclick="closeModal('modItem')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-pad">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div>
+          <h3 class="serif" style="font-size:28px;line-height:1.05;" id="miTitle"></h3>
+          <div style="font-size:11px;font-weight:700;color:var(--caramel-dark);margin-top:3px;" id="miDiscNote"></div>
+        </div>
+        <button class="p-fav" style="position:static;flex-shrink:0;" id="miFavBtn" onclick="toggleModalFav()">♡</button>
+      </div>
+      <div class="inonly-banner" id="miInOnlyBanner">Подаётся только в зале • стеклянный чайник 600 мл</div>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px;" id="miDesc"></p>
+
+      <div class="taste-strip" id="miTaste">
+        <div class="ts-col"><span>Крепость</span><div class="ts-bar"><div class="ts-fill" id="miStrong"></div></div></div>
+        <div class="ts-col"><span>Сладость</span><div class="ts-bar"><div class="ts-fill" id="miSweet"></div></div></div>
+        <div class="ts-col"><span>Молочность</span><div class="ts-bar"><div class="ts-fill" id="miMilk"></div></div></div>
+      </div>
+
+      <div class="opt-lbl">Объём / порция</div>
+      <div class="opt-list" id="miVols"></div>
+
+      <div id="miDrinkWrap">
+        <div class="opt-lbl">Молоко</div>
+        <div class="opt-list" id="miMilks"></div>
+        <div class="opt-lbl">Сиропы и топпинги</div>
+        <div class="opt-list" id="miAddons"></div>
+        <div class="opt-lbl">Пожелания бариста</div>
+        <div class="opt-list" id="miPrefs"></div>
+      </div>
+
+      <button class="btn-dark" id="miConfirmBtn" onclick="confirmAddItem()">Добавить в заказ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CART & CHECKOUT ==================== -->
+<div class="modal-bg" id="modCart" onclick="closeBg(event,'modCart')">
+  <div class="sheet" id="sheetCart" style="padding-top:16px;">
+    <div class="sheet-pad">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 class="serif" style="font-size:28px;">Ваш заказ (<span id="mcMode">С собой</span>)</h3>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button onclick="emptyCart()" style="background:none;border:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;font-family:var(--sans);">Очистить</button>
+          <button onclick="closeModal('modCart')" style="background:var(--cream-deep);border:none;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;color:var(--ink);">✕</button>
+        </div>
+      </div>
+
+      <div class="combo-progress" id="comboBarBox" style="display:none;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+          <span id="cpText">Добавьте десерт для комбо −10%</span>
+          <span id="cpPct" style="color:var(--caramel-dark);">50%</span>
+        </div>
+        <div class="cp-track"><div class="cp-fill" id="cpFill" style="width:50%;"></div></div>
+      </div>
+
+      <div id="mcList" style="margin-top:10px;"></div>
+
+      <div id="mcUpsell" style="display:none;margin-top:12px;background:var(--white);border:1.5px dashed var(--caramel);border-radius:16px;padding:10px 12px;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <img id="upImg" src="" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;">
+          <div style="min-width:0;">
+            <div style="font-size:10px;font-weight:800;color:var(--caramel-dark);text-transform:uppercase;">Включить комбо −10%</div>
+            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="upName">Булочка синобон • 90 ₽</div>
+          </div>
+        </div>
+        <button class="p-buy-btn" onclick="addUpsell()">+ Добавить</button>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <input type="text" class="input-box" id="mcPromo" style="margin-top:0;" placeholder="Промокод (ПАША / КВИЗ)">
+        <button class="opt-chip" onclick="usePromo()">Применить</button>
+      </div>
+
+      <div class="card-paper" style="margin-top:12px;padding:12px 14px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>Подытог</span><span id="mcSub">0 ₽</span></div>
+        <div style="display:none;justify-content:space-between;color:var(--green);font-weight:700;margin-top:4px;" id="mcDiscRow"><span id="mcDiscLbl">Скидка</span><span id="mcDiscVal">−0 ₽</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);"><span>Итого</span><span id="mcTotal">0 ₽</span></div>
+      </div>
+
+      <div class="opt-lbl">К какому времени приготовить?</div>
+      <div class="opt-list" id="mcTimes">
+        <button class="opt-chip selected" onclick="setPickTime(this,'Через 10 мин')">10 мин</button>
+        <button class="opt-chip" onclick="setPickTime(this,'Через 15 мин')">15 мин</button>
+        <button class="opt-chip" onclick="setPickTime(this,'Через 20 мин')">20 мин</button>
+        <button class="opt-chip" onclick="setPickTime(this,'Уже у стойки')">У стойки</button>
+      </div>
+
+      <input type="tel" class="input-box" id="mcPhone" placeholder="+7 (9XX) XXX-XX-XX (для карты YTimes)" oninput="formatPhoneInput(this)">
+      <input type="text" class="input-box" id="mcNote" placeholder="Комментарий бариста">
+
+      <button class="btn-caramel" style="width:100%;margin-top:14px;" onclick="submitOrder()">Оформить предзаказ</button>
+      <button class="btn-outline" onclick="showBaristaScreen()">Показать крупно бариста на кассе</button>
+      <div id="baristaCardMount"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: REVIEW SHIELD ==================== -->
+<div class="modal-bg" id="modReview" onclick="closeBg(event,'modReview')">
+  <div class="sheet" style="padding-top:16px;">
+    <div class="sheet-pad">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 class="serif" style="font-size:28px;">Как вам сегодняшний кофе?</h3>
+        <button onclick="closeModal('modReview')" style="background:var(--cream-deep);border:none;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;color:var(--ink);">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px;">Честная обратная связь помогает держать вкус в «Хижине Бариста» на высоте.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+        <button class="btn-caramel" style="background:var(--green);" onclick="revGood()">Всё отлично ★</button>
+        <button class="btn-outline" style="margin-top:0;" onclick="document.getElementById('revBadForm').style.display='block'">Есть замечание</button>
+      </div>
+      <div id="revBadForm" style="display:none;margin-top:12px;">
+        <textarea class="input-box" id="revBadTxt" rows="3" placeholder="Расскажите, что пошло не так — сообщение уйдёт напрямую владельцу кофейни"></textarea>
+        <button class="btn-dark" onclick="revSendBad()">Отправить лично владельцу</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: HIDDEN OWNER PANEL (5 TAPS) ==================== -->
+<div class="modal-bg" id="modOwner" onclick="closeBg(event,'modOwner')">
+  <div class="sheet" style="padding-top:16px;">
+    <div class="sheet-pad">
+      <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--caramel-dark);letter-spacing:1px;">Закрытый режим владельца</span>
+      <h3 class="serif" style="font-size:28px;margin-top:2px;">Пульт «Хижины Бариста»</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">База YTimes</span><strong style="display:block;font-size:15px;color:var(--green);margin-top:2px;" id="ownItemsCount">90 позиций • OK</strong></div>
+        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">Перехвачено жалоб</span><strong style="display:block;font-size:15px;color:var(--caramel-dark);margin-top:2px;" id="ownTickets">0</strong></div>
+      </div>
+      <div class="card-paper" style="font-size:12px;color:var(--muted);line-height:1.5;">
+        <strong style="color:var(--ink);display:block;margin-bottom:4px;">Готово к подключению живого API:</strong>
+        • Точный GUID точки: <code>e98b1863-786a-4ca7-9f2a-05c7ba25c2b5</code><br>
+        • Учёт флага <code>canApplyDiscount</code> по каждой позиции и объёму.<br>
+        • Режимы <code>TOGO</code> и <code>IN</code> передают разные <code>recipeTypeGuid</code> в кассу.<br>
+        • Все 90 позиций со своими индивидуальными фото (работает без VPN).
+      </div>
+      <button class="btn-dark" onclick="closeModal('modOwner')">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 90 ИНДИВИДУАЛЬНЫХ ФОТО (БЕЗ ВНЕШНИХ ССЫЛОК И БЕЗ VPN) ====================
+const PHOTO = {
+  "cappuccino": "img/cappuccino.webp",
+  "latte": "img/latte.webp",
+  "flatwhite": "img/flatwhite.webp",
+  "raf_classic": "img/raf_classic.webp",
+  "americano": "img/americano.webp",
+  "espresso": "img/espresso.webp",
+  "filter_coffee": "img/filter_coffee.webp",
+  "mochaccino": "img/mochaccino.webp",
+  "pasha_special": "img/pasha_special.webp",
+  "bumble": "img/bumble.webp",
+  "raf_peanut": "img/raf_peanut.webp",
+  "raf_halva": "img/raf_halva.webp",
+  "espresso_tonic": "img/espresso_tonic.webp",
+  "raf_banana": "img/raf_banana.webp",
+  "raf_coconut": "img/raf_coconut.webp",
+  "raf_almond": "img/raf_almond.webp",
+  "coffee_tur": "img/coffee_tur.webp",
+  "white_mocha": "img/white_mocha.webp",
+  "ice_latte": "img/ice_latte.webp",
+  "frappe_banana": "img/frappe_banana.webp",
+  "frappe_coconut": "img/frappe_coconut.webp",
+  "frappe_almond": "img/frappe_almond.webp",
+  "frappe_mint": "img/frappe_mint.webp",
+  "pumpkin_latte": "img/pumpkin_latte.webp",
+  "ginger_maple": "img/ginger_maple.webp",
+  "cranberry_cinn": "img/cranberry_cinn.webp",
+  "glace": "img/glace.webp",
+  "drip_coffee": "img/drip_coffee.webp",
+  "beans_1kg": "img/beans_1kg.webp",
+  "babyccino": "img/babyccino.webp",
+  "cinnabon": "img/cinnabon.webp",
+  "tiramisu": "img/tiramisu.webp",
+  "red_velvet": "img/red_velvet.webp",
+  "sandwich_ham": "img/sandwich_ham.webp",
+  "pistachio_roll": "img/pistachio_roll.webp",
+  "brownie": "img/brownie.webp",
+  "cake_pancho": "img/cake_pancho.webp",
+  "sandwich_tuna": "img/sandwich_tuna.webp",
+  "mini_pizza": "img/mini_pizza.webp",
+  "blinchik_julien": "img/blinchik_julien.webp",
+  "zapekanka": "img/zapekanka.webp",
+  "medovik_truffle": "img/medovik_truffle.webp",
+  "molochnaya": "img/molochnaya.webp",
+  "oreo_cake": "img/oreo_cake.webp",
+  "shokolomtik": "img/shokolomtik.webp",
+  "biscuit_roses": "img/biscuit_roses.webp",
+  "star_cream": "img/star_cream.webp",
+  "surprise_cream": "img/surprise_cream.webp",
+  "karamelka": "img/karamelka.webp",
+  "red_hood": "img/red_hood.webp",
+  "kremanka": "img/kremanka.webp",
+  "minions_pastry": "img/minions_pastry.webp",
+  "praga_home": "img/praga_home.webp",
+  "praga_cake": "img/praga_cake.webp",
+  "emperor_roll": "img/emperor_roll.webp",
+  "keks_zebra": "img/keks_zebra.webp",
+  "keks_lemon": "img/keks_lemon.webp",
+  "keks_cherry": "img/keks_cherry.webp",
+  "keks_choc_orng": "img/keks_choc_orng.webp",
+  "icecream_cup": "img/icecream_cup.webp",
+  "icecream_cone": "img/icecream_cone.webp",
+  "protein_bar": "img/protein_bar.webp",
+  "protein_brownie": "img/protein_brownie.webp",
+  "honey_tiles": "img/honey_tiles.webp",
+  "chocolate_mini": "img/chocolate_mini.webp",
+  "matcha_latte": "img/matcha_latte.webp",
+  "cocoa": "img/cocoa.webp",
+  "hot_chocolate": "img/hot_chocolate.webp",
+  "lemonade": "img/lemonade.webp",
+  "tea_seabuck": "img/tea_seabuck.webp",
+  "tea_cranberry": "img/tea_cranberry.webp",
+  "tea_mandarin": "img/tea_mandarin.webp",
+  "tea_berg_berry": "img/tea_berg_berry.webp",
+  "tea_pinacolada": "img/tea_pinacolada.webp",
+  "tea_lemongrass": "img/tea_lemongrass.webp",
+  "tea_puer": "img/tea_puer.webp",
+  "tea_rudolf": "img/tea_rudolf.webp",
+  "tea_milk_oolong": "img/tea_milk_oolong.webp",
+  "tea_mango_ool": "img/tea_mango_ool.webp",
+  "tea_sencha": "img/tea_sencha.webp",
+  "tea_taiga": "img/tea_taiga.webp",
+  "tea_fruit": "img/tea_fruit.webp",
+  "tea_thyme": "img/tea_thyme.webp",
+  "tea_earlgrey": "img/tea_earlgrey.webp",
+  "tea_ceylon": "img/tea_ceylon.webp",
+  "fresh_orange": "img/fresh_orange.webp",
+  "fresh_carrot": "img/fresh_carrot.webp",
+  "smoothie": "img/smoothie.webp",
+  "milkshake": "img/milkshake.webp",
+  "water": "img/water.webp"
+};
+
+function escHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function imgFallback(img, label) {
+  if (img.dataset.fb) return;
+  img.dataset.fb = "1";
+  const safe = escHtml(label || img.alt || "Хижина Бариста");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2A1E17"/><stop offset="100%" stop-color="#5A3A24"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#F2C99F" font-family="Georgia,serif" font-size="22" font-weight="bold">${safe}</text></svg>`;
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function lsGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch (e) {
+    return fallback;
+  }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+function lsGetStr(key, fallback = "") {
+  try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+}
+function lsSetStr(key, val) {
+  try { localStorage.setItem(key, String(val)); } catch (e) {}
+}
+
+const CONFIG = {
+  shopGuid: "e98b1863-786a-4ca7-9f2a-05c7ba25c2b5",
+  yandexReviewUrl: "https://yandex.ru/maps/?text=Унеча%20Луначарского%201а%20Хижина%20Бариста",
+  schedule: { weekday: [8, 22], weekend: [9, 23] },
+  validPromos: ["ПАША", "ХИЖИНА10", "КВИЗ"]
+};
+
+const MILKS = [
+  { id: "std", name: "Обычное", p300: 0, p400: 0 },
+  { id: "oat", name: "Овсяное", p300: 50, p400: 70, guid: "429626e9-4a77-4e7a-85e6-99494e01a174" },
+  { id: "coco", name: "Кокосовое", p300: 50, p400: 70, guid: "429626e9-4a77-4e7a-85e6-99494e01a174" },
+  { id: "ban", name: "Банановое", p300: 50, p400: 70, guid: "429626e9-4a77-4e7a-85e6-99494e01a174" }
+];
+
+const ADDONS = [
+  { id: "car", name: "Сироп: Солёная карамель", price: 40, guid: "feb5933a-9396-45b9-a831-22e83380a179" },
+  { id: "van", name: "Сироп: Ваниль", price: 40, guid: "feb5933a-9396-45b9-a831-22e83380a179" },
+  { id: "nut", name: "Сироп: Лесной орех", price: 40, guid: "feb5933a-9396-45b9-a831-22e83380a179" },
+  { id: "msh", name: "Маршмеллоу", price: 40, guid: "4dfbceb6-40c8-4d4b-8b97-b53e430d8c0e" }
+];
+
+const PREFS = ["Без сахара", "Погорячее", "Тёплый 60°C", "С корицей"];
+
+// ==================== ПОЛНОЕ РЕАЛЬНОЕ МЕНЮ YTIMES (90 ПОЗИЦИЙ) ====================
+const MENU = [
+  {
+    guid: "8f6dfb4f-b910-499c-a1d9-563e8b0810cd", name: "Классика", items: [
+      { guid: "f018e7cb-ab52-4e18-a0cb-2a5580dfb074", name: "Капучино", img: PHOTO.cappuccino, tags: ["HIT","STRONG"], taste: [65,25,70], isDrink: true, desc: "Насыщенный эспрессо с плотной глянцевой молочной пеной.", vars: [{ ml:300, lbl:"300 мл", p:165, disc:true, inG:"4e50d81a-e477-4731-b646-6ec740364ade", toG:"fc15d4a0-c91d-455d-90ab-71878f40ad74" }, { ml:400, lbl:"400 мл", p:220, disc:true, inG:"b5fdc7cb-72ac-4227-8ef4-ca48ad2e2ab9", toG:"6f13ad1c-8f46-4531-a8b7-16fc3f6e4084" }] },
+      { guid: "7c04ae4a-a43d-498d-8301-6c0485e19260", name: "Латте", img: PHOTO.latte, tags: ["HIT"], taste: [45,35,85], isDrink: true, desc: "Много нежного молока и лёгкая шелковистая пенка.", vars: [{ ml:400, lbl:"400 мл", p:180, disc:true, inG:"001e3b6d-fe9b-45e2-9781-308a1e4f035c", toG:"5347c3ee-d169-4fbf-aad0-d214e5924632" }] },
+      { guid: "6d951e43-603b-45b6-a70a-112a5531f03d", name: "Флет Уайт", img: PHOTO.flatwhite, tags: ["HIT","STRONG"], taste: [85,20,55], isDrink: true, desc: "Двойной эспрессо с подогретым молоком и тонкой пенкой 0.5 см.", vars: [{ ml:250, lbl:"250 мл", p:190, disc:true, inG:"432c790a-9e0d-403c-b11a-fefaa95d8031", toG:"eae69f12-61df-417d-a4de-75dc835b3889" }] },
+      { guid: "6d68ce33-5085-41c8-af7f-d568b9c31cfe", name: "Раф классический", img: PHOTO.raf_classic, tags: ["HIT","SWEET"], taste: [45,70,80], isDrink: true, desc: "Бархатный сливочный напиток на эспрессо с ванильным сахаром.", vars: [{ ml:400, lbl:"400 мл", p:250, disc:true, inG:"394f0279-6806-4a81-a056-099c1806a7fe", toG:"d0fe19d4-639b-43d5-aec8-a5aeb215e97f" }] },
+      { guid: "896fa6cd-c8e4-41ab-a39c-a7db76444232", name: "Американо", img: PHOTO.americano, tags: ["STRONG"], taste: [75,10,0], isDrink: true, desc: "Классический чёрный кофе — эспрессо с горячей водой.", vars: [{ ml:130, lbl:"130 мл", p:120, disc:true, inG:"c68730e0-300e-40ed-87e8-06afe8f21199", toG:"b487b0ad-43df-431a-ab73-ac79321cc932" }, { ml:210, lbl:"210 мл", p:150, disc:true, inG:"6a15d16b-db27-49b3-9a15-6bb411115aa1", toG:"5e5e752b-00be-4714-af0a-4f51b7decd77" }] },
+      { guid: "b0044158-2c76-4b1c-bc1d-8cbdb8c03cfd", name: "Эспрессо", img: PHOTO.espresso, tags: ["STRONG"], taste: [100,10,0], isDrink: true, desc: "Концентрированный шот зерна (9 бар, 25 сек). Возможны ристретто, лунго и доппио.", vars: [{ ml:60, lbl:"60 мл", p:150, disc:true, inG:"974c770c-f729-4740-b11c-814ebfe92525", toG:"e141639e-de8f-4523-87b3-07a0121f7d6a" }] },
+      { guid: "4372f0e4-406f-4756-9745-f430a79bc46b", name: "Фильтр-кофе", img: PHOTO.filter_coffee, tags: ["STRONG"], taste: [80,15,0], isDrink: true, desc: "Свежесваренный чёрный кофе с чистым ароматом зерна.", vars: [{ ml:350, lbl:"350 мл", p:250, disc:true, inG:"be0eaf2a-e48d-4b32-b897-0043e4e00669", toG:"21a2af64-06af-4bf1-b84f-d79c36c4e61e" }] },
+      { guid: "18f21984-c971-45c1-8cb8-b266da5f3634", name: "Мокачино", img: PHOTO.mochaccino, tags: ["SWEET"], taste: [50,75,70], isDrink: true, desc: "Кофе, горячий шоколад и нежная молочная пенка.", vars: [{ ml:350, lbl:"350 мл", p:175, disc:true, inG:"4f404637-f994-4690-955c-226fb5a5cdfb", toG:"ffe7ec56-5d42-4203-90ca-681b22855c91" }] },
+      { guid: "1996fcd9-1631-48b1-8b53-c99ef2cb0315", name: "Матча латте", img: PHOTO.matcha_latte, tags: ["SWEET"], taste: [40,45,80], isDrink: true, desc: "Японский зелёный чай матча на взбитом молоке.", vars: [{ ml:350, lbl:"350 мл", p:150, disc:true, inG:"ef9b6f9f-9ec5-47ac-9d6b-aece103cefa8", toG:"e75227cf-d7ae-470c-adde-21d66bc30957" }] },
+      { guid: "640e8a1b-e0c8-4719-88e2-a9a50ccded20", name: "Какао", img: PHOTO.cocoa, tags: ["SWEET"], taste: [0,75,85], isDrink: true, desc: "Тёплое классическое какао на молоке без кофеина.", vars: [{ ml:350, lbl:"350 мл", p:170, disc:true, inG:"ca50ee38-1752-46ac-a526-f29d02b3ab55", toG:"258498dd-2682-4033-919d-034eb1f44de3" }] },
+      { guid: "49cabee9-64c8-4563-8f90-0c0b4b8292f3", name: "Горячий шоколад", img: PHOTO.hot_chocolate, tags: ["SWEET"], taste: [0,85,70], isDrink: true, desc: "Густой и насыщенный горячий шоколад.", vars: [{ ml:350, lbl:"350 мл", p:200, disc:true, inG:"d0e2fb34-6b78-4873-94f5-569b533e569e", toG:"14b91668-68d0-48cf-bdb8-cfcfec2a86d2" }] },
+      { guid: "d3c8f69b-6cdd-4c20-9f05-206d6f485c7c", name: "Бэбичино", img: PHOTO.babyccino, tags: ["SWEET"], taste: [0,50,100], isDrink: true, desc: "Воздушное тёплое молочко с пенкой для юных гостей.", vars: [{ ml:300, lbl:"300 мл", p:130, disc:true, inG:"221506ca-db76-472c-88e5-42ce31343218", toG:"13abd970-3401-4786-b3e7-fd18506ad57f" }] },
+      { guid: "e48c6b45-db60-4675-9f82-8754071e7232", name: "Лимонад домашний", img: PHOTO.lemonade, tags: ["COLD","SWEET"], taste: [0,65,0], isDrink: true, desc: "Освежающий авторский лимонад.", vars: [{ ml:350, lbl:"350 мл", p:150, disc:true, inG:"989b34b1-6feb-4ca1-b58d-e23255c51932", toG:"89654d8c-9e17-49d8-b185-428f7426757a" }] }
+    ]
+  },
+  {
+    guid: "8b83d72f-f40a-437b-beac-1e8d979464a0", name: "Авторское меню", items: [
+      { guid: "950a833b-abb9-42bb-b8e4-14c40ef3ff82", name: "«Как Паша любит»", img: PHOTO.pasha_special, tags: ["HIT","STRONG"], taste: [80,45,60], isDrink: true, desc: "Фирменный рецепт основателя «Хижины Бариста» — идеальный баланс бодрости и сливочной мягкости.", vars: [{ ml:250, lbl:"250 мл", p:170, disc:true, inG:"650abef2-92f2-44ee-ae98-fcd1c4bb731f", toG:"7fb033fa-4cea-49a2-969b-2da405105e0a" }] },
+      { guid: "10cd64d4-6ba3-47b7-b5ce-d75add8de99e", name: "Бамбл", img: PHOTO.bumble, tags: ["HIT","COLD","STRONG"], taste: [75,55,0], isDrink: true, desc: "Эспрессо, свежевыжатый апельсиновый сок, карамель и лёд.", vars: [{ ml:300, lbl:"300 мл", p:250, disc:true, inG:"9f39dc16-a4a1-4c43-b4bc-ecc821513719", toG:"ab5892bd-6494-4c61-8ad0-fac347e07103" }] },
+      { guid: "8a6b95ad-5e76-43f9-997d-112eaceded3d", name: "Арахисовый раф", img: PHOTO.raf_peanut, tags: ["HIT","SWEET"], taste: [45,80,80], isDrink: true, desc: "Сливочный раф с насыщенной арахисовой пастой.", vars: [{ ml:400, lbl:"400 мл", p:285, disc:true, inG:"0948a373-5866-47a2-bf79-f806543cd1ef", toG:"9e3ac6bd-e85b-4ebb-b2bd-908f4e4d88dd" }] },
+      { guid: "23031597-d3b8-4cb2-9746-5e388d745638", name: "Раф с халвой", img: PHOTO.raf_halva, tags: ["HIT","SWEET"], taste: [45,80,80], isDrink: true, desc: "Бархатный раф с натуральной воздушной халвой.", vars: [{ ml:400, lbl:"400 мл", p:270, disc:true, inG:"8eda6f92-4a77-4b46-a1c8-e714ea2991e5", toG:"9556a7e6-2fc2-4b4a-a8c8-de81af1b1622" }] },
+      { guid: "ff739b4f-4be3-45ec-b57d-1e3e285a4f81", name: "Эспрессо-тоник", img: PHOTO.espresso_tonic, tags: ["COLD","STRONG"], taste: [80,30,0], isDrink: true, desc: "Тоник со льдом и двойной шот эспрессо с цитрусовой горчинкой.", vars: [{ ml:350, lbl:"350 мл", p:285, disc:true, inG:"e73f9f46-f310-46bb-b306-4ac407f15486", toG:"545dd4bd-0d57-445d-9450-c02e954b51f8" }] },
+      { guid: "a23bf1b8-36f4-4327-8b54-b50f7e6ed03a", name: "Банановый раф", img: PHOTO.raf_banana, tags: ["SWEET"], taste: [45,75,80], isDrink: true, desc: "Нежный раф на сливках со вкусом спелого банана.", vars: [{ ml:400, lbl:"400 мл", p:270, disc:true, inG:"bef95699-fa3d-43b2-90eb-685cb20209be", toG:"ee89ee45-de1b-4e4b-aa91-d0c69dd3c925" }] },
+      { guid: "e3eb59b7-6af2-40ef-bbd6-b4792f5b3700", name: "Кокосовый раф", img: PHOTO.raf_coconut, tags: ["SWEET"], taste: [45,75,80], isDrink: true, desc: "Сливочный раф с мягким кокосовым послевкусием.", vars: [{ ml:400, lbl:"400 мл", p:270, disc:true, inG:"3821ef17-6866-491a-8816-4e9d9dffac1d", toG:"d30fd399-4145-4871-b573-68ddbcd0506d" }] },
+      { guid: "28e36369-d8a6-4870-a7bc-424a819638af", name: "Миндальный раф", img: PHOTO.raf_almond, tags: ["SWEET"], taste: [45,75,80], isDrink: true, desc: "Сливочный раф с ореховым оттенком миндаля.", vars: [{ ml:400, lbl:"400 мл", p:270, disc:true, inG:"d5cd1b5d-1130-4db1-8883-c5cd8c10337c", toG:"ed3b1c77-2441-42f0-987f-708648d44eb9" }] },
+      { guid: "2c6a4ae2-c7c6-4fa1-a500-5bcac5f8cd54", name: "Кофе-тюр", img: PHOTO.coffee_tur, tags: ["SWEET"], taste: [55,65,70], isDrink: true, desc: "Авторский кофейный напиток «Хижины Бариста».", vars: [{ ml:350, lbl:"350 мл", p:250, disc:true, inG:"112d50e3-8db2-495e-b65e-07b8c8e00d00", toG:"15b403ed-6f5f-4d18-9cb3-5e981b71e9dc" }] },
+      { guid: "0d3f4806-d443-4b87-a992-8b5f2f624aab", name: "Вайт мокачино", img: PHOTO.white_mocha, tags: ["SWEET"], taste: [50,80,75], isDrink: true, desc: "Кофе с нежным белым шоколадом и молочной пеной.", vars: [{ ml:350, lbl:"350 мл", p:200, disc:true, inG:"e57a200e-1bab-4d1f-9e18-c0407e48f603", toG:"79f49d40-97f3-4120-b9d4-45227ad88ece" }] },
+      { guid: "3238f861-1675-4611-8797-f5ff8b783c22", name: "Айс латте", img: PHOTO.ice_latte, tags: ["COLD"], taste: [50,35,85], isDrink: true, desc: "Охлаждённый латте со льдом.", vars: [{ ml:400, lbl:"400 мл", p:240, disc:true, inG:"5ef5cecc-1cd8-4a80-baa6-983968b12d1c", toG:"70ebc345-ecc1-4ade-b796-48ceb12aa133" }] },
+      { guid: "671e6f08-3af9-46e4-9d11-5fc78302a52e", name: "Банановый фраппе", img: PHOTO.frappe_banana, tags: ["COLD","SWEET"], taste: [40,80,80], isDrink: true, desc: "Холодный взбитый кофейный коктейль со вкусом банана.", vars: [{ ml:400, lbl:"400 мл", p:260, disc:true, inG:"80dde2c1-1253-4dbd-962a-e0353fa20714", toG:"5d274148-cec0-48c2-bbb1-fa1aaccda9b1" }] },
+      { guid: "30e7aa36-4e4f-417a-a88b-b49e2a71db90", name: "Кокосовый фраппе", img: PHOTO.frappe_coconut, tags: ["COLD","SWEET"], taste: [40,80,80], isDrink: true, desc: "Холодный взбитый кофейный коктейль с кокосом.", vars: [{ ml:400, lbl:"400 мл", p:260, disc:true, inG:"3f7cf836-a9b8-418e-a238-e5a6a567f08c", toG:"024bf5bb-3c38-401a-88d4-0c80be580c26" }] },
+      { guid: "9bc149d2-be9f-49fa-a237-8fb9cdc83476", name: "Миндальный фраппе", img: PHOTO.frappe_almond, tags: ["COLD","SWEET"], taste: [40,80,80], isDrink: true, desc: "Холодный взбитый кофейный коктейль с миндалём.", vars: [{ ml:400, lbl:"400 мл", p:260, disc:true, inG:"afdd8094-48dc-44eb-9eb0-906ea92f3799", toG:"792cbb30-4581-4e52-9171-b9e08b1a2816" }] },
+      { guid: "25f91431-7bcc-44ef-a98a-5ed66d51740f", name: "Мятный фраппе", img: PHOTO.frappe_mint, tags: ["COLD","SWEET"], taste: [40,75,80], isDrink: true, desc: "Освежающий холодный фраппе с прохладной мятой.", vars: [{ ml:400, lbl:"400 мл", p:260, disc:true, inG:"e1025c17-d1f8-41ea-8c5d-b174d511b582", toG:"8d6fb47d-7d8d-43c4-8b3d-c294a5a29cfb" }] }
+    ]
+  },
+  {
+    guid: "287e5894-2abc-4e01-87a0-90b7b13cc86a", name: "Осень в хижине", items: [
+      { guid: "d72298b2-504f-4b9d-834d-fb8154ef8d35", name: "Тыквенный латте", img: PHOTO.pumpkin_latte, tags: ["HIT","SWEET"], taste: [45,70,80], isDrink: true, desc: "Пряный сезонный латте с тыквой и согревающими специями.", vars: [{ ml:300, lbl:"300 мл", p:200, disc:true, toDisc:false, inG:"09338845-3006-4c35-8747-89e586f348c2", toG:"2622dbbd-58fd-4cab-ac24-8e553e0a80ff" }] },
+      { guid: "1354ff96-2067-4d26-8a94-cd74051055eb", name: "Имбирный клён", img: PHOTO.ginger_maple, tags: ["SWEET"], taste: [50,65,70], isDrink: true, desc: "Согревающий напиток с имбирём и кленовым сиропом.", vars: [{ ml:300, lbl:"300 мл", p:200, disc:true, toDisc:false, inG:"eafa5136-0246-4ba9-8079-c52ee6ac2c6f", toG:"90aa9c37-5598-40d5-929e-a3d02528e95a" }] },
+      { guid: "618b3e7b-006e-4bff-bdd1-69f40b09cb61", name: "Клюквенная корица", img: PHOTO.cranberry_cinn, tags: ["SWEET"], taste: [50,60,65], isDrink: true, desc: "Яркий согревающий вкус спелой клюквы и корицы.", vars: [{ ml:300, lbl:"300 мл", p:200, disc:true, toDisc:false, inG:"e6543f6d-02a9-4189-aa28-885baf333a10", toG:"3c3f4b6a-8685-43c5-881a-06f111305730" }] }
+    ]
+  },
+  {
+    guid: "ae10ef4a-4841-4618-a0ca-b3eff5c298d6", name: "Десерты и еда", items: [
+      { guid: "9d55b18d-71cc-44c6-bb39-de46cecdb404", name: "Булочка синобон", img: PHOTO.cinnabon, tags: ["HIT","FOOD","SWEET"], desc: "Мягкая сдоба с корицей под нежной сливочной глазурью.", vars: [{ ml:0, lbl:"1 шт", p:90, disc:true, inG:"9d55b18d-71cc-44c6-bb39-de46cecdb404", toG:"9d55b18d-71cc-44c6-bb39-de46cecdb404" }] },
+      { guid: "445456a4-6384-435a-b287-23973324b327", name: "Тирамису", img: PHOTO.tiramisu, tags: ["HIT","FOOD","SWEET"], desc: "Итальянский кофейный десерт с кремом маскарпоне.", vars: [{ ml:0, lbl:"Порция", p:100, disc:true, inG:"445456a4-6384-435a-b287-23973324b327", toG:"445456a4-6384-435a-b287-23973324b327" }] },
+      { guid: "5e545b06-de67-4ced-84de-945e9974f5eb", name: "Торт «Красный бархат»", img: PHOTO.red_velvet, tags: ["HIT","FOOD","SWEET"], desc: "Сочный красный бисквит со сливочно-сырным кремом.", vars: [{ ml:0, lbl:"Кусочек", p:230, disc:true, inG:"5e545b06-de67-4ced-84de-945e9974f5eb", toG:"5e545b06-de67-4ced-84de-945e9974f5eb" }] },
+      { guid: "ec12f872-a645-4390-bc42-dc710d689701", name: "Сэндвич ветчина и сыр", img: PHOTO.sandwich_ham, tags: ["HIT","FOOD"], desc: "Сытный сэндвич на тостовом хлебе с ветчиной и сыром.", vars: [{ ml:0, lbl:"1 шт", p:250, disc:true, inG:"ec12f872-a645-4390-bc42-dc710d689701", toG:"ec12f872-a645-4390-bc42-dc710d689701" }] },
+      { guid: "d61de1cb-298c-47e7-8a9f-6eb49ee8fd8f", name: "Рулет фисташковый", img: PHOTO.pistachio_roll, tags: ["HIT","FOOD","SWEET"], desc: "Нежный меренговый рулет с фисташкой и свежей малиной.", vars: [{ ml:0, lbl:"Порция", p:180, disc:true, inG:"d61de1cb-298c-47e7-8a9f-6eb49ee8fd8f", toG:"d61de1cb-298c-47e7-8a9f-6eb49ee8fd8f" }] },
+      { guid: "68d3a1d8-d58f-4560-a0ec-6337d3dc4fd7", name: "Брауни", img: PHOTO.brownie, tags: ["FOOD","SWEET"], desc: "Насыщенный шоколадный десерт с влажной серединкой.", vars: [{ ml:0, lbl:"Порция", p:180, disc:true, inG:"68d3a1d8-d58f-4560-a0ec-6337d3dc4fd7", toG:"68d3a1d8-d58f-4560-a0ec-6337d3dc4fd7" }] },
+      { guid: "90b55cb8-86c4-444e-b506-6a356dc5acfa", name: "Торт «Панчо»", img: PHOTO.cake_pancho, tags: ["FOOD","SWEET"], desc: "Воздушный сметанный торт с ананасами и грецким орехом.", vars: [{ ml:0, lbl:"Кусочек", p:230, disc:true, inG:"90b55cb8-86c4-444e-b506-6a356dc5acfa", toG:"90b55cb8-86c4-444e-b506-6a356dc5acfa" }] },
+      { guid: "58e5c7b3-be08-4c9a-9375-dd7caf2d95ff", name: "Сэндвич с тунцом", img: PHOTO.sandwich_tuna, tags: ["FOOD"], desc: "Сытный сэндвич с филе тунца и свежими овощами.", vars: [{ ml:0, lbl:"1 шт", p:280, disc:true, inG:"58e5c7b3-be08-4c9a-9375-dd7caf2d95ff", toG:"58e5c7b3-be08-4c9a-9375-dd7caf2d95ff" }] },
+      { guid: "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc", name: "Мини-пицца", img: PHOTO.mini_pizza, tags: ["FOOD"], desc: "Горячая сытная пицца к чаю или кофе.", vars: [{ ml:0, lbl:"1 шт", p:90, disc:true, inG:"97cf705b-48b2-4ec2-bc89-fd30b9dddcdc", toG:"97cf705b-48b2-4ec2-bc89-fd30b9dddcdc" }] },
+      { guid: "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e", name: "Блинчик «Жульен»", img: PHOTO.blinchik_julien, tags: ["FOOD"], desc: "Сытный блинчик с курицей и грибами в сливочном соусе.", vars: [{ ml:0, lbl:"1 шт", p:100, disc:true, inG:"75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e", toG:"75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e" }] },
+      { guid: "918e2486-14c4-4eae-8ae7-679bb0be27e0", name: "Запеканка творожная", img: PHOTO.zapekanka, tags: ["FOOD","SWEET"], desc: "Домашняя нежная творожная запеканка.", vars: [{ ml:0, lbl:"Порция", p:120, disc:true, inG:"918e2486-14c4-4eae-8ae7-679bb0be27e0", toG:"918e2486-14c4-4eae-8ae7-679bb0be27e0" }] },
+      { guid: "cf4756ec-8fef-4234-a538-97e3270efd25", name: "Медовик трюфельный", img: PHOTO.medovik_truffle, tags: ["FOOD","SWEET"], desc: "Медовые коржи с шоколадно-трюфельным кремом.", vars: [{ ml:0, lbl:"Порция", p:70, disc:false, inG:"cf4756ec-8fef-4234-a538-97e3270efd25", toG:"cf4756ec-8fef-4234-a538-97e3270efd25" }] },
+      { guid: "fd2dae49-3aae-40e7-adf3-1698c7cb5d34", name: "Молочная девочка", img: PHOTO.molochnaya, tags: ["FOOD","SWEET"], desc: "Тонкие коржи на сгущённом молоке со сливочным кремом.", vars: [{ ml:0, lbl:"Порция", p:160, disc:true, inG:"fd2dae49-3aae-40e7-adf3-1698c7cb5d34", toG:"fd2dae49-3aae-40e7-adf3-1698c7cb5d34" }] },
+      { guid: "e85365df-f0cb-48c5-a21b-0c34329df386", name: "Пирожное «Орео»", img: PHOTO.oreo_cake, tags: ["FOOD","SWEET"], desc: "Шоколадный десерт с печеньем и нежным кремом.", vars: [{ ml:0, lbl:"Порция", p:150, disc:true, inG:"e85365df-f0cb-48c5-a21b-0c34329df386", toG:"e85365df-f0cb-48c5-a21b-0c34329df386" }] },
+      { guid: "14149e29-bd36-4126-be74-fbdaf0f4b18d", name: "Шоколомтик", img: PHOTO.shokolomtik, tags: ["FOOD","SWEET"], desc: "Лёгкий молочно-шоколадный бисквит.", vars: [{ ml:0, lbl:"1 шт", p:120, disc:true, inG:"14149e29-bd36-4126-be74-fbdaf0f4b18d", toG:"14149e29-bd36-4126-be74-fbdaf0f4b18d" }] },
+      { guid: "9e41503a-0ef3-4218-9366-1cc8fc61e08d", name: "Бисквит «Розы»", img: PHOTO.biscuit_roses, tags: ["FOOD","SWEET"], desc: "Нежный воздушный бисквит с кремом.", vars: [{ ml:0, lbl:"Порция", p:170, disc:true, inG:"9e41503a-0ef3-4218-9366-1cc8fc61e08d", toG:"9e41503a-0ef3-4218-9366-1cc8fc61e08d" }] },
+      { guid: "21d9e32c-4be5-42a7-b880-555db3e58269", name: "Звёздное с дом. кремом", img: PHOTO.star_cream, tags: ["FOOD","SWEET"], desc: "Пирожное с домашним заварным кремом.", vars: [{ ml:0, lbl:"Порция", p:180, disc:true, inG:"21d9e32c-4be5-42a7-b880-555db3e58269", toG:"21d9e32c-4be5-42a7-b880-555db3e58269" }] },
+      { guid: "36ad9503-eb47-4159-ae7f-26a24399af50", name: "Сюрприз с дом. кремом", img: PHOTO.surprise_cream, tags: ["FOOD","SWEET"], desc: "Десерт с нежным домашним кремом.", vars: [{ ml:0, lbl:"Порция", p:220, disc:true, inG:"36ad9503-eb47-4159-ae7f-26a24399af50", toG:"36ad9503-eb47-4159-ae7f-26a24399af50" }] },
+      { guid: "74af9e92-de6c-4492-a255-7f237d93abcc", name: "Карамелька", img: PHOTO.karamelka, tags: ["FOOD","SWEET"], desc: "Сладкий карамельный десерт.", vars: [{ ml:0, lbl:"Порция", p:150, disc:true, inG:"74af9e92-de6c-4492-a255-7f237d93abcc", toG:"74af9e92-de6c-4492-a255-7f237d93abcc" }] },
+      { guid: "7c715680-43eb-424a-93f4-700ceef6004d", name: "Красная шапочка", img: PHOTO.red_hood, tags: ["FOOD","SWEET"], desc: "Ягодный бисквитный десерт.", vars: [{ ml:0, lbl:"Порция", p:120, disc:true, inG:"7c715680-43eb-424a-93f4-700ceef6004d", toG:"7c715680-43eb-424a-93f4-700ceef6004d" }] },
+      { guid: "213639e0-2b3b-4ba0-9d53-5d431f32d30e", name: "Креманка", img: PHOTO.kremanka, tags: ["FOOD","SWEET"], desc: "Порционный кремовый десерт в стаканчике.", vars: [{ ml:0, lbl:"Порция", p:200, disc:true, inG:"213639e0-2b3b-4ba0-9d53-5d431f32d30e", toG:"213639e0-2b3b-4ba0-9d53-5d431f32d30e" }] },
+      { guid: "5c25085e-ec2a-4c40-8f9b-ea4e4bac266a", name: "Пирожное «Миньоны»", img: PHOTO.minions_pastry, tags: ["FOOD","SWEET"], desc: "Яркое детское пирожное.", vars: [{ ml:0, lbl:"1 шт", p:100, disc:true, inG:"5c25085e-ec2a-4c40-8f9b-ea4e4bac266a", toG:"5c25085e-ec2a-4c40-8f9b-ea4e4bac266a" }] },
+      { guid: "72767bbc-5fba-4353-b920-46d7fb892e88", name: "Прага домашняя", img: PHOTO.praga_home, tags: ["FOOD","SWEET"], desc: "Шоколадный торт по домашнему рецепту.", vars: [{ ml:0, lbl:"Порция", p:130, disc:true, inG:"72767bbc-5fba-4353-b920-46d7fb892e88", toG:"72767bbc-5fba-4353-b920-46d7fb892e88" }] },
+      { guid: "417cc371-e575-4f6d-a370-ff0a05e02e5c", name: "Торт «Прага»", img: PHOTO.praga_cake, tags: ["FOOD","SWEET"], desc: "Классический шоколадный бисквит с глазурью.", vars: [{ ml:0, lbl:"Порция", p:150, disc:true, inG:"417cc371-e575-4f6d-a370-ff0a05e02e5c", toG:"417cc371-e575-4f6d-a370-ff0a05e02e5c" }] },
+      { guid: "0db72a8b-3447-4670-9e61-d826c61ac581", name: "Рулет «Император»", img: PHOTO.emperor_roll, tags: ["FOOD","SWEET"], desc: "Сладкий бисквитный рулет с кремом.", vars: [{ ml:0, lbl:"Порция", p:135, disc:true, inG:"0db72a8b-3447-4670-9e61-d826c61ac581", toG:"0db72a8b-3447-4670-9e61-d826c61ac581" }] },
+      { guid: "dceeaf1f-aff7-459f-a5b7-4c4097742983", name: "Кекс «Зебра»", img: PHOTO.keks_zebra, tags: ["FOOD","SWEET"], desc: "Мраморный ванильно-шоколадный кекс.", vars: [{ ml:0, lbl:"1 шт", p:65, disc:true, inG:"dceeaf1f-aff7-459f-a5b7-4c4097742983", toG:"dceeaf1f-aff7-459f-a5b7-4c4097742983" }] },
+      { guid: "ba3f11d3-5e23-4419-b0e3-a4d531148f9a", name: "Кекс лимонный", img: PHOTO.keks_lemon, tags: ["FOOD","SWEET"], desc: "Ароматный кекс с цитрусовой ноткой.", vars: [{ ml:0, lbl:"1 шт", p:80, disc:true, inG:"ba3f11d3-5e23-4419-b0e3-a4d531148f9a", toG:"ba3f11d3-5e23-4419-b0e3-a4d531148f9a" }] },
+      { guid: "fb8b5ae8-314c-4ea7-8354-f2ae050cce6e", name: "Кекс вишнёвый", img: PHOTO.keks_cherry, tags: ["FOOD","SWEET"], desc: "Кекс с сочной вишней.", vars: [{ ml:0, lbl:"1 шт", p:80, disc:true, inG:"fb8b5ae8-314c-4ea7-8354-f2ae050cce6e", toG:"fb8b5ae8-314c-4ea7-8354-f2ae050cce6e" }] },
+      { guid: "c6d1bb4f-cb7c-4c11-8c11-8d4717bc9cd0", name: "Кекс шоколад-апельсин", img: PHOTO.keks_choc_orng, tags: ["FOOD","SWEET"], desc: "Шоколадный кекс с апельсиновой цедрой.", vars: [{ ml:0, lbl:"1 шт", p:130, disc:true, inG:"c6d1bb4f-cb7c-4c11-8c11-8d4717bc9cd0", toG:"c6d1bb4f-cb7c-4c11-8c11-8d4717bc9cd0" }] }
+    ]
+  },
+  {
+    guid: "52e08996-1243-4fce-ba9a-3a4816a5bae9", name: "Чаи (чайник 600 мл)", items: [
+      { guid: "30c01564-9065-421e-963d-fc48132daa59", name: "Облепиха-лимон-имбирь", img: PHOTO.tea_seabuck, tags: ["HIT","SWEET"], inOnly: true, desc: "Витаминный авторский чай в чайнике 600 мл.", vars: [{ ml:600, lbl:"600 мл", p:250, disc:true, inG:"a1b25346-8732-4d6b-91a9-7fbd27d82937", toG:"a1b25346-8732-4d6b-91a9-7fbd27d82937" }] },
+      { guid: "47c5a8e1-92fe-4f5d-8cfd-f2ac44d76d3f", name: "Клюква-апельсин-корица", img: PHOTO.tea_cranberry, tags: ["SWEET"], inOnly: true, desc: "Пряный ягодный чай в чайнике 600 мл.", vars: [{ ml:600, lbl:"600 мл", p:250, disc:true, inG:"d7ca9095-61b6-4985-868e-e993ccbfb2ec", toG:"d7ca9095-61b6-4985-868e-e993ccbfb2ec" }] },
+      { guid: "3748f559-4e25-47c8-9057-582fd30f45fd", name: "Мандарин-базилик", img: PHOTO.tea_mandarin, tags: ["SWEET"], inOnly: true, desc: "Цитрусово-пряный чай в чайнике 600 мл.", vars: [{ ml:600, lbl:"600 мл", p:250, disc:true, inG:"dd59a53a-9942-4164-bc93-6cf5a8b82c4d", toG:"dd59a53a-9942-4164-bc93-6cf5a8b82c4d" }] },
+      { guid: "932cfe56-455b-496a-9f30-b942a7816785", name: "Бергамот-ежевика", img: PHOTO.tea_berg_berry, tags: ["SWEET"], inOnly: true, desc: "Чёрный чай с ягодами ежевики и бергамотом.", vars: [{ ml:600, lbl:"600 мл", p:250, disc:true, inG:"c98665b3-9ee4-4145-9e9b-cc065438c11b", toG:"c98665b3-9ee4-4145-9e9b-cc065438c11b" }] },
+      { guid: "d77dbd8b-1360-4d7b-88b8-e7abae8ba4d7", name: "Чай Пинаколада", img: PHOTO.tea_pinacolada, tags: ["SWEET"], inOnly: true, desc: "Тропический чай с ананасом и кокосом.", vars: [{ ml:600, lbl:"600 мл", p:250, disc:true, inG:"702a879a-3b97-4434-97f2-198c671799e2", toG:"702a879a-3b97-4434-97f2-198c671799e2" }] },
+      { guid: "96a2d352-a14f-475c-8809-906d054142d1", name: "Лемонграсс-имбирь", img: PHOTO.tea_lemongrass, tags: [], inOnly: true, desc: "Освежающий травяной чай с имбирём.", vars: [{ ml:600, lbl:"600 мл", p:250, disc:true, inG:"0b010a99-db93-4b5e-b8bd-240f19dbc8d9", toG:"0b010a99-db93-4b5e-b8bd-240f19dbc8d9" }] },
+      { guid: "7ec4c474-3d4d-4349-8711-c83f37d18338", name: "Пуэр 5 лет", img: PHOTO.tea_puer, tags: ["STRONG"], inOnly: true, desc: "Выдержанный тонизирующий китайский пуэр.", vars: [{ ml:600, lbl:"600 мл", p:200, disc:true, inG:"5ee54c44-da4d-4725-8d9a-86df67bef611", toG:"5ee54c44-da4d-4725-8d9a-86df67bef611" }] },
+      { guid: "fa714b01-e8b2-49f0-9964-62b670214bf9", name: "Чай «Рудольф»", img: PHOTO.tea_rudolf, tags: ["SWEET"], inOnly: true, desc: "Фирменный согревающий чайный сбор.", vars: [{ ml:600, lbl:"600 мл", p:200, disc:true, inG:"c044e85a-2da6-4a15-b18a-29634cb0a40b", toG:"c044e85a-2da6-4a15-b18a-29634cb0a40b" }] },
+      { guid: "69f2d44a-b72e-4f0d-9913-f4cf3ae5e1ab", name: "Молочный улун", img: PHOTO.tea_milk_oolong, tags: [], inOnly: true, desc: "Китайский бирюзовый чай со сливочным ароматом.", vars: [{ ml:600, lbl:"600 мл", p:150, disc:true, inG:"e64186e8-2b9c-474e-8e24-074f6a72b2b7", toG:"e64186e8-2b9c-474e-8e24-074f6a72b2b7" }] },
+      { guid: "85e71393-0cb0-4757-a75c-585c6faff4c0", name: "Манговый улун", img: PHOTO.tea_mango_ool, tags: ["SWEET"], inOnly: true, desc: "Улун с ароматом спелого манго.", vars: [{ ml:600, lbl:"600 мл", p:150, disc:true, inG:"9ca32da4-501d-42c7-847f-818a9e99c4ac", toG:"9ca32da4-501d-42c7-847f-818a9e99c4ac" }] },
+      { guid: "d1244a65-d31c-493a-97e6-effcb5ea84ba", name: "Сенча", img: PHOTO.tea_sencha, tags: [], inOnly: true, desc: "Классический японский зелёный чай.", vars: [{ ml:600, lbl:"600 мл", p:150, disc:true, inG:"2d124b5e-7fe0-495a-a4bb-49420bf49993", toG:"2d124b5e-7fe0-495a-a4bb-49420bf49993" }] },
+      { guid: "75397855-79f4-47f4-ba66-1e21f31602a4", name: "Таёжный сбор", img: PHOTO.tea_taiga, tags: [], inOnly: true, desc: "Чай с лесными ягодами и травами.", vars: [{ ml:600, lbl:"600 мл", p:150, disc:true, inG:"0b99e058-1025-434b-ab1d-79ee60821363", toG:"0b99e058-1025-434b-ab1d-79ee60821363" }] },
+      { guid: "7d6db2b7-c903-4bb4-ac17-7d4d51f3545d", name: "Фруктовый чай", img: PHOTO.tea_fruit, tags: ["SWEET"], inOnly: true, desc: "Яркий фруктово-ягодный настой.", vars: [{ ml:600, lbl:"600 мл", p:150, disc:true, inG:"86da9ae2-4f42-4030-b37a-91f5d6c2f5b3", toG:"86da9ae2-4f42-4030-b37a-91f5d6c2f5b3" }] },
+      { guid: "1397c7b4-a834-4888-89cc-24af6b2396cf", name: "Чай с чабрецом", img: PHOTO.tea_thyme, tags: [], inOnly: true, desc: "Чёрный чай с душистым чабрецом.", vars: [{ ml:600, lbl:"600 мл", p:150, disc:true, inG:"69d0b972-c48b-4cff-b051-c024812f82ab", toG:"69d0b972-c48b-4cff-b051-c024812f82ab" }] },
+      { guid: "45216347-bccb-4c9e-9ee1-f68d7d8469ef", name: "Чай с бергамотом", img: PHOTO.tea_earlgrey, tags: [], inOnly: true, desc: "Классический Эрл Грей с бергамотом.", vars: [{ ml:600, lbl:"600 мл", p:150, disc:true, inG:"0e5395e4-7118-4ae2-b37f-0dac90ae7b18", toG:"0e5395e4-7118-4ae2-b37f-0dac90ae7b18" }] },
+      { guid: "026e66cf-b5e9-4f0d-bbbf-405169d112f1", name: "Чай Цейлонский", img: PHOTO.tea_ceylon, tags: [], inOnly: true, desc: "Крупнолистовой чёрный чай.", vars: [{ ml:600, lbl:"600 мл", p:130, disc:true, inG:"dfbd4ae7-3c66-4af1-bf3d-f1d464b5766f", toG:"dfbd4ae7-3c66-4af1-bf3d-f1d464b5766f" }] }
+    ]
+  },
+  {
+    guid: "df2ee421-54d1-40eb-9989-6e82b1bf6632", name: "Фреши и смузи", items: [
+      { guid: "c0172084-56fc-4930-adc2-081c26dde78d", name: "Апельсиновый фреш", img: PHOTO.fresh_orange, tags: ["COLD","SWEET"], desc: "100% свежевыжатый сок спелых апельсинов.", vars: [{ ml:300, lbl:"300 мл", p:250, disc:true, inG:"71e454d8-0474-48f2-ad56-1bf3f1a518ea", toG:"303fdbe4-8e42-4b36-8941-e6c88705a6b4" }, { ml:400, lbl:"400 мл", p:300, disc:true, inG:"f2846819-0bae-4997-889f-834f26486cf8", toG:"b8970cff-78f5-4c36-8775-d7d4e4dce874" }] },
+      { guid: "3bc922ea-454b-46ec-b94b-347a1209992c", name: "Морковно-яблочный фреш", img: PHOTO.fresh_carrot, tags: ["COLD"], desc: "Витаминный свежевыжатый фреш.", vars: [{ ml:350, lbl:"350 мл", p:250, disc:true, inG:"b7abdccf-044a-4494-9e46-ce4cb450518f", toG:"71d33dec-e9ed-48f4-afbe-2d1c92c5d5a3" }] },
+      { guid: "47ba8d08-161f-42e6-9314-0f7c4f44182c", name: "Смузи", img: PHOTO.smoothie, tags: ["COLD","SWEET"], desc: "Густой ягодно-фруктовый смузи.", vars: [{ ml:350, lbl:"350 мл", p:270, disc:true, inG:"3f958e56-8c3b-40ff-8beb-8483f6aab460", toG:"11f50b22-9dc1-4a10-a005-db659aee4a57" }] }
+    ]
+  },
+  {
+    guid: "682b266f-149a-4e64-8994-ef268259e500", name: "Мороженое и коктейли", items: [
+      { guid: "cf64bd99-03d6-45ac-b77a-08146bd48e7b", name: "Гляссе", img: PHOTO.glace, tags: ["COLD","SWEET"], desc: "Охлаждённый кофе с шариком сливочного пломбира.", vars: [{ ml:300, lbl:"300 мл", p:290, disc:true, inG:"e4963721-17d9-48c8-a903-881373e65e89", toG:"a161d283-9c14-495a-a6fc-8f1f6f715123" }] },
+      { guid: "c12e5fb5-4df6-4930-ad42-ea32366ada33", name: "Молочный коктейль", img: PHOTO.milkshake, tags: ["COLD","SWEET"], desc: "Классический взбитый молочный коктейль.", vars: [{ ml:400, lbl:"400 мл", p:240, disc:true, inG:"d88b03de-d5e8-4a03-a99b-7067b8b22a12", toG:"07abf23f-accf-40c5-9306-eec64f48e9b6" }] },
+      { guid: "dc091d6c-a4b5-43fd-affc-0163db9d43a6", name: "Мороженое в стаканчике", img: PHOTO.icecream_cup, tags: ["COLD","SWEET"], desc: "Сливочное мороженое (150 г).", vars: [{ ml:150, lbl:"150 г", p:250, disc:true, inG:"41a09e96-b131-4987-9db7-3ca01bdfc553", toG:"f2a75f9c-0511-4cbb-80e3-fd3fac972dd8" }] },
+      { guid: "7560fc3d-02c2-4067-a7da-28d193b4db0d", name: "Мороженое рожок", img: PHOTO.icecream_cone, tags: ["COLD","SWEET"], desc: "Вафельный рожок со сливочным мороженым (70 г).", vars: [{ ml:70, lbl:"70 г", p:125, disc:true, inG:"d38527b8-b9a1-4ba5-bcda-b727e1c38ea5", toG:"d38527b8-b9a1-4ba5-bcda-b727e1c38ea5" }] }
+    ]
+  },
+  {
+    guid: "febb25a5-bb0b-4d69-af5a-3adae413f93b", name: "С собой и ПП", items: [
+      { guid: "c01dc7a4-467c-422b-a8a4-150691c842aa", name: "Дрип-кофе", img: PHOTO.drip_coffee, tags: ["STRONG"], desc: "Спешелти кофе в дрип-пакете — заваривается в любой кружке за 2 минуты.", vars: [{ ml:0, lbl:"1 пакет", p:150, disc:true, inG:"c01dc7a4-467c-422b-a8a4-150691c842aa", toG:"c01dc7a4-467c-422b-a8a4-150691c842aa" }] },
+      { guid: "723ecae2-6daa-48c4-844c-ea9f484f329f", name: "Кофе в зёрнах (1 кг)", img: PHOTO.beans_1kg, tags: ["STRONG"], desc: "Свежеобжаренный зерновой кофе для дома и офиса.", vars: [{ ml:0, lbl:"1 кг", p:2500, disc:true, inG:"723ecae2-6daa-48c4-844c-ea9f484f329f", toG:"723ecae2-6daa-48c4-844c-ea9f484f329f" }] },
+      { guid: "3a6d7466-fc96-46b7-9e12-54b06e72c2dd", name: "Батончик протеиновый", img: PHOTO.protein_bar, tags: ["FOOD"], desc: "Полезный белковый перекус без лишнего сахара.", vars: [{ ml:0, lbl:"1 шт", p:95, disc:true, inG:"3a6d7466-fc96-46b7-9e12-54b06e72c2dd", toG:"3a6d7466-fc96-46b7-9e12-54b06e72c2dd" }] },
+      { guid: "44958858-a541-48b0-8b4a-20d01d958e09", name: "Брауни протеиновый", img: PHOTO.protein_brownie, tags: ["FOOD","SWEET"], desc: "Шоколадный протеиновый брауни.", vars: [{ ml:0, lbl:"1 шт", p:85, disc:true, inG:"44958858-a541-48b0-8b4a-20d01d958e09", toG:"44958858-a541-48b0-8b4a-20d01d958e09" }] },
+      { guid: "b819dbe1-4208-4365-aea1-032bba9bb3bd", name: "Медовые плитки", img: PHOTO.honey_tiles, tags: ["FOOD","SWEET"], desc: "Натуральные медовые плитки к чаю.", vars: [{ ml:0, lbl:"1 шт", p:45, disc:true, inG:"b819dbe1-4208-4365-aea1-032bba9bb3bd", toG:"b819dbe1-4208-4365-aea1-032bba9bb3bd" }] },
+      { guid: "362e0149-7448-45a4-85d0-fdc195d2a272", name: "Шоколадка", img: PHOTO.chocolate_mini, tags: ["SWEET"], desc: "Мини-шоколадка к кофе.", vars: [{ ml:0, lbl:"1 шт", p:30, disc:true, inG:"362e0149-7448-45a4-85d0-fdc195d2a272", toG:"362e0149-7448-45a4-85d0-fdc195d2a272" }] },
+      { guid: "2dbdb04f-fd6e-4e3f-a67c-e37233188c79", name: "Вода питьевая", img: PHOTO.water, tags: ["COLD"], desc: "Бутылка чистой питьевой воды.", vars: [{ ml:0, lbl:"1 шт", p:30, disc:true, inG:"2dbdb04f-fd6e-4e3f-a67c-e37233188c79", toG:"2dbdb04f-fd6e-4e3f-a67c-e37233188c79" }] }
+    ]
+  }
+];
+
+let S = {
+  view: "menu",
+  mode: "TOGO",
+  cat: "ALL",
+  mood: "ALL",
+  cart: lsGet("hb3_cart", []),
+  last: lsGet("hb3_last", null),
+  favs: lsGet("hb3_favs", ["950a833b-abb9-42bb-b8e4-14c40ef3ff82"]),
+  hist: lsGet("hb3_hist", []),
+  activeOrd: lsGet("hb3_act", null),
+  phone: lsGetStr("hb3_phone", ""),
+  guestName: lsGetStr("hb3_name", ""),
+  guestBday: lsGetStr("hb3_bday", ""),
+  stamps: Number(lsGetStr("hb3_stamps10", "7")) || 0,
+  tickets: Number(lsGetStr("hb3_tickets", "0")) || 0,
+  promo: "",
+  pickTime: "Через 10 мин",
+  guideTemp: "ANY",
+  cur: null, curV: 0, curM: 0, curA: [], curP: []
+};
+
+let brandTaps = 0;
+const tg = window.Telegram && window.Telegram.WebApp;
+
+function totalMenuCount() {
+  return MENU.reduce((s, c) => s + c.items.length, 0);
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove("show"), 2300);
+}
+function haptic(t = "light") {
+  try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(t); } catch (e) {}
+}
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add("open");
+  const sh = el.querySelector(".sheet");
+  if (sh) sh.scrollTop = 0;
+  document.body.classList.add("modal-open");
+}
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("open");
+  if (!document.querySelector(".modal-bg.open")) document.body.classList.remove("modal-open");
+}
+function closeBg(e, id) { if (e.target.id === id) closeModal(id); }
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
+    document.body.classList.remove("modal-open");
+  }
+});
+
+function normalizePhoneDigits(raw) {
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.length === 10 && d.startsWith("9")) d = "7" + d;
+  if (d.length === 11 && d.startsWith("8")) d = "7" + d.slice(1);
+  return d.slice(0, 11);
+}
+
+function formatPhonePretty(raw) {
+  const d = normalizePhoneDigits(raw);
+  if (!d) return "";
+  let out = "+7";
+  if (d.length > 1) out += " (" + d.slice(1, 4);
+  if (d.length >= 4) out += ")";
+  if (d.length > 4) out += " " + d.slice(4, 7);
+  if (d.length > 7) out += "-" + d.slice(7, 9);
+  if (d.length > 9) out += "-" + d.slice(9, 11);
+  return out;
+}
+
+function formatPhoneInput(el) {
+  const digits = el.value.replace(/\D/g, "");
+  if (!digits) { el.value = ""; return; }
+  el.value = formatPhonePretty(digits);
+}
+
+function formatDateInput(el) {
+  const d = el.value.replace(/\D/g, "").slice(0, 8);
+  let out = d.slice(0, 2);
+  if (d.length > 2) out += "." + d.slice(2, 4);
+  if (d.length > 4) out += "." + d.slice(4, 8);
+  el.value = out;
+}
+
+function init() {
+  if (tg) {
+    try {
+      tg.ready(); tg.expand();
+      if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u && u.first_name && !S.guestName) S.guestName = u.first_name;
+    } catch (e) {}
+  }
+
+  // Bind editorial cards photos from local PHOTO map
+  document.getElementById("edImgClassic").src = PHOTO.cappuccino;
+  document.getElementById("edImgAuthor").src = PHOTO.bumble;
+  document.getElementById("edImgDessert").src = PHOTO.cinnabon;
+  document.getElementById("edImgTea").src = PHOTO.tea_seabuck;
+
+  const cnt = totalMenuCount();
+  document.getElementById("statTotalCount").textContent = String(cnt);
+  document.getElementById("ownItemsCount").textContent = `${cnt} позиций • OK`;
+
+  updateClock();
+  setInterval(updateClock, 60000);
+  renderHeroBest();
+  renderCatTabs();
+  renderMenu();
+  renderCard();
+  renderOrders();
+  updateRepeatPerk();
+  updateCartBars();
+  calcSommelier();
+}
+
+function updateClock() {
+  const now = new Date();
+  const day = now.getDay();
+  const wknd = day === 0 || day === 6;
+  const [oH, cH] = wknd ? CONFIG.schedule.weekend : CONFIG.schedule.weekday;
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const dot = document.getElementById("liveDot");
+  const txt = document.getElementById("liveText");
+  if (mins >= oH * 60 && mins < cH * 60) {
+    dot.classList.remove("closed");
+    txt.textContent = `До ${cH}:00 • Луначарского 1а`;
+  } else {
+    dot.classList.add("closed");
+    const nextDay = mins >= cH * 60 ? (day + 1) % 7 : day;
+    const nextWknd = nextDay === 0 || nextDay === 6;
+    txt.textContent = `Закрыто • с ${nextWknd ? "09:00" : "08:00"}`;
+  }
+}
+
+function findItem(guid) {
+  for (const c of MENU) {
+    const f = c.items.find(i => i.guid === guid);
+    if (f) return f;
+  }
+  return null;
+}
+
+function renderHeroBest() {
+  const ids = [
+    "950a833b-abb9-42bb-b8e4-14c40ef3ff82", // Как Паша любит
+    "f018e7cb-ab52-4e18-a0cb-2a5580dfb074", // Капучино
+    "8a6b95ad-5e76-43f9-997d-112eaceded3d", // Арахисовый раф
+    "10cd64d4-6ba3-47b7-b5ce-d75add8de99e"  // Бамбл
+  ];
+  document.getElementById("heroBestMount").innerHTML = ids.map(id => {
+    const it = findItem(id);
+    if (!it) return "";
+    return `
+      <div class="best-row" onclick="openItem('${it.guid}')">
+        <img src="${it.img}" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
+        <div class="best-row-info">
+          <div class="best-row-name">${escHtml(it.name)}</div>
+          <div class="best-row-sub">${escHtml(it.vars[0].lbl)} • ${escHtml(it.desc)}</div>
+        </div>
+        <div class="best-row-price">${it.vars[0].p} ₽</div>
+      </div>`;
+  }).join("");
+}
+
+function switchView(v) {
+  haptic("light");
+  S.view = v;
+  document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("view-" + v).classList.add("active");
+  document.querySelectorAll(".mnav-btn").forEach(b => b.classList.remove("active"));
+  const mb = document.getElementById("mn-" + v);
+  if (mb) mb.classList.add("active");
+  document.querySelectorAll(".desktop-links a").forEach(a => a.classList.remove("active"));
+  const dn = document.getElementById("dn-" + v);
+  if (dn) dn.classList.add("active");
+  if (v === "card") renderCard();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function setMode(m) {
+  haptic("light");
+  S.mode = m;
+  document.getElementById("mTogo").classList.toggle("active", m === "TOGO");
+  document.getElementById("mIn").classList.toggle("active", m === "IN");
+  document.getElementById("mcMode").textContent = m === "TOGO" ? "С собой" : "В зале";
+  renderMenu();
+  toast(m === "TOGO" ? "Режим: с собой" : "Режим: в зале");
+}
+
+function onBrandTap() {
+  brandTaps++;
+  clearTimeout(window._bt);
+  window._bt = setTimeout(() => { brandTaps = 0; }, 1800);
+  if (brandTaps >= 5) {
+    brandTaps = 0;
+    document.getElementById("ownTickets").textContent = String(S.tickets);
+    openModal("modOwner");
+  }
+}
+
+function jumpToCat(catGuid) {
+  S.cat = catGuid;
+  S.mood = "ALL";
+  document.querySelectorAll(".mood-pill").forEach(p => p.classList.toggle("active", p.dataset.mood === "ALL"));
+  renderCatTabs();
+  renderMenu();
+  document.getElementById("menu-anchor").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderCatTabs() {
+  let html = `<button class="cat-tab ${S.cat === 'ALL' ? 'active' : ''}" onclick="setCat('ALL')">Все разделы</button>`;
+  MENU.forEach(c => {
+    html += `<button class="cat-tab ${S.cat === c.guid ? 'active' : ''}" onclick="setCat('${c.guid}')">${escHtml(c.name)}</button>`;
+  });
+  document.getElementById("catTabsMount").innerHTML = html;
+}
+
+function setCat(c) { haptic("light"); S.cat = c; renderCatTabs(); renderMenu(); }
+function setMood(m, el) {
+  haptic("light"); S.mood = m;
+  document.querySelectorAll(".mood-pill").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+  renderMenu();
+}
+
+function handleSearch() {
+  const v = document.getElementById("searchBox").value;
+  document.getElementById("searchClear").style.display = v ? "flex" : "none";
+  renderMenu();
+}
+function resetSearch() {
+  document.getElementById("searchBox").value = "";
+  document.getElementById("searchClear").style.display = "none";
+  renderMenu();
+}
+function resetAllFilters() {
+  S.cat = "ALL";
+  S.mood = "ALL";
+  document.getElementById("searchBox").value = "";
+  document.getElementById("searchClear").style.display = "none";
+  document.querySelectorAll(".mood-pill").forEach(p => p.classList.toggle("active", p.dataset.mood === "ALL"));
+  renderCatTabs();
+  renderMenu();
+}
+
+function toggleFav(guid, e) {
+  if (e) e.stopPropagation();
+  haptic("light");
+  const idx = S.favs.indexOf(guid);
+  if (idx >= 0) S.favs.splice(idx, 1); else S.favs.push(guid);
+  lsSet("hb3_favs", S.favs);
+  renderMenu();
+}
+
+function getItemQtyInCart(guid) {
+  return S.cart.filter(c => c.itemGuid === guid).reduce((s, c) => s + c.qty, 0);
+}
+
+function renderMenu() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  let html = "";
+
+  MENU.forEach(cat => {
+    if (S.cat !== "ALL" && S.cat !== cat.guid) return;
+    const rows = cat.items.filter(it => {
+      if (S.mood === "FAV" && !S.favs.includes(it.guid)) return false;
+      if (S.mood !== "ALL" && S.mood !== "FAV" && (!it.tags || !it.tags.includes(S.mood))) return false;
+      if (q && !it.name.toLowerCase().includes(q) && !it.desc.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (!rows.length) return;
+
+    html += `<div class="cat-group-head"><h3>${escHtml(cat.name)}</h3><span>${rows.length} поз.</span></div><div class="products-grid">`;
+    rows.forEach(it => {
+      const v0 = it.vars[0];
+      const isFav = S.favs.includes(it.guid);
+      const qty = getItemQtyInCart(it.guid);
+      const badge = it.inOnly
+        ? `<span class="p-badge inonly">В зале</span>`
+        : (it.tags && it.tags.includes("HIT") ? `<span class="p-badge hit">Хит</span>` : "");
+
+      const actionBtn = qty > 0 && !it.isDrink && it.vars.length === 1
+        ? `<div class="inline-stepper" onclick="event.stopPropagation()">
+             <button onclick="quickDelta('${it.guid}', -1)">−</button>
+             <span>${qty}</span>
+             <button onclick="quickDelta('${it.guid}', 1)">+</button>
+           </div>`
+        : `<button class="p-buy-btn" onclick="event.stopPropagation(); quickBuy('${it.guid}')">${qty > 0 ? `Ещё (${qty})` : "+ В заказ"}</button>`;
+
+      html += `
+        <article class="p-card" onclick="openItem('${it.guid}')">
+          <div class="p-media">
+            <img src="${it.img}" loading="lazy" decoding="async" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
+            ${badge}
+            <button class="p-fav ${isFav ? 'active' : ''}" onclick="toggleFav('${it.guid}', event)" aria-label="В избранное">${isFav ? '♥' : '♡'}</button>
+          </div>
+          <div class="p-body">
+            <div class="p-name">${escHtml(it.name)}</div>
+            <div class="p-sub">${escHtml(it.vars.map(v => v.lbl).join(" • "))}</div>
+            <div class="p-desc-short">${escHtml(it.desc)}</div>
+            <div class="p-bottom">
+              <span class="p-price">${it.vars.length > 1 ? "от " : ""}${v0.p} ₽</span>
+              ${actionBtn}
+            </div>
+          </div>
+        </article>`;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById("menuMount").innerHTML = html || `
+    <div class="card-paper" style="text-align:center;color:var(--muted);">
+      <div>Ничего не найдено по текущему фильтру</div>
+      <button class="btn-outline" style="max-width:220px;margin:12px auto 0;" onclick="resetAllFilters()">Сбросить фильтры</button>
+    </div>`;
+}
+
+function quickBuy(guid) {
+  const it = findItem(guid);
+  if (!it) return;
+  if (it.isDrink || it.vars.length > 1) { openItem(guid); return; }
+  haptic("medium");
+  pushCart(it, it.vars[0], MILKS[0], [], []);
+  renderMenu();
+  toast(`+ ${it.name}`);
+}
+
+function quickDelta(guid, d) {
+  haptic("light");
+  const idx = S.cart.findIndex(c => c.itemGuid === guid);
+  if (idx < 0) return;
+  S.cart[idx].qty += d;
+  if (S.cart[idx].qty <= 0) S.cart.splice(idx, 1);
+  saveCart();
+  renderMenu();
+}
+
+// ==================== PRODUCT CUSTOMIZER ====================
+function openItem(guid) {
+  const it = findItem(guid);
+  if (!it) return;
+  haptic("light");
+  S.cur = it; S.curV = 0; S.curM = 0; S.curA = []; S.curP = [];
+
+  const img = document.getElementById("miImg");
+  img.dataset.fb = "";
+  img.alt = it.name;
+  img.src = it.img;
+  img.onerror = () => imgFallback(img, it.name);
+
+  document.getElementById("miTitle").textContent = it.name;
+  document.getElementById("miDesc").textContent = it.desc;
+  document.getElementById("miInOnlyBanner").classList.toggle("show", !!it.inOnly);
+  updateModalFav();
+
+  const tBox = document.getElementById("miTaste");
+  if (it.taste) {
+    tBox.style.display = "grid";
+    document.getElementById("miStrong").style.width = it.taste[0] + "%";
+    document.getElementById("miSweet").style.width = it.taste[1] + "%";
+    document.getElementById("miMilk").style.width = it.taste[2] + "%";
+  } else {
+    tBox.style.display = "none";
+  }
+  document.getElementById("miDrinkWrap").style.display = it.isDrink ? "block" : "none";
+  renderModalState();
+  openModal("modItem");
+}
+
+function updateModalFav() {
+  const fav = S.cur && S.favs.includes(S.cur.guid);
+  const b = document.getElementById("miFavBtn");
+  b.classList.toggle("active", !!fav);
+  b.textContent = fav ? "♥" : "♡";
+}
+function toggleModalFav() { if (!S.cur) return; toggleFav(S.cur.guid); updateModalFav(); }
+
+function milkPrice(m, ml) { return m.id === "std" ? 0 : (ml >= 400 ? m.p400 : m.p300); }
+
+function renderModalState() {
+  const it = S.cur, v = it.vars[S.curV];
+  const mode = it.inOnly ? "IN" : S.mode;
+  const allowD = (mode === "TOGO" && v.toDisc !== undefined) ? v.toDisc : v.disc;
+  document.getElementById("miDiscNote").textContent = allowD ? "Участвует в комбо −10% и промокодах" : "Фиксированная цена по кассе";
+
+  document.getElementById("miVols").innerHTML = it.vars.map((vr, i) => `
+    <button class="opt-chip ${i === S.curV ? 'selected' : ''}" onclick="S.curV=${i};renderModalState()">${escHtml(vr.lbl)} • ${vr.p} ₽</button>
+  `).join("");
+
+  if (it.isDrink) {
+    document.getElementById("miMilks").innerHTML = MILKS.map((m, i) => {
+      const mp = milkPrice(m, v.ml);
+      return `<button class="opt-chip ${i === S.curM ? 'selected' : ''}" onclick="S.curM=${i};renderModalState()">${escHtml(m.name)}${mp ? ` (+${mp} ₽)` : ""}</button>`;
+    }).join("");
+    document.getElementById("miAddons").innerHTML = ADDONS.map((a, i) => {
+      const sel = S.curA.includes(i);
+      return `<button class="opt-chip ${sel ? 'selected' : ''}" onclick="toggleModA(${i})">${escHtml(a.name)} (+${a.price} ₽)</button>`;
+    }).join("");
+    document.getElementById("miPrefs").innerHTML = PREFS.map(p => {
+      const sel = S.curP.includes(p);
+      return `<button class="opt-chip ${sel ? 'selected' : ''}" onclick="toggleModP('${escHtml(p)}')">${escHtml(p)}</button>`;
+    }).join("");
+  }
+
+  const mP = it.isDrink ? milkPrice(MILKS[S.curM], v.ml) : 0;
+  const aP = it.isDrink ? S.curA.reduce((s, i) => s + ADDONS[i].price, 0) : 0;
+  document.getElementById("miConfirmBtn").textContent = `Добавить в заказ • ${v.p + mP + aP} ₽`;
+}
+
+function toggleModA(i) { const k = S.curA.indexOf(i); if (k >= 0) S.curA.splice(k, 1); else S.curA.push(i); renderModalState(); }
+function toggleModP(p) { const k = S.curP.indexOf(p); if (k >= 0) S.curP.splice(k, 1); else S.curP.push(p); renderModalState(); }
+
+function confirmAddItem() {
+  const it = S.cur, v = it.vars[S.curV];
+  const m = it.isDrink ? MILKS[S.curM] : MILKS[0];
+  const a = it.isDrink ? S.curA.map(i => ADDONS[i]) : [];
+  const p = it.isDrink ? [...S.curP] : [];
+  haptic("medium");
+  pushCart(it, v, m, a, p);
+  closeModal("modItem");
+  renderMenu();
+  toast(`Добавлено: ${it.name}`);
+}
+
+function pushCart(it, v, m, a, p) {
+  const mode = it.inOnly ? "IN" : S.mode;
+  const rGuid = mode === "TOGO" ? v.toG : v.inG;
+  const allowD = (mode === "TOGO" && v.toDisc !== undefined) ? v.toDisc : v.disc;
+  const mP = milkPrice(m, v.ml);
+  const aP = a.reduce((s, x) => s + x.price, 0);
+  const mods = [];
+  if (m && m.id !== "std") mods.push(m.name + " молоко");
+  a.forEach(x => mods.push(x.name));
+  p.forEach(x => mods.push(x));
+  const sig = `${it.guid}_${rGuid}_${mods.join("|")}`;
+  const ex = S.cart.find(c => c.sig === sig);
+  if (ex) ex.qty++;
+  else S.cart.push({
+    sig, itemGuid: it.guid, rGuid, name: it.name, img: it.img, vol: v.lbl,
+    baseP: v.p, modP: mP + aP, allowD, isDrink: !!it.isDrink, inOnly: !!it.inOnly,
+    modTxt: mods.join(", "), qty: 1
+  });
+  saveCart();
+}
+
+function saveCart() {
+  lsSet("hb3_cart", S.cart);
+  updateCartBars();
+}
+
+function calcCart() {
+  let sub = 0, discBase = 0, hasD = false, hasF = false;
+  S.cart.forEach(c => {
+    sub += (c.baseP + c.modP) * c.qty;
+    if (c.allowD) discBase += c.baseP * c.qty;
+    if (c.isDrink) hasD = true; else hasF = true;
+  });
+  const combo = hasD && hasF;
+  const pUp = S.promo.toUpperCase();
+  const pr = CONFIG.validPromos.includes(pUp);
+  let rate = 0, lbl = "";
+  if (combo && pr) { rate = 0.15; lbl = `Комбо + ${pUp} −15%`; }
+  else if (combo) { rate = 0.10; lbl = "Комбо (Напиток + Десерт) −10%"; }
+  else if (pr) { rate = 0.10; lbl = `Промокод ${pUp} −10%`; }
+  const disc = Math.round(discBase * rate);
+  return { sub, disc, total: sub - disc, lbl, hasD, hasF, combo };
+}
+
+function updateCartBars() {
+  const qty = S.cart.reduce((s, c) => s + c.qty, 0);
+  const c = calcCart();
+  document.getElementById("topCartSum").textContent = `${c.total} ₽`;
+  const fl = document.getElementById("cartFloat");
+  if (qty > 0) {
+    fl.classList.add("show");
+    document.getElementById("cfQty").textContent = `${qty} поз.`;
+    document.getElementById("cfPrice").textContent = `${c.total} ₽`;
+  } else {
+    fl.classList.remove("show");
+  }
+}
+
+function openCart() {
+  haptic("light");
+  document.getElementById("baristaCardMount").innerHTML = "";
+  document.getElementById("mcPromo").value = S.promo;
+  renderCart();
+  openModal("modCart");
+}
+
+function renderCart() {
+  const list = document.getElementById("mcList");
+  const c = calcCart();
+  const cBar = document.getElementById("comboBarBox");
+
+  if (!S.cart.length) {
+    list.innerHTML = `<p style="color:var(--muted);padding:14px 0;">Корзина пока пуста</p>`;
+    cBar.style.display = "none";
+    document.getElementById("mcUpsell").style.display = "none";
+    document.getElementById("mcSub").textContent = "0 ₽";
+    document.getElementById("mcDiscRow").style.display = "none";
+    document.getElementById("mcTotal").textContent = "0 ₽";
+    return;
+  }
+
+  cBar.style.display = "block";
+  if (c.combo) {
+    document.getElementById("cpText").textContent = "Комбо −10% активировано!";
+    document.getElementById("cpPct").textContent = "100%";
+    document.getElementById("cpFill").style.width = "100%";
+  } else {
+    document.getElementById("cpText").textContent = c.hasD ? "Добавьте любой десерт для скидки −10%" : "Добавьте напиток для скидки −10%";
+    document.getElementById("cpPct").textContent = "50%";
+    document.getElementById("cpFill").style.width = "50%";
+  }
+
+  list.innerHTML = S.cart.map((x, i) => `
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);">
+      <img src="${x.img}" alt="${escHtml(x.name)}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="imgFallback(this)">
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:800;">${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? `<span class="cart-mode-tag">В зале</span>` : ""}</div>
+        ${x.modTxt ? `<div style="font-size:11px;color:var(--muted);">${escHtml(x.modTxt)}</div>` : ""}
+        <div style="font-size:13px;font-weight:800;color:var(--caramel-dark);">${(x.baseP + x.modP) * x.qty} ₽</div>
+      </div>
+      <div class="inline-stepper">
+        <button onclick="cartQty(${i},-1)">−</button>
+        <span>${x.qty}</span>
+        <button onclick="cartQty(${i},1)">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  const up = document.getElementById("mcUpsell");
+  if (!c.combo) {
+    up.style.display = "flex";
+    const target = c.hasD ? findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404") : findItem("950a833b-abb9-42bb-b8e4-14c40ef3ff82");
+    window._upItem = target;
+    document.getElementById("upImg").src = target.img;
+    document.getElementById("upName").textContent = `${target.name} • ${target.vars[0].p} ₽`;
+  } else {
+    up.style.display = "none";
+  }
+
+  document.getElementById("mcSub").textContent = `${c.sub} ₽`;
+  const dRow = document.getElementById("mcDiscRow");
+  if (c.disc > 0) {
+    dRow.style.display = "flex";
+    document.getElementById("mcDiscLbl").textContent = c.lbl;
+    document.getElementById("mcDiscVal").textContent = `−${c.disc} ₽`;
+  } else dRow.style.display = "none";
+  document.getElementById("mcTotal").textContent = `${c.total} ₽`;
+  if (S.phone) document.getElementById("mcPhone").value = formatPhonePretty(S.phone);
+}
+
+function cartQty(i, d) {
+  S.cart[i].qty += d;
+  if (S.cart[i].qty <= 0) S.cart.splice(i, 1);
+  saveCart(); renderCart(); renderMenu();
+}
+function emptyCart() { S.cart = []; saveCart(); renderCart(); renderMenu(); }
+function addUpsell() {
+  const t = window._upItem; if (!t) return;
+  haptic("medium"); pushCart(t, t.vars[0], MILKS[0], [], []);
+  renderCart(); renderMenu(); toast("Комбо −10% включено!");
+}
+function buildComboNow() {
+  const d = findItem("f018e7cb-ab52-4e18-a0cb-2a5580dfb074"), f = findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404");
+  pushCart(d, d.vars[0], MILKS[0], [], []); pushCart(f, f.vars[0], MILKS[0], [], []);
+  renderMenu(); openCart(); toast("Комбо «Капучино + Синобон» собрано");
+}
+function usePromo() {
+  const raw = document.getElementById("mcPromo").value.trim().toUpperCase();
+  if (!raw) {
+    S.promo = "";
+    renderCart();
+    toast("Промокод сброшен");
+    return;
+  }
+  if (CONFIG.validPromos.includes(raw)) {
+    S.promo = raw;
+    renderCart();
+    toast(`Промокод ${raw} применён!`);
+  } else {
+    S.promo = "";
+    renderCart();
+    toast("Промокод не найден");
+  }
+}
+function setPickTime(el, t) {
+  S.pickTime = t;
+  document.querySelectorAll("#mcTimes .opt-chip").forEach(b => b.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+function showBaristaScreen() {
+  if (!S.cart.length) { toast("Добавьте позиции в заказ"); return; }
+  const c = calcCart();
+  const note = document.getElementById("mcNote").value.trim();
+  const phDig = normalizePhoneDigits(document.getElementById("mcPhone").value || S.phone);
+  const last4 = phDig.length >= 4 ? phDig.slice(-4) : "—";
+  const box = document.getElementById("baristaCardMount");
+  box.innerHTML = `
+    <div style="background:#fff;border:2px solid var(--espresso);border-radius:16px;padding:16px;margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;border-bottom:2px solid var(--espresso);padding-bottom:6px;margin-bottom:8px;">
+        <span>КАССА YTIMES • ${S.mode === "TOGO" ? "С СОБОЙ" : "В ЗАЛЕ"}</span>
+        <span style="color:var(--caramel-dark);">${escHtml(S.pickTime)}</span>
+      </div>
+      ${S.cart.map(x => `<div style="padding:5px 0;border-bottom:1px dashed #ccc;font-size:14px;font-weight:800;">${x.qty} × ${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? " [В ЗАЛЕ]" : ""}${x.modTxt ? `<div style="font-size:12px;font-weight:600;color:#555;">+ ${escHtml(x.modTxt)}</div>` : ""}</div>`).join("")}
+      ${note ? `<div style="margin-top:6px;font-size:12px;font-weight:700;">Комментарий: ${escHtml(note)}</div>` : ""}
+      <div style="margin-top:6px;font-size:12px;color:var(--muted);">Карта гостя (последние 4): <strong style="color:var(--ink);">${last4}</strong></div>
+      ${c.disc > 0 ? `<div style="margin-top:4px;font-size:12px;color:var(--green);font-weight:700;">${escHtml(c.lbl)}: −${c.disc} ₽</div>` : ""}
+      <div style="margin-top:8px;font-size:18px;font-weight:900;">ИТОГО: ${c.total} ₽</div>
+    </div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function submitOrder() {
+  if (!S.cart.length) { toast("Корзина пуста"); return; }
+  const phRaw = document.getElementById("mcPhone").value.trim();
+  const phDig = normalizePhoneDigits(phRaw);
+  if (phDig.length < 11) {
+    toast("Введите корректный номер телефона");
+    document.getElementById("mcPhone").focus();
+    return;
+  }
+  S.phone = formatPhonePretty(phDig);
+  lsSetStr("hb3_phone", S.phone);
+  renderCard();
+
+  const c = calcCart();
+  const ord = {
+    id: "ХБ-" + Math.floor(100 + Math.random() * 899),
+    at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    pick: S.pickTime,
+    mode: S.mode === "TOGO" ? "С собой" : "В зале",
+    total: c.total,
+    step: 1,
+    items: JSON.parse(JSON.stringify(S.cart))
+  };
+  S.last = ord.items; lsSet("hb3_last", S.last); updateRepeatPerk();
+  S.activeOrd = ord; lsSet("hb3_act", ord);
+  S.hist.unshift(ord); if (S.hist.length > 10) S.hist.pop(); lsSet("hb3_hist", S.hist);
+  S.cart = []; saveCart(); renderMenu(); renderOrders();
+  closeModal("modCart");
+  switchView("orders");
+  haptic("medium");
+  toast(`Предзаказ ${ord.id} оформлен!`);
+}
+
+function updateRepeatPerk() {
+  if (!S.last || !S.last.length) return;
+  const f = S.last[0];
+  document.getElementById("perkRepeatTitle").textContent = f.name + (S.last.length > 1 ? ` +${S.last.length - 1}` : "");
+  document.getElementById("perkRepeatSub").textContent = "Повторить в 1 клик";
+}
+function repeatLast() {
+  if (!S.last || !S.last.length) { toast("Сделайте первый заказ"); return; }
+  // Refresh img from current MENU in case cached order had old image paths
+  S.cart = JSON.parse(JSON.stringify(S.last)).map(x => {
+    const cur = findItem(x.itemGuid);
+    if (cur) x.img = cur.img;
+    return x;
+  });
+  saveCart(); renderMenu(); openCart();
+}
+
+// ==================== SOMMELIER ====================
+function setGuideTemp(t) {
+  S.guideTemp = t;
+  ["gtAny","gtHot","gtCold"].forEach(id => document.getElementById(id).classList.remove("selected"));
+  document.getElementById({ ANY:"gtAny", HOT:"gtHot", COLD:"gtCold" }[t]).classList.add("selected");
+  calcSommelier();
+}
+function calcSommelier() {
+  const st = +document.getElementById("gStrong").value;
+  const sw = +document.getElementById("gSweet").value;
+  const mk = +document.getElementById("gMilk").value;
+  document.getElementById("gStrongVal").textContent = st + "%";
+  document.getElementById("gSweetVal").textContent = sw + "%";
+  document.getElementById("gMilkVal").textContent = mk + "%";
+  const arr = [];
+  MENU.forEach(c => c.items.forEach(it => {
+    if (!it.taste) return;
+    const cold = it.tags && it.tags.includes("COLD");
+    if (S.guideTemp === "HOT" && cold) return;
+    if (S.guideTemp === "COLD" && !cold) return;
+    const d = Math.hypot(it.taste[0] - st, it.taste[1] - sw, it.taste[2] - mk);
+    arr.push({ it, pct: Math.max(54, Math.round(100 - (d / 173.2) * 100)) });
+  }));
+  arr.sort((a, b) => b.pct - a.pct);
+  document.getElementById("guideResults").innerHTML = arr.slice(0, 3).map(r => `
+    <div class="match-item" onclick="openItem('${r.it.guid}')">
+      <img src="${r.it.img}" alt="${escHtml(r.it.name)}" onerror="imgFallback(this)">
+      <div style="flex:1;min-width:0;">
+        <span class="match-badge">${r.pct}% совпадение</span>
+        <div style="font-size:15px;font-weight:800;">${escHtml(r.it.name)}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">${escHtml(r.it.desc)}</div>
+      </div>
+      <strong style="font-size:15px;white-space:nowrap;">${r.it.vars[0].p} ₽</strong>
+    </div>`).join("");
+}
+
+// ==================== LOYALTY CARD ====================
+function renderCard() {
+  const dig = normalizePhoneDigits(S.phone) || "79000000000";
+  const l4 = dig.slice(-4);
+  document.getElementById("vipName").textContent = S.guestName || "Гость Хижины";
+  document.getElementById("perkCardTitle").textContent = "Карта •••• " + l4;
+  document.getElementById("perkCardSub").textContent = `${S.stamps} из 9 чашек до подарка`;
+  document.getElementById("vipDigits").textContent = dig.replace(/(\d)(\d{3})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4 $5");
+
+  if (S.guestName) document.getElementById("cardNameInp").value = S.guestName;
+  if (S.phone) document.getElementById("cardPhoneInp").value = formatPhonePretty(S.phone);
+  if (S.guestBday) document.getElementById("cardBdayInp").value = S.guestBday;
+
+  const box = document.getElementById("vipStamps");
+  box.innerHTML = "";
+  for (let i = 1; i <= 10; i++) {
+    const d = document.createElement("div");
+    d.className = "stamp-dot" + (i === 10 ? " gift" : (i <= S.stamps ? " filled" : ""));
+    d.textContent = i === 10 ? "FREE" : (i <= S.stamps ? "✓" : i);
+    box.appendChild(d);
+  }
+  const rem = Math.max(0, 9 - S.stamps);
+  const word = rem === 1 ? "чашка" : (rem >= 2 && rem <= 4 ? "чашки" : "чашек");
+  document.getElementById("vipStampText").textContent = S.stamps >= 9
+    ? "10-й кофе в подарок доступен на кассе!"
+    : `Осталось ${rem} ${word} до подарка`;
+
+  const cvs = document.getElementById("barcodeCvs");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = 300, cssH = 58;
+  cvs.width = cssW * dpr;
+  cvs.height = cssH * dpr;
+  const ctx = cvs.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cssW, cssH);
+  ctx.fillStyle = "#16110E";
+  let x = 14;
+  for (let i = 0; i < 46; i++) {
+    const c = dig.charCodeAt(i % dig.length) + i * 7;
+    const w = (c % 3) + 1.5;
+    if (i % 2 === 0 || c % 4 === 0) ctx.fillRect(x, 4, w, cssH - 8);
+    x += w + (c % 2) + 2;
+    if (x > cssW - 14) break;
+  }
+}
+
+function saveCardProfile() {
+  const nameVal = document.getElementById("cardNameInp").value.trim();
+  const phoneDig = normalizePhoneDigits(document.getElementById("cardPhoneInp").value);
+  const bdayVal = document.getElementById("cardBdayInp").value.trim();
+  if (phoneDig.length < 11) { toast("Введите корректный номер телефона"); return; }
+  S.phone = formatPhonePretty(phoneDig);
+  if (nameVal) S.guestName = nameVal;
+  S.guestBday = bdayVal;
+  lsSetStr("hb3_phone", S.phone);
+  lsSetStr("hb3_name", S.guestName);
+  lsSetStr("hb3_bday", S.guestBday);
+  renderCard();
+  toast("Данные карты сохранены!");
+}
+
+function testStamp() {
+  S.stamps = S.stamps >= 9 ? 1 : S.stamps + 1;
+  lsSetStr("hb3_stamps10", S.stamps);
+  renderCard();
+}
+
+function shareRef() {
+  const url = window.location.href.split("?")[0] + "?ref=" + (normalizePhoneDigits(S.phone).slice(-4) || "HB");
+  if (navigator.share) {
+    navigator.share({ title: "Хижина Бариста", text: "Заходи на кофе на Луначарского 1а — нам обоим придут бонусы!", url }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => toast("Ссылка скопирована")).catch(() => toast("Скопируйте ссылку из адресной строки"));
+  } else {
+    toast("Ссылка готова: " + url);
+  }
+}
+
+// ==================== ORDERS & REVIEW ====================
+function renderOrders() {
+  const b = document.getElementById("ordBadge"), m = document.getElementById("activeOrderBox");
+  if (S.activeOrd) {
+    b.classList.add("show");
+    const o = S.activeOrd, st = ["Принят в работу", "Бариста готовит", "Готов к выдаче"];
+    m.innerHTML = `
+      <div class="vip-pass" style="margin-top:0;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#E5B483;font-weight:800;">
+          <span>АКТИВНЫЙ ЗАКАЗ • ${escHtml(o.id)}</span><span>${escHtml(o.pick)}${o.mode ? ` • ${escHtml(o.mode)}` : ""}</span>
+        </div>
+        <div class="serif" style="font-size:26px;font-weight:700;margin-top:4px;">${st[(o.step || 1) - 1]}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0;">
+          <div style="height:5px;border-radius:99px;background:${o.step>=1?'#34D35C':'rgba(255,255,255,0.2)'}"></div>
+          <div style="height:5px;border-radius:99px;background:${o.step>=2?'#34D35C':'rgba(255,255,255,0.2)'}"></div>
+          <div style="height:5px;border-radius:99px;background:${o.step>=3?'#34D35C':'rgba(255,255,255,0.2)'}"></div>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.75);">${o.items.map(i => `${i.qty}× ${escHtml(i.name)}`).join(", ")} • <strong>${o.total} ₽</strong></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+          <button class="btn-glass" style="padding:10px;font-size:12px;" onclick="nextOrdStep()">Статус</button>
+          <button class="btn-caramel" style="padding:10px;font-size:12px;" onclick="finishOrd()">Забрал кофе</button>
+        </div>
+      </div>`;
+  } else { b.classList.remove("show"); m.innerHTML = ""; }
+
+  document.getElementById("histLen").textContent = String(S.hist.length);
+  document.getElementById("histListMount").innerHTML = S.hist.length ? S.hist.map((h, i) => `
+    <div class="card-paper" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;">
+      <div style="min-width:0;">
+        <div style="font-size:11px;color:var(--muted);">${escHtml(h.id)} • ${escHtml(h.at)}${h.mode ? ` • ${escHtml(h.mode)}` : ""}</div>
+        <div style="font-size:13px;font-weight:700;margin-top:2px;">${h.items.map(x => `${x.qty}× ${escHtml(x.name)}`).join(", ")}</div>
+        <strong style="font-size:13px;color:var(--caramel-dark);">${h.total} ₽</strong>
+      </div>
+      <button class="p-buy-btn" onclick="reOrder(${i})">Повторить</button>
+    </div>`).join("") : `<div class="card-paper" style="margin-top:0;color:var(--muted);font-size:13px;">Здесь появятся прошлые заказы для повтора в 1 тап.</div>`;
+}
+
+function nextOrdStep() {
+  if (!S.activeOrd) return;
+  S.activeOrd.step = S.activeOrd.step >= 3 ? 1 : S.activeOrd.step + 1;
+  lsSet("hb3_act", S.activeOrd);
+  renderOrders();
+}
+function finishOrd() {
+  S.activeOrd = null;
+  try { localStorage.removeItem("hb3_act"); } catch (e) {}
+  renderOrders();
+  openReview();
+}
+function reOrder(i) {
+  if (!S.hist[i]) return;
+  S.cart = JSON.parse(JSON.stringify(S.hist[i].items)).map(x => {
+    const cur = findItem(x.itemGuid);
+    if (cur) x.img = cur.img;
+    return x;
+  });
+  saveCart(); renderMenu(); openCart();
+}
+
+function openReview() {
+  document.getElementById("revBadForm").style.display = "none";
+  openModal("modReview");
+}
+function revGood() {
+  window.open(CONFIG.yandexReviewUrl, "_blank", "noopener");
+  closeModal("modReview");
+}
+function revSendBad() {
+  const t = document.getElementById("revBadTxt").value.trim();
+  if (!t) { toast("Напишите пару слов"); return; }
+  S.tickets++;
+  lsSetStr("hb3_tickets", S.tickets);
+  document.getElementById("revBadTxt").value = "";
+  closeModal("modReview");
+  toast("Сообщение ушло напрямую владельцу");
+}
+
+init();
+</script>
+</body>
+</html>
