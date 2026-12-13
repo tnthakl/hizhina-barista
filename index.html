@@ -562,6 +562,129 @@
     .sheet { border-radius: 26px; max-height: 86vh; }
   }
 </style>
+<style id="ny-theme-style">
+  :root {
+    --ny-pine: #1B3B2B;
+    --ny-pine-dark: #11261B;
+    --ny-gold: #E5B468;
+    --ny-gold-bright: #FFE099;
+    --ny-berry: #9E2A2B;
+  }
+
+  /* Тёплая гирлянда под верхней панелью */
+  .ny-garland-bar {
+    position: relative;
+    width: 100%;
+    height: 22px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 30;
+    margin-bottom: -10px;
+  }
+  .ny-garland-bar svg {
+    width: 100%;
+    height: 22px;
+    display: block;
+  }
+  @keyframes nyTwinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.88); }
+  }
+  .ny-bulb {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nyTwinkle 2.8s ease-in-out infinite;
+  }
+  .ny-bulb:nth-child(2n) { animation-delay: 0.9s; animation-duration: 3.3s; }
+  .ny-bulb:nth-child(3n) { animation-delay: 1.7s; animation-duration: 2.5s; }
+
+  /* Мягкий снег / золотые искорки на первом экране */
+  .hero { position: relative; overflow: hidden; }
+  .ny-snow-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  @keyframes nySnowFall {
+    0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+    15% { opacity: 0.75; }
+    85% { opacity: 0.65; }
+    100% { transform: translate3d(18px, 420px, 0); opacity: 0; }
+  }
+  .ny-flake {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF8E7 0%, rgba(255,224,153,0.2) 100%);
+    animation: nySnowFall linear infinite;
+  }
+
+  /* Новогодняя обводка карточек с гирляндой и ёлочной игрушкой */
+  .ny-item-card {
+    position: relative !important;
+    border: 1.5px solid var(--ny-gold) !important;
+    box-shadow: 0 8px 22px rgba(27, 59, 43, 0.16), inset 0 0 0 1px rgba(255, 224, 153, 0.45) !important;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FBF5EA 100%) !important;
+  }
+  .ny-card-garland {
+    position: absolute;
+    top: -2px;
+    left: 6px;
+    right: 6px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .ny-bauble-badge {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, var(--ny-pine) 0%, var(--ny-pine-dark) 100%);
+    color: var(--ny-gold-bright);
+    border: 1px solid rgba(229, 180, 104, 0.7);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    padding: 3px 8px 3px 6px;
+    border-radius: 99px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+  }
+  .ny-row-highlight {
+    border: 1px solid rgba(229, 180, 104, 0.55) !important;
+    background: linear-gradient(90deg, rgba(27, 59, 43, 0.45) 0%, rgba(20, 15, 12, 0.2) 100%) !important;
+  }
+
+  /* Пожелание от бариста в корзине/заказе */
+  .ny-wish-box {
+    margin: 12px 0;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1B3B2B 0%, #14281E 100%);
+    border: 1px solid rgba(229, 180, 104, 0.5);
+    color: #FDF6EC;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .ny-wish-box strong {
+    display: block;
+    color: #FFE099;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ny-bulb, .ny-flake { animation: none !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -2160,6 +2283,103 @@ function revSendBad() {
 }
 
 init();
+</script>
+<script id="ny-theme-script">
+(function() {
+  const NY_KEYWORDS = [
+    'новогод', 'мандарин', 'имбирн', 'прянич', 'хвойн',
+    'глинтвейн', 'елов', 'зимн', 'кориц', 'апельсин'
+  ];
+
+  const GARLAND_SVG = `
+    <svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,3 Q45,17 90,4 T180,4 T270,4 T360,3" fill="none" stroke="rgba(229,180,104,0.55)" stroke-width="1.2"/>
+      <circle class="ny-bulb" cx="25" cy="9" r="3" fill="#FFE099"/>
+      <circle class="ny-bulb" cx="65" cy="11" r="3.2" fill="#E05A47"/>
+      <circle class="ny-bulb" cx="115" cy="9" r="3" fill="#FFE099"/>
+      <circle class="ny-bulb" cx="155" cy="11" r="3" fill="#6BCB77"/>
+      <circle class="ny-bulb" cx="205" cy="9" r="3.2" fill="#FFE099"/>
+      <circle class="ny-bulb" cx="245" cy="11" r="3" fill="#E05A47"/>
+      <circle class="ny-bulb" cx="295" cy="9" r="3" fill="#FFE099"/>
+      <circle class="ny-bulb" cx="335" cy="10" r="3" fill="#6BCB77"/>
+    </svg>`;
+
+  const BAUBLE_ICON = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="10" y="2" width="4" height="3" rx="1" fill="#FFE099"/>
+      <circle cx="12" cy="13" r="8" fill="#B8322E" stroke="#FFE099" stroke-width="1.6"/>
+      <path d="M8.5 11.5C9.5 10 11 9.5 12.5 9.5" stroke="#FFE099" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>`;
+
+  function initGarlandAndSnow() {
+    const hero = document.querySelector('.hero');
+    if (hero && !hero.querySelector('.ny-snow-layer')) {
+      const bar = document.createElement('div');
+      bar.className = 'ny-garland-bar';
+      bar.innerHTML = GARLAND_SVG;
+      hero.insertBefore(bar, hero.firstChild);
+
+      const snow = document.createElement('div');
+      snow.className = 'ny-snow-layer';
+      for (let i = 0; i < 14; i++) {
+        const f = document.createElement('span');
+        f.className = 'ny-flake';
+        const size = (i % 3 === 0) ? 4 : 2.5;
+        f.style.width = size + 'px';
+        f.style.height = size + 'px';
+        f.style.left = ((i * 7.3) % 98) + '%';
+        f.style.animationDuration = (6 + (i % 5) * 1.4) + 's';
+        f.style.animationDelay = ((i * 0.7) % 5) + 's';
+        snow.appendChild(f);
+      }
+      hero.insertBefore(snow, hero.firstChild);
+
+      const eyebrow = hero.querySelector('.hero-eyebrow');
+      if (eyebrow && !eyebrow.dataset.nyDone) {
+        eyebrow.textContent = 'УНЕЧА • ЛУНАЧАРСКОГО 1А • НОВОГОДНЕЕ МЕНЮ';
+        eyebrow.dataset.nyDone = '1';
+      }
+    }
+  }
+
+  function decorateNewYearCards() {
+    document.querySelectorAll('.product-card, .menu-card, [class*="card"]').forEach(card => {
+      if (card.classList.contains('perk-card') || card.dataset.nyChecked) return;
+      const txt = (card.textContent || '').toLowerCase();
+      const isNY = card.dataset.ny === '1' || NY_KEYWORDS.some(k => txt.includes(k));
+      if (isNY && card.querySelector('img')) {
+        card.classList.add('ny-item-card');
+        if (!card.querySelector('.ny-card-garland')) {
+          const g = document.createElement('div');
+          g.className = 'ny-card-garland';
+          g.innerHTML = GARLAND_SVG;
+          card.appendChild(g);
+        }
+        if (!card.querySelector('.ny-bauble-badge')) {
+          const b = document.createElement('div');
+          b.className = 'ny-bauble-badge';
+          b.innerHTML = BAUBLE_ICON + '<span>Новогоднее</span>';
+          card.appendChild(b);
+        }
+      }
+      card.dataset.nyChecked = '1';
+    });
+
+    document.querySelectorAll('.best-row').forEach(row => {
+      const txt = (row.textContent || '').toLowerCase();
+      if (NY_KEYWORDS.some(k => txt.includes(k))) {
+        row.classList.add('ny-row-highlight');
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initGarlandAndSnow();
+    decorateNewYearCards();
+    const obs = new MutationObserver(() => decorateNewYearCards());
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
 </script>
 </body>
 </html>
