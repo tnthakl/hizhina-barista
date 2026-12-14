@@ -1,0 +1,38 @@
+name: Sync Menu from YTimes
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch menu from YTimes
+        env:
+          YTIMES_TOKEN: ${{ secrets.YTIMES_TOKEN }}
+        run: python3 sync_ytimes.py
+
+      - name: Commit updated menu.json
+        run: |
+          if [ -n "$(git status --porcelain menu.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add menu.json
+            git commit -m "chore: sync menu from YTimes"
+            git push
+          else
+            echo "No menu changes."
+          fi

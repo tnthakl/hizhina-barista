@@ -1371,7 +1371,7 @@ const ADDONS = [
 const PREFS = ["Без сахара", "Погорячее", "Тёплый 60°C", "С корицей"];
 
 // ==================== ПОЛНОЕ РЕАЛЬНОЕ МЕНЮ (90 ПОЗИЦИЙ) ====================
-const MENU = [
+let MENU = [
   {
     guid: "8f6dfb4f-b910-499c-a1d9-563e8b0810cd", name: "Классика", items: [
       { guid: "f018e7cb-ab52-4e18-a0cb-2a5580dfb074", name: "Капучино", img: PHOTO.cappuccino, tags: ["HIT","STRONG"], taste: [65,25,70], isDrink: true, desc: "Насыщенный эспрессо с плотной глянцевой молочной пеной.", vars: [{ ml:300, lbl:"300 мл", p:165, disc:true, inG:"4e50d81a-e477-4731-b646-6ec740364ade", toG:"fc15d4a0-c91d-455d-90ab-71878f40ad74" }, { ml:400, lbl:"400 мл", p:220, disc:true, inG:"b5fdc7cb-72ac-4227-8ef4-ca48ad2e2ab9", toG:"6f13ad1c-8f46-4531-a8b7-16fc3f6e4084" }] },
@@ -2683,6 +2683,26 @@ init();
 
     if (typeof window.renderCard === 'function') window.renderCard();
   });
+})();
+</script>
+<script id="hb-live-menu-script">
+(function() {
+  'use strict';
+  fetch('./menu.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!Array.isArray(data) || !data.length) return;
+      const valid = data.filter(c => c && typeof c.name === 'string' && Array.isArray(c.items) && c.items.length > 0);
+      if (!valid.length) return;
+      MENU = valid;
+      const total = MENU.reduce((acc, c) => acc + c.items.length, 0);
+      const cntEl = document.getElementById('ownItemsCount');
+      if (cntEl) cntEl.textContent = total + ' позиций • YTimes OK';
+      if (typeof window.renderCats === 'function') window.renderCats();
+      if (typeof window.renderBest === 'function') window.renderBest();
+      if (typeof window.renderMenu === 'function') window.renderMenu();
+    })
+    .catch(() => {});
 })();
 </script>
 </body>
