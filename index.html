@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://tnthakl.github.io; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16110E">
@@ -893,7 +891,7 @@
           <div class="perk-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           </div>
-          <div><strong id="perkCardTitle">Карта КОД ГОСТЯ</strong><span id="perkCardSub">7 из 9 чашек до подарка</span></div>
+          <div><strong id="perkCardTitle">Карта •••• 4821</strong><span id="perkCardSub">7 из 9 чашек до подарка</span></div>
         </div>
 
         <div class="perk-card" onclick="buildComboNow()">
@@ -1611,7 +1609,7 @@ function init() {
   document.getElementById("ownItemsCount").textContent = `${cnt} позиций • OK`;
 
   updateClock();
-  setInterval(updateClock, 6----);
+  setInterval(updateClock, 60000);
   renderHeroBest();
   renderCatTabs();
   renderMenu();
@@ -2211,7 +2209,7 @@ function calcSommelier() {
 
 // ==================== LOYALTY CARD ====================
 function renderCard() {
-  const dig = normalizePhoneDigits(S.phone) || "79--------0";
+  const dig = normalizePhoneDigits(S.phone) || "79000000000";
   const l4 = dig.slice(-4);
   document.getElementById("vipName").textContent = S.guestName || "Гость Хижины";
   document.getElementById("perkCardTitle").textContent = "Карта •••• " + l4;
@@ -2474,7 +2472,6 @@ init();
 (function() {
   'use strict';
 
-  // 1. Защита от открытия в чужом iframe (Clickjacking)
   if (window.top !== window.self) {
     try { window.top.location = window.self.location; } catch (e) { document.body.innerHTML = ''; }
   }
@@ -2482,10 +2479,7 @@ init();
   const BARISTA_PIN = '1919';
   const STORE_KEY = 'hb_loyalty_v2';
   const RATE_KEY = 'hb_order_guard_v1';
-  const OPEN_HOUR = 8;
-  const CLOSE_HOUR = 23;
 
-  // 2. Санитайзер строк и безопасный JSON.parse против Prototype Pollution
   window.hbEscHTML = function(str) {
     return String(str ?? '')
       .replace(/&/g, '&amp;')
@@ -2495,7 +2489,7 @@ init();
       .replace(/'/g, '&#39;');
   };
 
-  window.hbSafeJSONParse = function(raw, fallback) {
+  function safeParse(raw, fallback) {
     try {
       if (!raw || typeof raw !== 'string') return fallback;
       const parsed = JSON.parse(raw, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
@@ -2503,7 +2497,7 @@ init();
     } catch (e) {
       return fallback;
     }
-  };
+  }
 
   function notify(msg) {
     const old = document.querySelector('.hb-sec-toast');
@@ -2515,14 +2509,11 @@ init();
     setTimeout(() => el.remove(), 3600);
   }
 
-  // 3. Проверка рабочего времени кофейни (МСК UTC+3)
   function isShopOpen() {
-    const now = new Date();
-    const mskHour = (now.getUTCHours() + 3) % 24;
-    return mskHour >= OPEN_HOUR && mskHour < CLOSE_HOUR;
+    const mskHour = (new Date().getUTCHours() + 3) % 24;
+    return mskHour >= 8 && mskHour < 23;
   }
 
-  // 4. Валидация телефона и защита от спама заказами
   function normalizePhone(raw) {
     const digits = String(raw || '').replace(/\D/g, '');
     if (digits.length === 11 && (digits[0] === '7' || digits[0] === '8')) return '+7' + digits.slice(1);
@@ -2535,7 +2526,7 @@ init();
       notify('Кофейня сейчас закрыта. Предзаказы принимаются с 08:00 до 23:00.');
       return false;
     }
-    const guard = window.hbSafeJSONParse(localStorage.getItem(RATE_KEY), { lastTs: 0, countHour: 0, hourStart: 0 });
+    const guard = safeParse(localStorage.getItem(RATE_KEY), { lastTs: 0, countHour: 0, hourStart: 0 });
     const now = Date.now();
     if (now - guard.lastTs < 60000) {
       const waitSec = Math.ceil((60000 - (now - guard.lastTs)) / 1000);
@@ -2547,14 +2538,12 @@ init();
       guard.countHour = 0;
     }
     if (guard.countHour >= 3) {
-      notify('Достигнут лимит предзаказов (не более 3 в час с одного устройства).');
+      notify('Лимит предзаказов: не более 3 в час с одного устройства.');
       return false;
     }
-    if (phoneRaw !== undefined && phoneRaw !== null && String(phoneRaw).trim() !== '') {
-      if (!normalizePhone(phoneRaw)) {
-        notify('Введите корректный номер телефона РФ (+7 9XX XXX-XX-XX).');
-        return false;
-      }
+    if (phoneRaw && String(phoneRaw).trim() !== '' && !normalizePhone(phoneRaw)) {
+      notify('Введите корректный номер телефона РФ (+7 9XX XXX-XX-XX).');
+      return false;
     }
     guard.lastTs = now;
     guard.countHour += 1;
@@ -2562,7 +2551,6 @@ init();
     return true;
   }
 
-  // 5. Крипто-подпись карты лояльности (защита от подделки баланса в localStorage)
   function signState(stamps, code, nonce) {
     const raw = `HB|${stamps}|${code}|${nonce}|Unecha2026`;
     let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -2578,13 +2566,8 @@ init();
   function getLoyaltyState() {
     const defCode = String(1000 + (Math.abs(navigator.userAgent.length * 137) % 8999));
     const def = { stamps: 0, code: defCode, nonce: 1, sig: signState(0, defCode, 1) };
-    const st = window.hbSafeJSONParse(localStorage.getItem(STORE_KEY), null);
-    if (!st || typeof st.stamps !== 'number' || st.stamps < 0 || st.stamps > 9) {
-      localStorage.setItem(STORE_KEY, JSON.stringify(def));
-      return def;
-    }
-    if (signState(st.stamps, st.code, st.nonce) !== st.sig) {
-      // Обнаружена ручная правка хранилища — сброс
+    const st = safeParse(localStorage.getItem(STORE_KEY), null);
+    if (!st || typeof st.stamps !== 'number' || st.stamps < 0 || st.stamps > 9 || signState(st.stamps, st.code, st.nonce) !== st.sig) {
       localStorage.setItem(STORE_KEY, JSON.stringify(def));
       return def;
     }
@@ -2598,14 +2581,11 @@ init();
     localStorage.setItem(STORE_KEY, JSON.stringify(st));
   }
 
-  // 6. Живая карточка проверки для бариста (вместо сканера QR)
   function injectBaristaVerification() {
-    const targets = document.querySelectorAll('[id*="loyalty"], [class*="loyalty"], [class*="card-modal"], #tab-card, [data-tab="card"]');
+    const targets = document.querySelectorAll('#tab-card, [data-tab="card"], [id*="loyalty"], [class*="loyalty"]');
     const st = getLoyaltyState();
     targets.forEach(box => {
       if (box.dataset.hbVerified || box.offsetHeight < 80) return;
-      const txt = (box.textContent || '').toLowerCase();
-      if (!txt.includes('чашек') && !txt.includes('бесплатно') && !txt.includes('карта')) return;
       box.dataset.hbVerified = '1';
 
       const wrap = document.createElement('div');
@@ -2624,8 +2604,7 @@ init();
 
       const clockEl = wrap.querySelector('.hb-live-clock');
       setInterval(() => {
-        const d = new Date();
-        clockEl.textContent = d.toTimeString().slice(0, 8);
+        clockEl.textContent = new Date().toTimeString().slice(0, 8);
       }, 1000);
 
       wrap.querySelector('.hb-redeem-btn').addEventListener('click', () => {
@@ -2648,22 +2627,19 @@ init();
     });
   }
 
-  // 7. Перехват оформления заказа для проверки времени, телефона и защиты от спама
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button');
     if (!btn) return;
     const label = (btn.textContent || '').toLowerCase();
     if (label.includes('оформить заказ') || label.includes('отправить заказ') || label.includes('подтвердить заказ')) {
       const phoneInput = document.querySelector('input[type="tel"], input[name*="phone"], input[placeholder*="телефон" i]');
-      const phoneVal = phoneInput ? phoneInput.value : '';
-      if (!canPlaceOrder(phoneVal)) {
+      if (!canPlaceOrder(phoneInput ? phoneInput.value : '')) {
         e.preventDefault();
         e.stopImmediatePropagation();
       }
     }
   }, true);
 
-  // Удаляем любые ссылки/кнопки с тестовыми атрибутами
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-test], [data-demo], .test-btn, .debug-panel').forEach(el => el.remove());
     getLoyaltyState();
