@@ -2600,7 +2600,7 @@ init();
 
   // 6. Живая карточка проверки для бариста (вместо сканера QR)
   function injectBaristaVerification() {
-    const targets = document.querySelectorAll('[id*="card"], [class*="loyalty"], [class*="card-modal"], [id*="order"]');
+    const targets = document.querySelectorAll('[id*="loyalty"], [class*="loyalty"], [class*="card-modal"], #tab-card, [data-tab="card"]');
     const st = getLoyaltyState();
     targets.forEach(box => {
       if (box.dataset.hbVerified || box.offsetHeight < 80) return;
