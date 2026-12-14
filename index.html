@@ -796,7 +796,7 @@
       <div>
         <span class="hero-eyebrow">Унеча • Луначарского 1а • 10-й кофе бесплатно</span>
         <h1>Утро начинается<br>с <em>честного кофе</em></h1>
-        <p class="hero-lead">Свежеобжаренное зерно, авторские рафы, домашняя кондитерка и предзаказ без очереди прямо на кассу «Хижины Бариста».</p>
+        <p class="hero-lead">Свежеобжаренное зерно, авторские рафы, домашняя кондитерка и предзаказ без очереди в кофейню «Хижина Бариста».</p>
         <div class="hero-actions">
           <button class="btn-caramel" onclick="document.getElementById('menu-anchor').scrollIntoView({behavior:'smooth'})">Открыть меню</button>
           <button class="btn-glass" onclick="openItem('950a833b-abb9-42bb-b8e4-14c40ef3ff82')">★ «Как Паша любит» • 170 ₽</button>
@@ -969,13 +969,13 @@
   </div>
 </div>
 
-<!-- ==================== VIEW 3: КАРТА ГОСТЯ YTIMES ==================== -->
+<!-- ==================== VIEW 3: КАРТА ГОСТЯ ==================== -->
 <div class="view-panel" id="view-card">
   <div class="wrap" style="padding-top:14px;">
     <div class="vip-pass">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <div>
-          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:#E5B483;font-weight:800;">Карта лояльности YTimes</div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:#E5B483;font-weight:800;">Карта гостя</div>
           <div class="serif" style="font-size:28px;font-weight:700;margin-top:2px;" id="vipName">Гость Хижины</div>
         </div>
         <span style="background:rgba(255,255,255,0.12);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;">10-й бесплатно</span>
@@ -983,23 +983,20 @@
 
       <div class="barcode-paper" style="padding:18px 14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.6px;text-transform:uppercase;">
-          <span>КОД ДНЯ ДЛЯ БАРИСТА</span>
+          <span>КОД ДНЯ</span>
           <span id="vipCodeDate" style="color:var(--caramel-dark);">--.--.----</span>
         </div>
         <div style="font-family:monospace;font-size:40px;font-weight:900;letter-spacing:8px;margin-top:8px;color:var(--ink);line-height:1.1;" id="vipLast4">----</div>
-        <div style="font-family:monospace;font-size:12.5px;font-weight:700;letter-spacing:0.6px;margin-top:8px;color:var(--muted);" id="vipDigits">Укажите номер телефона в анкете ниже</div>
+        <div style="font-family:monospace;font-size:12.5px;font-weight:700;letter-spacing:0.6px;margin-top:8px;color:var(--muted);" id="vipDigits">Укажите телефон в анкете ниже</div>
       </div>
 
-      <div class="hb-card-info">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#FFE099;">
-          <span>● Новый код каждые 24 ч</span>
-          <span id="vipLiveClock" style="font-family:monospace;">--:--:--</span>
-        </div>
-        <div style="margin-top:4px;font-size:11px;font-weight:700;color:#D7B48A;" id="vipResetTimer">Смена кода в 00:00 МСК</div>
-        <p style="margin:6px 0 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,0.8);">
-          Как на WB и Ozon: код обновляется каждый день и не совпадает с другими гостями. Учёт чашек ведётся на кассе YTimes.
-        </p>
+      <div class="stamps-row" id="vipStamps"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:rgba(255,255,255,0.8);">
+        <span id="vipStampText">0 из 9 чашек до подарка</span>
+        <span id="vipLiveClock" style="font-family:monospace;font-weight:800;color:#E5B483;">--:--:--</span>
       </div>
+
+      
         <p style="margin:6px 0 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,0.8);">
           Сканер и штрих-код не нужны — просто назовите бариста 4 цифры выше. Реальное число чашек хранится на кассе по вашему номеру телефона.
         </p>
@@ -1007,8 +1004,8 @@
     </div>
 
     <div class="card-paper">
-      <strong style="font-size:15px;">Анкета карты гостя (YTimes)</strong>
-      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Не нужно качать Wallet на Android — бариста найдёт вашу карту по последним 4 цифрам номера прямо на кассе.</p>
+      <strong style="font-size:15px;">Анкета карты гостя</strong>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Не нужно качать Wallet на Android — укажите номер телефона — назовите код дня на кассе, чтобы копить чашки и получить 10-й напиток в подарок.</p>
       <input type="text" class="input-box" id="cardNameInp" placeholder="Ваше имя">
       <input type="tel" class="input-box" id="cardPhoneInp" placeholder="+7 (9XX) XXX-XX-XX" oninput="formatPhoneInput(this)">
       <input type="text" class="input-box" id="cardBdayInp" placeholder="Дата рождения (ДД.ММ.ГГГГ — для подарка)" inputmode="numeric" maxlength="10" oninput="formatDateInput(this)">
@@ -1167,7 +1164,7 @@
         <button class="opt-chip" onclick="setPickTime(this,'Уже у стойки')">У стойки</button>
       </div>
 
-      <input type="tel" class="input-box" id="mcPhone" placeholder="+7 (9XX) XXX-XX-XX (для карты YTimes)" oninput="formatPhoneInput(this)">
+      <input type="tel" class="input-box" id="mcPhone" placeholder="+7 (9XX) XXX-XX-XX" oninput="formatPhoneInput(this)">
       <input type="text" class="input-box" id="mcNote" placeholder="Комментарий бариста">
 
       <button class="btn-caramel" style="width:100%;margin-top:14px;" onclick="submitOrder()">Оформить предзаказ</button>
@@ -1205,7 +1202,7 @@
       <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--caramel-dark);letter-spacing:1px;">Закрытый режим владельца</span>
       <h3 class="serif" style="font-size:28px;margin-top:2px;">Пульт «Хижины Бариста»</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">База YTimes</span><strong style="display:block;font-size:15px;color:var(--green);margin-top:2px;" id="ownItemsCount">Загрузка...</strong></div>
+        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">База</span><strong style="display:block;font-size:15px;color:var(--green);margin-top:2px;" id="ownItemsCount">Загрузка...</strong></div>
         <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">Перехвачено жалоб</span><strong style="display:block;font-size:15px;color:var(--caramel-dark);margin-top:2px;" id="ownTickets">0</strong></div>
       </div>
       <div class="card-paper" style="font-size:12px;color:var(--muted);line-height:1.5;">
@@ -1373,7 +1370,7 @@ const ADDONS = [
 
 const PREFS = ["Без сахара", "Погорячее", "Тёплый 60°C", "С корицей"];
 
-// ==================== ПОЛНОЕ РЕАЛЬНОЕ МЕНЮ YTIMES (90 ПОЗИЦИЙ) ====================
+// ==================== ПОЛНОЕ РЕАЛЬНОЕ МЕНЮ (90 ПОЗИЦИЙ) ====================
 const MENU = [
   {
     guid: "8f6dfb4f-b910-499c-a1d9-563e8b0810cd", name: "Классика", items: [
@@ -2097,7 +2094,7 @@ function showBaristaScreen() {
   box.innerHTML = `
     <div style="background:#fff;border:2px solid var(--espresso);border-radius:16px;padding:16px;margin-top:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;border-bottom:2px solid var(--espresso);padding-bottom:6px;margin-bottom:8px;">
-        <span>КАССА YTIMES • ${S.mode === "TOGO" ? "С СОБОЙ" : "В ЗАЛЕ"}</span>
+        <span>ЗАКАЗ • ${S.mode === "TOGO" ? "С СОБОЙ" : "В ЗАЛЕ"}</span>
         <span style="color:var(--caramel-dark);">${escHtml(S.pickTime)}</span>
       </div>
       ${S.cart.map(x => `<div style="padding:5px 0;border-bottom:1px dashed #ccc;font-size:14px;font-weight:800;">${x.qty} × ${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? " [В ЗАЛЕ]" : ""}${x.modTxt ? `<div style="font-size:12px;font-weight:600;color:#555;">+ ${escHtml(x.modTxt)}</div>` : ""}</div>`).join("")}
@@ -2224,9 +2221,12 @@ function renderCard() {
     ? normalizePhoneDigits(S.phone)
     : String(S.phone || "").replace(/\D/g, "");
   const valid = Boolean(rawDig && rawDig.length === 11 && rawDig !== "79000000000");
-  const day = getMskDailyInfo();
-  const dailyCode = valid ? calcDailyGuestCode(rawDig, day.iso) : "";
-  const l4 = valid ? rawDig.slice(-4) : "";
+  const day = typeof getMskDailyInfo === "function"
+    ? getMskDailyInfo()
+    : { iso: new Date().toISOString().slice(0, 10), ru: new Date().toLocaleDateString("ru-RU"), secLeft: 0 };
+  const dailyCode = valid && typeof calcDailyGuestCode === "function"
+    ? calcDailyGuestCode(rawDig, day.iso)
+    : "";
 
   const nameEl = document.getElementById("vipName");
   const perkT = document.getElementById("perkCardTitle");
@@ -2234,16 +2234,42 @@ function renderCard() {
   const l4El = document.getElementById("vipLast4");
   const digEl = document.getElementById("vipDigits");
   const dateEl = document.getElementById("vipCodeDate");
+  const box = document.getElementById("vipStamps");
+  const textEl = document.getElementById("vipStampText");
+
+  const stamps = valid ? Math.max(0, Math.min(10, Math.floor(Number(S.stamps) || 0))) : 0;
 
   if (nameEl) nameEl.textContent = S.guestName || "Гость Хижины";
   if (dateEl) dateEl.textContent = day.ru;
   if (perkT) perkT.textContent = valid ? ("Код дня: " + dailyCode.slice(0, 2) + " " + dailyCode.slice(2)) : "Карта гостя";
-  if (perkS) perkS.textContent = valid ? ("Карта •••• " + l4 + " • 10-й бесплатно") : "Код дня • 10-й кофе бесплатно";
+  if (perkS) perkS.textContent = valid ? `${stamps} из 9 чашек до подарка` : "10-й кофе бесплатно";
   if (l4El) l4El.textContent = valid ? (dailyCode.slice(0, 2) + " " + dailyCode.slice(2)) : "----";
   if (digEl) {
     digEl.textContent = valid
-      ? `Для поиска в YTimes: +7 (${rawDig.slice(1, 4)}) •••-${rawDig.slice(7, 9)}-${rawDig.slice(9, 11)}`
-      : "Укажите номер телефона в анкете ниже";
+      ? `+7 (${rawDig.slice(1, 4)}) •••-${rawDig.slice(7, 9)}-${rawDig.slice(9, 11)}`
+      : "Укажите телефон в анкете ниже";
+  }
+
+  if (box) {
+    box.innerHTML = "";
+    for (let i = 1; i <= 10; i++) {
+      const d = document.createElement("div");
+      d.className = "stamp-dot" + (i === 10 ? " gift" : (i <= stamps ? " filled" : ""));
+      d.textContent = i === 10 ? "FREE" : (i <= stamps ? "✓" : i);
+      box.appendChild(d);
+    }
+  }
+
+  if (textEl) {
+    if (!valid) {
+      textEl.textContent = "Укажите телефон ниже, чтобы копить чашки";
+    } else if (stamps >= 9) {
+      textEl.textContent = "10-й напиток в подарок доступен на кассе!";
+    } else {
+      const rem = 9 - stamps;
+      const word = rem === 1 ? "чашка" : (rem >= 2 && rem <= 4 ? "чашки" : "чашек");
+      textEl.textContent = `Осталось ${rem} ${word} до подарка`;
+    }
   }
 
   const nInp = document.getElementById("cardNameInp");
@@ -2253,6 +2279,13 @@ function renderCard() {
   if (pInp && S.phone) pInp.value = S.phone;
   if (bInp && S.guestBday) bInp.value = S.guestBday;
 }
+
+window.syncLoyaltyFromPOS = function(realStamps) {
+  if (typeof S === "undefined") return;
+  const n = Math.max(0, Math.min(10, Math.floor(Number(realStamps) || 0)));
+  S.stamps = n;
+  renderCard();
+};
 
 function saveCardProfile() {
   const nameVal = document.getElementById("cardNameInp").value.trim();
