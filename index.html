@@ -690,67 +690,18 @@
     .ny-bulb-dot, .ny-flake { animation: none !important; }
   }
 </style>
-<style id="hb-sec-style">
-  .hb-live-badge {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px 12px;
-    margin-top: 10px;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #1B3B2B 0%, #264E3A 50%, #1B3B2B 100%);
-    background-size: 200% 100%;
-    animation: hbLiveWave 3.5s linear infinite;
-    border: 1px solid rgba(229, 180, 104, 0.65);
-    color: #FFE099;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  @keyframes hbLiveWave {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-  }
-  .hb-code-box {
-    margin-top: 10px;
-    padding: 12px;
+<style id="hb-clean-style">
+  .hb-card-info {
+    margin-top: 14px;
+    padding: 12px 13px;
     border-radius: 14px;
-    background: #140F0C;
-    border: 1.5px dashed #E5B468;
-    text-align: center;
-    color: #FFFDF8;
-  }
-  .hb-code-box small {
-    display: block;
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: #D7B48A;
-    margin-bottom: 4px;
-  }
-  .hb-code-digits {
-    font-family: monospace;
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: 6px;
-    color: #FFE099;
-  }
-  .hb-redeem-btn {
-    margin-top: 10px;
-    width: 100%;
-    padding: 11px 14px;
-    border-radius: 12px;
-    border: 1px solid #E5B468;
-    background: #2C1E16;
-    color: #FFE099;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(229, 180, 104, 0.4);
   }
   .hb-sec-toast {
     position: fixed;
     left: 50%;
-    bottom: 78px;
+    bottom: 82px;
     transform: translateX(-50%);
     z-index: 9999;
     max-width: 92vw;
@@ -761,8 +712,33 @@
     border-radius: 12px;
     font-size: 12.5px;
     font-weight: 700;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     text-align: center;
+  }
+  @media (max-width: 759px) {
+    .perks-strip {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .perk-card {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 8px !important;
+      padding: 12px !important;
+      min-width: 0 !important;
+    }
+    .perk-card > div:last-child {
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .perk-card strong,
+    .perk-card span {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      line-height: 1.3 !important;
+    }
   }
 </style>
 </head>
@@ -914,7 +890,7 @@
   <!-- Menu Title -->
   <div class="wrap" id="menu-anchor">
     <div class="section-title-block">
-      <small>Актуальный прайс с кассы YTimes</small>
+      <small>Меню кофейни • Луначарского 1а</small>
       <h2>Меню <em>Хижины Бариста</em></h2>
     </div>
   </div>
@@ -1005,16 +981,20 @@
         <span style="background:rgba(255,255,255,0.12);padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;">10-й бесплатно</span>
       </div>
 
-      <div class="barcode-paper">
-        <div style="font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.6px;">ПОКАЖИ НА КАССЕ ИЛИ НАЗОВИ ПОСЛЕДНИЕ 4 ЦИФРЫ</div>
-        <canvas id="barcodeCvs" width="300" height="58" style="width:100%;max-width:300px;height:58px;margin-top:8px;"></canvas>
-        <div style="font-family:monospace;font-size:19px;font-weight:900;letter-spacing:3px;margin-top:4px;" id="vipDigits">7 900 000 00 00</div>
+      <div class="barcode-paper" style="padding:18px 14px;">
+        <div style="font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.7px;text-transform:uppercase;">НАЗОВИТЕ БАРИСТА ПОСЛЕДНИЕ 4 ЦИФРЫ НОМЕРА</div>
+        <div style="font-family:monospace;font-size:38px;font-weight:900;letter-spacing:8px;margin-top:8px;color:var(--ink);line-height:1.1;" id="vipLast4">----</div>
+        <div style="font-family:monospace;font-size:13px;font-weight:700;letter-spacing:1.2px;margin-top:6px;color:var(--muted);" id="vipDigits">Укажите номер телефона в анкете ниже</div>
       </div>
 
-      <div class="stamps-row" id="vipStamps"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:rgba(255,255,255,0.75);">
-        <span id="vipStampText">Осталось 2 чашки до бесплатного кофе</span>
-        <button onclick="testStamp()" style="background:none;border:none;color:#E5B483;font-weight:800;font-size:11px;cursor:pointer;font-family:var(--sans);">+ Тест штампа</button>
+      <div class="hb-card-info">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#FFE099;">
+          <span>● Учёт чашек прямо на кассе YTimes</span>
+          <span id="vipLiveClock" style="font-family:monospace;">--:--:--</span>
+        </div>
+        <p style="margin:6px 0 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,0.8);">
+          Сканер и штрих-код не нужны — просто назовите бариста 4 цифры выше. Реальное число чашек хранится на кассе по вашему номеру телефона.
+        </p>
       </div>
     </div>
 
@@ -1217,7 +1197,7 @@
       <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--caramel-dark);letter-spacing:1px;">Закрытый режим владельца</span>
       <h3 class="serif" style="font-size:28px;margin-top:2px;">Пульт «Хижины Бариста»</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">База YTimes</span><strong style="display:block;font-size:15px;color:var(--green);margin-top:2px;" id="ownItemsCount">90 позиций • OK</strong></div>
+        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">База YTimes</span><strong style="display:block;font-size:15px;color:var(--green);margin-top:2px;" id="ownItemsCount">Загрузка...</strong></div>
         <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">Перехвачено жалоб</span><strong style="display:block;font-size:15px;color:var(--caramel-dark);margin-top:2px;" id="ownTickets">0</strong></div>
       </div>
       <div class="card-paper" style="font-size:12px;color:var(--muted);line-height:1.5;">
@@ -1507,7 +1487,7 @@ let S = {
   phone: lsGetStr("hb3_phone", ""),
   guestName: lsGetStr("hb3_name", ""),
   guestBday: lsGetStr("hb3_bday", ""),
-  stamps: Number(lsGetStr("hb3_stamps10", "7")) || 0,
+  stamps: 0,
   tickets: Number(lsGetStr("hb3_tickets", "0")) || 0,
   promo: "",
   pickTime: "Через 10 мин",
@@ -2209,48 +2189,34 @@ function calcSommelier() {
 
 // ==================== LOYALTY CARD ====================
 function renderCard() {
-  const dig = normalizePhoneDigits(S.phone) || "79000000000";
-  const l4 = dig.slice(-4);
-  document.getElementById("vipName").textContent = S.guestName || "Гость Хижины";
-  document.getElementById("perkCardTitle").textContent = "Карта •••• " + l4;
-  document.getElementById("perkCardSub").textContent = `${S.stamps} из 9 чашек до подарка`;
-  document.getElementById("vipDigits").textContent = dig.replace(/(\d)(\d{3})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4 $5");
+  const rawDig = typeof normalizePhoneDigits === "function"
+    ? normalizePhoneDigits(S.phone)
+    : String(S.phone || "").replace(/\D/g, "");
+  const valid = Boolean(rawDig && rawDig.length === 11 && rawDig !== "79000000000");
+  const l4 = valid ? rawDig.slice(-4) : "";
 
-  if (S.guestName) document.getElementById("cardNameInp").value = S.guestName;
-  if (S.phone) document.getElementById("cardPhoneInp").value = formatPhonePretty(S.phone);
-  if (S.guestBday) document.getElementById("cardBdayInp").value = S.guestBday;
+  const nameEl = document.getElementById("vipName");
+  const perkT = document.getElementById("perkCardTitle");
+  const perkS = document.getElementById("perkCardSub");
+  const l4El = document.getElementById("vipLast4");
+  const digEl = document.getElementById("vipDigits");
 
-  const box = document.getElementById("vipStamps");
-  box.innerHTML = "";
-  for (let i = 1; i <= 10; i++) {
-    const d = document.createElement("div");
-    d.className = "stamp-dot" + (i === 10 ? " gift" : (i <= S.stamps ? " filled" : ""));
-    d.textContent = i === 10 ? "FREE" : (i <= S.stamps ? "✓" : i);
-    box.appendChild(d);
+  if (nameEl) nameEl.textContent = S.guestName || "Гость Хижины";
+  if (perkT) perkT.textContent = valid ? ("Карта •••• " + l4) : "Карта гостя";
+  if (perkS) perkS.textContent = "10-й кофе бесплатно • по номеру";
+  if (l4El) l4El.textContent = valid ? (l4.slice(0, 2) + " " + l4.slice(2)) : "----";
+  if (digEl) {
+    digEl.textContent = valid
+      ? rawDig.replace(/(\d)(\d{3})(\d{3})(\d{2})(\d{2})/, "+$1 ($2) $3-$4-$5")
+      : "Укажите номер телефона в анкете ниже";
   }
-  const rem = Math.max(0, 9 - S.stamps);
-  const word = rem === 1 ? "чашка" : (rem >= 2 && rem <= 4 ? "чашки" : "чашек");
-  document.getElementById("vipStampText").textContent = S.stamps >= 9
-    ? "10-й кофе в подарок доступен на кассе!"
-    : `Осталось ${rem} ${word} до подарка`;
 
-  const cvs = document.getElementById("barcodeCvs");
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const cssW = 300, cssH = 58;
-  cvs.width = cssW * dpr;
-  cvs.height = cssH * dpr;
-  const ctx = cvs.getContext("2d");
-  ctx.scale(dpr, dpr);
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cssW, cssH);
-  ctx.fillStyle = "#16110E";
-  let x = 14;
-  for (let i = 0; i < 46; i++) {
-    const c = dig.charCodeAt(i % dig.length) + i * 7;
-    const w = (c % 3) + 1.5;
-    if (i % 2 === 0 || c % 4 === 0) ctx.fillRect(x, 4, w, cssH - 8);
-    x += w + (c % 2) + 2;
-    if (x > cssW - 14) break;
-  }
+  const nInp = document.getElementById("cardNameInp");
+  const pInp = document.getElementById("cardPhoneInp");
+  const bInp = document.getElementById("cardBdayInp");
+  if (nInp && S.guestName) nInp.value = S.guestName;
+  if (pInp && S.phone) pInp.value = S.phone;
+  if (bInp && S.guestBday) bInp.value = S.guestBday;
 }
 
 function saveCardProfile() {
@@ -2268,11 +2234,7 @@ function saveCardProfile() {
   toast("Данные карты сохранены!");
 }
 
-function testStamp() {
-  S.stamps = S.stamps >= 9 ? 1 : S.stamps + 1;
-  lsSetStr("hb3_stamps10", S.stamps);
-  renderCard();
-}
+
 
 function shareRef() {
   const url = window.location.href.split("?")[0] + "?ref=" + (normalizePhoneDigits(S.phone).slice(-4) || "HB");
@@ -2468,183 +2430,175 @@ init();
   });
 })();
 </script>
-<script id="hb-sec-script">
+<script id="hb-clean-script">
 (function() {
   'use strict';
 
+  // 1. Анти-кликджекинг (запрет открытия в чужом iframe)
   if (window.top !== window.self) {
     try { window.top.location = window.self.location; } catch (e) { document.body.innerHTML = ''; }
   }
 
-  const BARISTA_PIN = '1919';
-  const STORE_KEY = 'hb_loyalty_v2';
-  const RATE_KEY = 'hb_order_guard_v1';
+  // 2. Чистим старые тестовые/фейковые ключи штампов из браузера
+  try {
+    localStorage.removeItem('hb3_stamps10');
+    localStorage.removeItem('hb_loyalty_v2');
+  } catch (e) {}
 
-  window.hbEscHTML = function(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  };
-
-  function safeParse(raw, fallback) {
-    try {
-      if (!raw || typeof raw !== 'string') return fallback;
-      const parsed = JSON.parse(raw, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
-      return parsed ?? fallback;
-    } catch (e) {
-      return fallback;
+  function showNotice(msg) {
+    if (typeof window.toast === 'function') {
+      window.toast(msg);
+      return;
     }
-  }
-
-  function notify(msg) {
     const old = document.querySelector('.hb-sec-toast');
     if (old) old.remove();
     const el = document.createElement('div');
     el.className = 'hb-sec-toast';
     el.textContent = msg;
     document.body.appendChild(el);
-    setTimeout(() => el.remove(), 3600);
+    setTimeout(() => el.remove(), 3500);
   }
 
-  function isShopOpen() {
-    const mskHour = (new Date().getUTCHours() + 3) % 24;
-    return mskHour >= 8 && mskHour < 23;
+  function sanitizeText(str, maxLen) {
+    return String(str ?? '')
+      .replace(/[<>]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, maxLen || 140);
   }
 
-  function normalizePhone(raw) {
-    const digits = String(raw || '').replace(/\D/g, '');
-    if (digits.length === 11 && (digits[0] === '7' || digits[0] === '8')) return '+7' + digits.slice(1);
-    if (digits.length === 10 && digits[0] === '9') return '+7' + digits;
+  function validRuPhone(raw) {
+    const d = String(raw || '').replace(/\D/g, '');
+    if (d.length === 11 && (d[0] === '7' || d[0] === '8') && d[1] === '9') return '7' + d.slice(1);
+    if (d.length === 10 && d[0] === '9') return '7' + d;
     return null;
   }
 
-  function canPlaceOrder(phoneRaw) {
-    if (!isShopOpen()) {
-      notify('Кофейня сейчас закрыта. Предзаказы принимаются с 08:00 до 23:00.');
-      return false;
-    }
-    const guard = safeParse(localStorage.getItem(RATE_KEY), { lastTs: 0, countHour: 0, hourStart: 0 });
-    const now = Date.now();
-    if (now - guard.lastTs < 60000) {
-      const waitSec = Math.ceil((60000 - (now - guard.lastTs)) / 1000);
-      notify('Подождите ' + waitSec + ' сек. перед следующим заказом.');
-      return false;
-    }
-    if (now - guard.hourStart > 3600000) {
-      guard.hourStart = now;
-      guard.countHour = 0;
-    }
-    if (guard.countHour >= 3) {
-      notify('Лимит предзаказов: не более 3 в час с одного устройства.');
-      return false;
-    }
-    if (phoneRaw && String(phoneRaw).trim() !== '' && !normalizePhone(phoneRaw)) {
-      notify('Введите корректный номер телефона РФ (+7 9XX XXX-XX-XX).');
-      return false;
-    }
-    guard.lastTs = now;
-    guard.countHour += 1;
-    localStorage.setItem(RATE_KEY, JSON.stringify(guard));
-    return true;
+  function isShopOpenMsk() {
+    const now = new Date();
+    const msk = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 60000);
+    const h = msk.getHours();
+    const day = msk.getDay(); // 0=Вс, 6=Сб
+    const closeH = (day === 0 || day === 6) ? 23 : 22;
+    return { open: h >= 8 && h < closeH, closeH };
   }
 
-  function signState(stamps, code, nonce) {
-    const raw = `HB|${stamps}|${code}|${nonce}|Unecha2026`;
-    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-    for (let i = 0; i < raw.length; i++) {
-      const ch = raw.charCodeAt(i);
-      h1 = Math.imul(h1 ^ ch, 2654435761);
-      h2 = Math.imul(h2 ^ ch, 1597334677);
-    }
-    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-    return (h1 >>> 0).toString(16).padStart(8, '0');
+  function deepFreeze(obj) {
+    if (!obj || typeof obj !== 'object' || Object.isFrozen(obj)) return obj;
+    Object.freeze(obj);
+    Object.keys(obj).forEach(k => deepFreeze(obj[k]));
+    return obj;
   }
 
-  function getLoyaltyState() {
-    const defCode = String(1000 + (Math.abs(navigator.userAgent.length * 137) % 8999));
-    const def = { stamps: 0, code: defCode, nonce: 1, sig: signState(0, defCode, 1) };
-    const st = safeParse(localStorage.getItem(STORE_KEY), null);
-    if (!st || typeof st.stamps !== 'number' || st.stamps < 0 || st.stamps > 9 || signState(st.stamps, st.code, st.nonce) !== st.sig) {
-      localStorage.setItem(STORE_KEY, JSON.stringify(def));
-      return def;
-    }
-    return st;
-  }
+  // 3. Проверка и пересчёт корзины по эталонному MENU (защита от подмены цен в localStorage/консоли)
+  function validateCartIntegrity() {
+    if (typeof S === 'undefined' || !Array.isArray(S.cart) || typeof MENU === 'undefined') return true;
+    const byGuid = new Map();
+    MENU.forEach(cat => (cat.items || []).forEach(it => byGuid.set(it.guid, it)));
 
-  function saveLoyaltyState(st) {
-    st.stamps = Math.max(0, Math.min(9, Math.floor(Number(st.stamps) || 0)));
-    st.nonce = (Number(st.nonce) || 0) + 1;
-    st.sig = signState(st.stamps, st.code, st.nonce);
-    localStorage.setItem(STORE_KEY, JSON.stringify(st));
-  }
-
-  function injectBaristaVerification() {
-    const targets = document.querySelectorAll('#tab-card, [data-tab="card"], [id*="loyalty"], [class*="loyalty"]');
-    const st = getLoyaltyState();
-    targets.forEach(box => {
-      if (box.dataset.hbVerified || box.offsetHeight < 80) return;
-      box.dataset.hbVerified = '1';
-
-      const wrap = document.createElement('div');
-      wrap.innerHTML = `
-        <div class="hb-code-box">
-          <small>Код гостя для бариста (без сканера)</small>
-          <div class="hb-code-digits">${window.hbEscHTML(st.code)}</div>
-        </div>
-        <div class="hb-live-badge">
-          <span>● ЖИВОЙ ЭКРАН (НЕ СКРИНШОТ)</span>
-          <span class="hb-live-clock">--:--:--</span>
-        </div>
-        <button type="button" class="hb-redeem-btn">Подтвердить 10-й бесплатный напиток (PIN бариста)</button>
-      `;
-      box.appendChild(wrap);
-
-      const clockEl = wrap.querySelector('.hb-live-clock');
-      setInterval(() => {
-        clockEl.textContent = new Date().toTimeString().slice(0, 8);
-      }, 1000);
-
-      wrap.querySelector('.hb-redeem-btn').addEventListener('click', () => {
-        const cur = getLoyaltyState();
-        if (cur.stamps < 9) {
-          notify('Для бесплатного напитка нужно 9 накопленных чашек (сейчас: ' + cur.stamps + ').');
-          return;
-        }
-        const pin = prompt('Введите 4-значный PIN-код бариста для списания бонуса:');
-        if (pin === null) return;
-        if (String(pin).trim() === BARISTA_PIN) {
-          cur.stamps = 0;
-          saveLoyaltyState(cur);
-          notify('Бонус списан! Приятного кофе.');
-          setTimeout(() => location.reload(), 900);
-        } else {
-          notify('Неверный PIN бариста. Списание отклонено.');
-        }
-      });
-    });
-  }
-
-  document.addEventListener('click', function(e) {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    const label = (btn.textContent || '').toLowerCase();
-    if (label.includes('оформить заказ') || label.includes('отправить заказ') || label.includes('подтвердить заказ')) {
-      const phoneInput = document.querySelector('input[type="tel"], input[name*="phone"], input[placeholder*="телефон" i]');
-      if (!canPlaceOrder(phoneInput ? phoneInput.value : '')) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
+    const cleanCart = [];
+    for (const row of S.cart) {
+      const qty = Math.floor(Number(row && row.qty));
+      if (!row || !Number.isFinite(qty) || qty < 1) continue;
+      const realItem = row.guid ? byGuid.get(row.guid) : null;
+      if (realItem) {
+        const realVar = (realItem.vars || []).find(v => v.lbl === row.vol) || realItem.vars[0];
+        if (!realVar) continue;
+        row.qty = Math.min(qty, 15);
+        if (typeof row.baseP === 'number') row.baseP = realVar.p;
+        if (typeof row.p === 'number' && row.p < realVar.p) row.p = realVar.p;
+      } else {
+        row.qty = Math.min(qty, 15);
       }
+      cleanCart.push(row);
     }
-  }, true);
+    S.cart = cleanCart;
+    return cleanCart.length > 0;
+  }
 
+  // 4. Защита оформления заказа (рабочее время, телефон, анти-спам, санитайзинг)
+  const RATE_KEY = 'hb_rate_guard_v2';
+  const origSubmit = window.submitOrder;
+  if (typeof origSubmit === 'function') {
+    window.submitOrder = function() {
+      if (!validateCartIntegrity()) {
+        showNotice('Корзина пуста или содержит устаревшие позиции.');
+        return;
+      }
+
+      const st = isShopOpenMsk();
+      if (!st.open) {
+        showNotice('Кофейня сейчас закрыта. Предзаказы принимаются с 08:00 до ' + st.closeH + ':00.');
+        return;
+      }
+
+      const phoneInp = document.getElementById('mcPhone');
+      const phoneVal = (phoneInp && phoneInp.value) || (typeof S !== 'undefined' ? S.phone : '');
+      if (!validRuPhone(phoneVal)) {
+        showNotice('Укажите корректный номер телефона РФ (+7 9XX XXX-XX-XX).');
+        if (phoneInp) phoneInp.focus();
+        return;
+      }
+
+      const noteInp = document.getElementById('mcNote');
+      if (noteInp) noteInp.value = sanitizeText(noteInp.value, 140);
+
+      let guard = { lastTs: 0, countHour: 0, hourStart: 0 };
+      try {
+        const raw = localStorage.getItem(RATE_KEY);
+        if (raw) guard = JSON.parse(raw) || guard;
+      } catch (e) {}
+
+      const now = Date.now();
+      if (now - guard.lastTs < 60000) {
+        const wait = Math.ceil((60000 - (now - guard.lastTs)) / 1000);
+        showNotice('Подождите ' + wait + ' сек. перед следующим заказом.');
+        return;
+      }
+      if (now - guard.hourStart > 3600000) {
+        guard.hourStart = now;
+        guard.countHour = 0;
+      }
+      if (guard.countHour >= 3) {
+        showNotice('Лимит предзаказов: не более 3 заказов в час с одного устройства.');
+        return;
+      }
+
+      guard.lastTs = now;
+      guard.countHour += 1;
+      try { localStorage.setItem(RATE_KEY, JSON.stringify(guard)); } catch (e) {}
+
+      return origSubmit.apply(this, arguments);
+    };
+  }
+
+  // 5. Санитайзинг анкеты карты и реальный счётчик позиций
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-test], [data-demo], .test-btn, .debug-panel').forEach(el => el.remove());
-    getLoyaltyState();
-    injectBaristaVerification();
-    new MutationObserver(injectBaristaVerification).observe(document.body, { childList: true, subtree: true });
+    try {
+      if (typeof MENU !== 'undefined') {
+        deepFreeze(MENU);
+        const total = MENU.reduce((acc, c) => acc + ((c.items && c.items.length) || 0), 0);
+        const cntEl = document.getElementById('ownItemsCount');
+        if (cntEl) cntEl.textContent = total + ' позиций • каталог';
+      }
+      if (typeof CONFIG !== 'undefined') deepFreeze(CONFIG);
+    } catch (e) {}
+
+    const nameInp = document.getElementById('cardNameInp');
+    if (nameInp) {
+      nameInp.addEventListener('change', () => {
+        nameInp.value = sanitizeText(nameInp.value, 40);
+      });
+    }
+
+    const clockEl = document.getElementById('vipLiveClock');
+    if (clockEl) {
+      const tick = () => { clockEl.textContent = new Date().toTimeString().slice(0, 8); };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    if (typeof window.renderCard === 'function') window.renderCard();
   });
 })();
 </script>
