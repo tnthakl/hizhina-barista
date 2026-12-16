@@ -3,7 +3,9 @@ import json
 import os
 import re
 import ssl
+import struct
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -29,6 +31,8 @@ def norm_name(s: str) -> str:
 
 
 RAW_PHOTO_MAP = {
+    "Капучино": "img/cappuccino.webp",
+    "Латте": "img/latte.webp",
     "Какао": "img/cocoa.webp",
     "Эспрессо": "img/espresso.webp",
     "Лимонад 350 мл.": "img/lemonade.webp",
@@ -40,6 +44,7 @@ RAW_PHOTO_MAP = {
     "Матча латте": "img/matcha_latte.webp",
     "Свежесваренный кофе (фильтр)": "img/filter_coffee.webp",
     "Флет Уайт": "img/flatwhite.webp",
+    'Чай "клюква-апельсин-корица"': "img/tea_cranberry.webp",
     'Чай "бергамот"': "img/tea_earlgrey.webp",
     'Чай "Манговый улун"': "img/tea_mango_ool.webp",
     'Чай "мандарин-базилик"': "img/tea_mandarin.webp",
@@ -67,7 +72,17 @@ RAW_PHOTO_MAP = {
     "Миндальный раф": "img/raf_almond.webp",
     '"Как Паша любит"': "img/pasha_special.webp",
     "Кофе-тюр": "img/coffee_tur.webp",
+    "Медовик трюфелный": "img/medovik_truffle.webp",
+    "Медовик трюфельный": "img/medovik_truffle.webp",
+    "Прага": "img/praga_cake.webp",
+    "Пицца": "img/mini_pizza.webp",
+    "Запеканка творожная": "img/zapekanka.webp",
+    "Кекс Лимонный": "img/keks_lemon.webp",
+    "Звездное с дом. кремом": "img/star_cream.webp",
+    'Блинчик "Жульен"': "img/blinchik_julien.webp",
+    "Сендвич ветчина сыр": "img/sandwich_ham.webp",
     "Сендвич с тунцом": "img/sandwich_tuna.webp",
+    "Сюрприз с дом. кремом": "img/surprise_cream.webp",
     "Тирамиссу домашний": "img/tiramisu.webp",
     "Альтернативное молоко": "img/latte.webp",
     "Шоколадка": "img/chocolate_mini.webp",
@@ -100,6 +115,13 @@ def clean_desc(raw: str) -> str:
     s = html.unescape(s)
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in s.splitlines()]
     return "\n".join(ln for ln in lines if ln)
+
+
+def png_dims(data: bytes) -> str:
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = struct.unpack(">II", data[16:24])
+        return f"{w}x{h}"
+    return f"{len(data)}B"
 
 
 def load_index_metadata():
@@ -162,7 +184,7 @@ def load_index_metadata():
     return by_guid, by_name
 
 
-def cache_image(image_link: str, item_guid: str, ctx: ssl.SSLContext) -> str:
+def cache_image(image_link: str, item_guid: str, item_name: str, ctx: ssl.SSLContext) -> str:
     if not image_link or not isinstance(image_link, str):
         return ""
     url = image_link.strip()
@@ -182,15 +204,26 @@ def cache_image(image_link: str, item_guid: str, ctx: ssl.SSLContext) -> str:
     if local_path.exists() and local_path.stat().st_size > 0:
         return local_path.as_posix()
 
-    req = urllib.request.Request(url, headers={"User-Agent": "HizhinaBaristaSync/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-            data = resp.read()
-            if data:
-                local_path.write_bytes(data)
-                return local_path.as_posix()
-    except Exception as e:
-        print(f"[WARN] Не удалось скачать фото {url}: {e}")
+    candidates = []
+    if re.search(r"x1(\.[a-zA-Z0-9]+)$", url):
+        candidates.append(re.sub(r"x1(\.[a-zA-Z0-9]+)$", r"x3\1", url))
+        candidates.append(re.sub(r"x1(\.[a-zA-Z0-9]+)$", r"x2\1", url))
+        candidates.append(re.sub(r"x1(\.[a-zA-Z0-9]+)$", r"\1", url))
+    candidates.append(url)
+
+    for cand in candidates:
+        req = urllib.request.Request(cand, headers={"User-Agent": "HizhinaBaristaSync/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+                data = resp.read()
+                if data and len(data) > 500:
+                    local_path.write_bytes(data)
+                    print(f"[IMG] {item_name}: {png_dims(data)} <- {cand.split('/')[-1]}")
+                    return local_path.as_posix()
+        except Exception:
+            continue
+
+    print(f"[WARN] Не удалось скачать фото {url}")
     return url
 
 
@@ -322,8 +355,12 @@ def collect_section_items(node: dict, cat_name: str, by_guid: dict, by_name: dic
                 if meta:
                     break
 
-        cached_img = cache_image(raw_item.get("imageLink") or "", guid, ctx)
-        img = cached_img or meta.get("img") or EXACT_PHOTO_MAP.get(n_key) or "img/cappuccino.webp"
+        local_hd = EXACT_PHOTO_MAP.get(n_key) or meta.get("img") or ""
+        if local_hd and Path(local_hd).exists():
+            img = local_hd
+        else:
+            cached_img = cache_image(raw_item.get("imageLink") or "", guid, display_name, ctx)
+            img = cached_img or local_hd or "img/cappuccino.webp"
 
         desc = clean_desc(raw_item.get("description") or "") or meta.get("desc") or ""
 

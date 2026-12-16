@@ -266,7 +266,7 @@
       {
         "guid": "f018e7cb-ab52-4e18-a0cb-2a5580dfb074",
         "name": "Капучино",
-        "img": "img/yt_f018e7cbab524e18a0cb2a5580dfb074.png",
+        "img": "img/cappuccino.webp",
         "tags": [
           "HIT",
           "STRONG"
@@ -300,7 +300,7 @@
       {
         "guid": "7c04ae4a-a43d-498d-8301-6c0485e19260",
         "name": "Латте",
-        "img": "img/yt_7c04ae4aa43d498d83016c0485e19260.png",
+        "img": "img/latte.webp",
         "tags": [
           "HIT"
         ],
@@ -357,7 +357,7 @@
       {
         "guid": "47c5a8e1-92fe-4f5d-8cfd-f2ac44d76d3f",
         "name": "Чай \"клюква-апельсин-корица\"",
-        "img": "img/yt_47c5a8e192fe4f5d8cfdf2ac44d76d3f.png",
+        "img": "img/tea_cranberry.webp",
         "tags": [
           "SWEET"
         ],
@@ -1078,7 +1078,7 @@
       {
         "guid": "cf4756ec-8fef-4234-a538-97e3270efd25",
         "name": "Медовик трюфелный",
-        "img": "img/yt_cf4756ec8fef4234a53897e3270efd25.png",
+        "img": "img/medovik_truffle.webp",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1099,7 +1099,7 @@
       {
         "guid": "417cc371-e575-4f6d-a370-ff0a05e02e5c",
         "name": "Прага",
-        "img": "img/yt_417cc371e5754f6da370ff0a05e02e5c.png",
+        "img": "img/praga_cake.webp",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1120,7 +1120,7 @@
       {
         "guid": "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc",
         "name": "Пицца",
-        "img": "img/yt_97cf705b48b24ec2bc89fd30b9dddcdc.png",
+        "img": "img/mini_pizza.webp",
         "tags": [
           "FOOD"
         ],
@@ -1140,7 +1140,7 @@
       {
         "guid": "918e2486-14c4-4eae-8ae7-679bb0be27e0",
         "name": "Запеканка творожная",
-        "img": "img/yt_918e248614c44eae8ae7679bb0be27e0.png",
+        "img": "img/zapekanka.webp",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1161,7 +1161,7 @@
       {
         "guid": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a",
         "name": "Кекс Лимонный",
-        "img": "img/yt_ba3f11d35e234419b0e3a4d531148f9a.png",
+        "img": "img/keks_lemon.webp",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1182,7 +1182,7 @@
       {
         "guid": "21d9e32c-4be5-42a7-b880-555db3e58269",
         "name": "Звездное с дом. кремом",
-        "img": "img/yt_21d9e32c4be542a7b880555db3e58269.png",
+        "img": "img/star_cream.webp",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1223,7 +1223,7 @@
       {
         "guid": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e",
         "name": "Блинчик \"Жульен\"",
-        "img": "img/yt_75ab1c3722614b50a3d89e9a6e8cac5e.png",
+        "img": "img/blinchik_julien.webp",
         "tags": [
           "FOOD"
         ],
@@ -1243,7 +1243,7 @@
       {
         "guid": "ec12f872-a645-4390-bc42-dc710d689701",
         "name": "Сендвич ветчина сыр",
-        "img": "img/yt_ec12f872a6454390bc42dc710d689701.png",
+        "img": "img/sandwich_ham.webp",
         "tags": [
           "HIT",
           "FOOD"
@@ -1264,7 +1264,7 @@
       {
         "guid": "36ad9503-eb47-4159-ae7f-26a24399af50",
         "name": "Сюрприз с дом. кремом",
-        "img": "img/yt_36ad9503eb474159ae7f26a24399af50.png",
+        "img": "img/surprise_cream.webp",
         "tags": [
           "FOOD",
           "SWEET"
