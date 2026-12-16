@@ -62,12 +62,15 @@ def load_index_metadata():
 
     by_guid = {}
     by_name = {}
-    item_re = re.compile(
-        r'\{\s*guid\s*:\s*["\']([^"\']+)["\']\s*,\s*name\s*:\s*["\']([^"\']+)["\'](.*?)\bvars\s*:',
-        re.DOTALL
-    )
-    for m in item_re.finditer(src):
-        guid, name, body = m.groups()
+    for chunk in re.split(r'(?=\bguid\s*:)', src):
+        if "vars:" not in chunk and "vars :" not in chunk:
+            continue
+        gm = re.search(r'\bguid\s*:\s*["\']([^"\']+)["\']', chunk)
+        nm = re.search(r'\bname\s*:\s*["\']([^"\']+)["\']', chunk)
+        if not gm or not nm:
+            continue
+        guid, name = gm.group(1), nm.group(1)
+        body = chunk.split("vars", 1)[0]
         meta = {}
 
         im = re.search(r'\bimg\s*:\s*(?:PHOTO\.(\w+)|["\']([^"\']+)["\'])', body)
