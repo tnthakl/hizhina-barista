@@ -6,7 +6,7 @@
       {
         "guid": "640e8a1b-e0c8-4719-88e2-a9a50ccded20",
         "name": "Какао",
-        "img": "img/cappuccino.webp",
+        "img": "img/cocoa.webp",
         "tags": [
           "SWEET"
         ],
@@ -31,7 +31,7 @@
       {
         "guid": "b0044158-2c76-4b1c-bc1d-8cbdb8c03cfd",
         "name": "Эспрессо",
-        "img": "img/cappuccino.webp",
+        "img": "img/espresso.webp",
         "tags": [
           "STRONG"
         ],
@@ -56,7 +56,7 @@
       {
         "guid": "e48c6b45-db60-4675-9f82-8754071e7232",
         "name": "Лимонад 350 мл.",
-        "img": "img/cappuccino.webp",
+        "img": "img/lemonade.webp",
         "tags": [
           "COLD",
           "SWEET"
@@ -82,7 +82,7 @@
       {
         "guid": "49cabee9-64c8-4563-8f90-0c0b4b8292f3",
         "name": "Горячий шоколад",
-        "img": "img/cappuccino.webp",
+        "img": "img/hot_chocolate.webp",
         "tags": [
           "SWEET"
         ],
@@ -107,7 +107,7 @@
       {
         "guid": "d3c8f69b-6cdd-4c20-9f05-206d6f485c7c",
         "name": "Бэбичино",
-        "img": "img/cappuccino.webp",
+        "img": "img/babyccino.webp",
         "tags": [
           "SWEET"
         ],
@@ -132,7 +132,7 @@
       {
         "guid": "896fa6cd-c8e4-41ab-a39c-a7db76444232",
         "name": "Американо",
-        "img": "img/cappuccino.webp",
+        "img": "img/americano.webp",
         "tags": [
           "STRONG"
         ],
@@ -165,7 +165,7 @@
       {
         "guid": "6d68ce33-5085-41c8-af7f-d568b9c31cfe",
         "name": "Раф",
-        "img": "img/cappuccino.webp",
+        "img": "img/raf_classic.webp",
         "tags": [
           "HIT",
           "SWEET"
@@ -191,7 +191,7 @@
       {
         "guid": "18f21984-c971-45c1-8cb8-b266da5f3634",
         "name": "Мокачино",
-        "img": "img/cappuccino.webp",
+        "img": "img/mochaccino.webp",
         "tags": [
           "SWEET"
         ],
@@ -216,7 +216,7 @@
       {
         "guid": "1996fcd9-1631-48b1-8b53-c99ef2cb0315",
         "name": "Матча латте",
-        "img": "img/cappuccino.webp",
+        "img": "img/matcha_latte.webp",
         "tags": [
           "SWEET"
         ],
@@ -241,7 +241,7 @@
       {
         "guid": "4372f0e4-406f-4756-9745-f430a79bc46b",
         "name": "Свежесваренный кофе (фильтр)",
-        "img": "img/cappuccino.webp",
+        "img": "img/filter_coffee.webp",
         "tags": [
           "STRONG"
         ],
@@ -325,7 +325,7 @@
       {
         "guid": "6d951e43-603b-45b6-a70a-112a5531f03d",
         "name": "Флет Уайт",
-        "img": "img/cappuccino.webp",
+        "img": "img/flatwhite.webp",
         "tags": [
           "HIT",
           "STRONG"
@@ -382,7 +382,7 @@
       {
         "guid": "45216347-bccb-4c9e-9ee1-f68d7d8469ef",
         "name": "Чай \"бергамот\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_earlgrey.webp",
         "tags": [],
         "isDrink": true,
         "desc": "Классический Эрл Грей с бергамотом.",
@@ -405,7 +405,7 @@
       {
         "guid": "85e71393-0cb0-4757-a75c-585c6faff4c0",
         "name": "Чай \"Манговый улун\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_mango_ool.webp",
         "tags": [
           "SWEET"
         ],
@@ -430,7 +430,7 @@
       {
         "guid": "3748f559-4e25-47c8-9057-582fd30f45fd",
         "name": "Чай \"мандарин-базилик\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_mandarin.webp",
         "tags": [
           "SWEET",
           "NEWYEAR"
@@ -456,7 +456,7 @@
       {
         "guid": "69f2d44a-b72e-4f0d-9913-f4cf3ae5e1ab",
         "name": "Чай \"Молочный улун\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_milk_oolong.webp",
         "tags": [],
         "isDrink": true,
         "desc": "Китайский бирюзовый чай со сливочным ароматом.",
@@ -479,7 +479,7 @@
       {
         "guid": "7ec4c474-3d4d-4349-8711-c83f37d18338",
         "name": "Чай \"Пуэр 5лет\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_puer.webp",
         "tags": [
           "STRONG"
         ],
@@ -504,7 +504,7 @@
       {
         "guid": "fa714b01-e8b2-49f0-9964-62b670214bf9",
         "name": "Чай \"Рудольф\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_rudolf.webp",
         "tags": [
           "SWEET"
         ],
@@ -529,7 +529,7 @@
       {
         "guid": "d1244a65-d31c-493a-97e6-effcb5ea84ba",
         "name": "Чай \"Сенча\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_sencha.webp",
         "tags": [],
         "isDrink": true,
         "desc": "Классический японский зелёный чай.",
@@ -552,7 +552,7 @@
       {
         "guid": "75397855-79f4-47f4-ba66-1e21f31602a4",
         "name": "Чай \"Таёжный сбор\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_taiga.webp",
         "tags": [],
         "isDrink": true,
         "desc": "Чай с лесными ягодами и травами.",
@@ -575,7 +575,7 @@
       {
         "guid": "7d6db2b7-c903-4bb4-ac17-7d4d51f3545d",
         "name": "Чай \"Фруктовый\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_fruit.webp",
         "tags": [
           "SWEET"
         ],
@@ -600,7 +600,7 @@
       {
         "guid": "026e66cf-b5e9-4f0d-bbbf-405169d112f1",
         "name": "Чай \"Цейлонский\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_ceylon.webp",
         "tags": [],
         "isDrink": true,
         "desc": "Крупнолистовой чёрный чай.",
@@ -623,7 +623,7 @@
       {
         "guid": "1397c7b4-a834-4888-89cc-24af6b2396cf",
         "name": "Чай \"Чабрец\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_thyme.webp",
         "tags": [],
         "isDrink": true,
         "desc": "Чёрный чай с душистым чабрецом.",
@@ -646,7 +646,7 @@
       {
         "guid": "96a2d352-a14f-475c-8809-906d054142d1",
         "name": "Чай \"Лемонграсс-имбирь\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_lemongrass.webp",
         "tags": [],
         "isDrink": true,
         "desc": "Освежающий травяной чай с имбирём.",
@@ -669,7 +669,7 @@
       {
         "guid": "30c01564-9065-421e-963d-fc48132daa59",
         "name": "Чай \"Облепиха-лимон-имбирь\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_seabuck.webp",
         "tags": [
           "HIT",
           "SWEET"
@@ -695,7 +695,7 @@
       {
         "guid": "932cfe56-455b-496a-9f30-b942a7816785",
         "name": "\"чай\" \"бергамот-ежевика\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_berg_berry.webp",
         "tags": [
           "SWEET"
         ],
@@ -720,7 +720,7 @@
       {
         "guid": "d77dbd8b-1360-4d7b-88b8-e7abae8ba4d7",
         "name": "\"чай\" пинаколада",
-        "img": "img/cappuccino.webp",
+        "img": "img/tea_pinacolada.webp",
         "tags": [
           "SWEET"
         ],
@@ -751,7 +751,7 @@
       {
         "guid": "47ba8d08-161f-42e6-9314-0f7c4f44182c",
         "name": "Смузи",
-        "img": "img/cappuccino.webp",
+        "img": "img/smoothie.webp",
         "tags": [
           "COLD",
           "SWEET"
@@ -777,7 +777,7 @@
       {
         "guid": "c0172084-56fc-4930-adc2-081c26dde78d",
         "name": "Апельсиновый фреш",
-        "img": "img/cappuccino.webp",
+        "img": "img/fresh_orange.webp",
         "tags": [
           "COLD",
           "SWEET"
@@ -811,7 +811,7 @@
       {
         "guid": "3bc922ea-454b-46ec-b94b-347a1209992c",
         "name": "Морковно-яблочный фреш",
-        "img": "img/cappuccino.webp",
+        "img": "img/fresh_carrot.webp",
         "tags": [
           "COLD"
         ],
@@ -842,7 +842,7 @@
       {
         "guid": "0d3f4806-d443-4b87-a992-8b5f2f624aab",
         "name": "Вайт мокачино",
-        "img": "img/cappuccino.webp",
+        "img": "img/white_mocha.webp",
         "tags": [
           "SWEET"
         ],
@@ -867,7 +867,7 @@
       {
         "guid": "10cd64d4-6ba3-47b7-b5ce-d75add8de99e",
         "name": "Бамбл",
-        "img": "img/cappuccino.webp",
+        "img": "img/bumble.webp",
         "tags": [
           "HIT",
           "COLD",
@@ -894,7 +894,7 @@
       {
         "guid": "23031597-d3b8-4cb2-9746-5e388d745638",
         "name": "Раф с халвой",
-        "img": "img/cappuccino.webp",
+        "img": "img/raf_halva.webp",
         "tags": [
           "HIT",
           "SWEET"
@@ -920,7 +920,7 @@
       {
         "guid": "8a6b95ad-5e76-43f9-997d-112eaceded3d",
         "name": "Арахисовый раф",
-        "img": "img/cappuccino.webp",
+        "img": "img/raf_peanut.webp",
         "tags": [
           "HIT",
           "SWEET"
@@ -946,7 +946,7 @@
       {
         "guid": "e3eb59b7-6af2-40ef-bbd6-b4792f5b3700",
         "name": "Кокосовый раф",
-        "img": "img/cappuccino.webp",
+        "img": "img/raf_coconut.webp",
         "tags": [
           "SWEET"
         ],
@@ -971,7 +971,7 @@
       {
         "guid": "a23bf1b8-36f4-4327-8b54-b50f7e6ed03a",
         "name": "Банановый раф",
-        "img": "img/cappuccino.webp",
+        "img": "img/raf_banana.webp",
         "tags": [
           "SWEET"
         ],
@@ -996,7 +996,7 @@
       {
         "guid": "28e36369-d8a6-4870-a7bc-424a819638af",
         "name": "Миндальный раф",
-        "img": "img/cappuccino.webp",
+        "img": "img/raf_almond.webp",
         "tags": [
           "SWEET"
         ],
@@ -1021,7 +1021,7 @@
       {
         "guid": "950a833b-abb9-42bb-b8e4-14c40ef3ff82",
         "name": "\"Как Паша любит\"",
-        "img": "img/cappuccino.webp",
+        "img": "img/pasha_special.webp",
         "tags": [
           "HIT",
           "STRONG"
@@ -1047,7 +1047,7 @@
       {
         "guid": "2c6a4ae2-c7c6-4fa1-a500-5bcac5f8cd54",
         "name": "Кофе-тюр",
-        "img": "img/cappuccino.webp",
+        "img": "img/coffee_tur.webp",
         "tags": [
           "SWEET"
         ],
@@ -1203,7 +1203,7 @@
       {
         "guid": "58e5c7b3-be08-4c9a-9375-dd7caf2d95ff",
         "name": "Сендвич с тунцом",
-        "img": "img/cappuccino.webp",
+        "img": "img/sandwich_tuna.webp",
         "tags": [
           "FOOD"
         ],
@@ -1321,7 +1321,7 @@
       {
         "guid": "9fb35ed4-6076-456b-8564-0cc79edb9e01",
         "name": "Тирамиссу домашний",
-        "img": "img/cappuccino.webp",
+        "img": "img/tiramisu.webp",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1363,7 +1363,7 @@
       {
         "guid": "429626e9-4a77-4e7a-85e6-99494e01a174",
         "name": "Альтернативное молоко",
-        "img": "img/cappuccino.webp",
+        "img": "img/latte.webp",
         "tags": [],
         "isDrink": true,
         "desc": "",
@@ -1394,7 +1394,7 @@
       {
         "guid": "362e0149-7448-45a4-85d0-fdc195d2a272",
         "name": "Шоколадка",
-        "img": "img/cappuccino.webp",
+        "img": "img/chocolate_mini.webp",
         "tags": [
           "SWEET"
         ],
@@ -1414,7 +1414,7 @@
       {
         "guid": "feb5933a-9396-45b9-a831-22e83380a179",
         "name": "Сироп",
-        "img": "img/cappuccino.webp",
+        "img": "img/karamelka.webp",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1432,7 +1432,7 @@
       {
         "guid": "3a6d7466-fc96-46b7-9e12-54b06e72c2dd",
         "name": "Батончик протеиновый",
-        "img": "img/cappuccino.webp",
+        "img": "img/protein_bar.webp",
         "tags": [
           "FOOD"
         ],
@@ -1452,7 +1452,7 @@
       {
         "guid": "4dfbceb6-40c8-4d4b-8b97-b53e430d8c0e",
         "name": "Маршмеллоу",
-        "img": "img/cappuccino.webp",
+        "img": "img/babyccino.webp",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1470,7 +1470,7 @@
       {
         "guid": "c01dc7a4-467c-422b-a8a4-150691c842aa",
         "name": "Дрип кофе",
-        "img": "img/cappuccino.webp",
+        "img": "img/drip_coffee.webp",
         "tags": [
           "STRONG"
         ],
@@ -1490,7 +1490,7 @@
       {
         "guid": "b819dbe1-4208-4365-aea1-032bba9bb3bd",
         "name": "Медовые зерновые плитки",
-        "img": "img/cappuccino.webp",
+        "img": "img/honey_tiles.webp",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1511,7 +1511,7 @@
       {
         "guid": "723ecae2-6daa-48c4-844c-ea9f484f329f",
         "name": "Кофе",
-        "img": "img/cappuccino.webp",
+        "img": "img/beans_1kg.webp",
         "tags": [
           "STRONG"
         ],

@@ -4,7 +4,6 @@ import os
 import re
 import ssl
 import sys
-import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -24,7 +23,62 @@ SEASON_WORDS = (
 
 
 def norm_name(s: str) -> str:
-    s = re.sub(r"[^a-zа-яё0-9]+", "", str(s or "").lower()); return re.sub(r"([а-яё])\1+", r"\1", s)
+    s = str(s or "").lower().replace("ё", "е")
+    s = re.sub(r"[^a-zа-я0-9]+", "", s)
+    return re.sub(r"([а-я])\1+", r"\1", s)
+
+
+RAW_PHOTO_MAP = {
+    "Какао": "img/cocoa.webp",
+    "Эспрессо": "img/espresso.webp",
+    "Лимонад 350 мл.": "img/lemonade.webp",
+    "Горячий шоколад": "img/hot_chocolate.webp",
+    "Бэбичино": "img/babyccino.webp",
+    "Американо": "img/americano.webp",
+    "Раф": "img/raf_classic.webp",
+    "Мокачино": "img/mochaccino.webp",
+    "Матча латте": "img/matcha_latte.webp",
+    "Свежесваренный кофе (фильтр)": "img/filter_coffee.webp",
+    "Флет Уайт": "img/flatwhite.webp",
+    'Чай "бергамот"': "img/tea_earlgrey.webp",
+    'Чай "Манговый улун"': "img/tea_mango_ool.webp",
+    'Чай "мандарин-базилик"': "img/tea_mandarin.webp",
+    'Чай "Молочный улун"': "img/tea_milk_oolong.webp",
+    'Чай "Пуэр 5лет"': "img/tea_puer.webp",
+    'Чай "Рудольф"': "img/tea_rudolf.webp",
+    'Чай "Сенча"': "img/tea_sencha.webp",
+    'Чай "Таёжный сбор"': "img/tea_taiga.webp",
+    'Чай "Фруктовый"': "img/tea_fruit.webp",
+    'Чай "Цейлонский"': "img/tea_ceylon.webp",
+    'Чай "Чабрец"': "img/tea_thyme.webp",
+    'Чай "Лемонграсс-имбирь"': "img/tea_lemongrass.webp",
+    'Чай "Облепиха-лимон-имбирь"': "img/tea_seabuck.webp",
+    '"чай" "бергамот-ежевика"': "img/tea_berg_berry.webp",
+    '"чай" пинаколада': "img/tea_pinacolada.webp",
+    "Смузи": "img/smoothie.webp",
+    "Апельсиновый фреш": "img/fresh_orange.webp",
+    "Морковно-яблочный фреш": "img/fresh_carrot.webp",
+    "Вайт мокачино": "img/white_mocha.webp",
+    "Бамбл": "img/bumble.webp",
+    "Раф с халвой": "img/raf_halva.webp",
+    "Арахисовый раф": "img/raf_peanut.webp",
+    "Кокосовый раф": "img/raf_coconut.webp",
+    "Банановый раф": "img/raf_banana.webp",
+    "Миндальный раф": "img/raf_almond.webp",
+    '"Как Паша любит"': "img/pasha_special.webp",
+    "Кофе-тюр": "img/coffee_tur.webp",
+    "Сендвич с тунцом": "img/sandwich_tuna.webp",
+    "Тирамиссу домашний": "img/tiramisu.webp",
+    "Альтернативное молоко": "img/latte.webp",
+    "Шоколадка": "img/chocolate_mini.webp",
+    "Сироп": "img/karamelka.webp",
+    "Батончик протеиновый": "img/protein_bar.webp",
+    "Маршмеллоу": "img/babyccino.webp",
+    "Дрип кофе": "img/drip_coffee.webp",
+    "Медовые зерновые плитки": "img/honey_tiles.webp",
+    "Кофе": "img/beans_1kg.webp",
+}
+EXACT_PHOTO_MAP = {norm_name(k): v for k, v in RAW_PHOTO_MAP.items()}
 
 
 def clean_cat_name(name: str) -> str:
@@ -57,49 +111,53 @@ def load_index_metadata():
     photo_dict = {}
     pm = re.search(r"\b(?:const|let|var)\s+PHOTO\s*=\s*\{(.*?)\};", src, re.DOTALL)
     if pm:
-        for k, v in re.findall(r'(\w+)\s*:\s*["\']([^"\']+)["\']', pm.group(1)):
+        for k, v in re.findall(r'["\']?(\w+)["\']?\s*:\s*["\']([^"\']+)["\']', pm.group(1)):
             photo_dict[k] = v
 
     by_guid = {}
     by_name = {}
-    for chunk in re.split(r'(?=\bguid\s*:)', src):
-        if "vars:" not in chunk and "vars :" not in chunk:
+    for vm in re.finditer(r"\bvars\s*:\s*\[", src):
+        start = src.rfind("{", max(0, vm.start() - 1200), vm.start())
+        end = src.find("]", vm.end())
+        if start == -1 or end == -1:
             continue
-        gm = re.search(r'\bguid\s*:\s*["\']([^"\']+)["\']', chunk)
-        nm = re.search(r'\bname\s*:\s*["\']([^"\']+)["\']', chunk)
-        if not gm or not nm:
+        block = src[start:end + 1]
+
+        nm = re.search(r'\bname\s*:\s*["\']([^"\']+)["\']', block)
+        if not nm:
             continue
-        guid, name = gm.group(1), nm.group(1)
-        body = chunk.split("vars", 1)[0]
+        name = nm.group(1)
         meta = {}
 
-        im = re.search(r'\bimg\s*:\s*(?:PHOTO\.(\w+)|["\']([^"\']+)["\'])', body)
+        im = re.search(r'\bimg\s*:\s*(?:PHOTO\.(\w+)|PHOTO\[["\'](\w+)["\']\]|["\']([^"\']+)["\'])', block)
         if im:
-            p_key, p_raw = im.groups()
-            resolved = photo_dict.get(p_key, "") if p_key else (p_raw or "")
+            p_dot, p_brk, p_raw = im.groups()
+            key = p_dot or p_brk
+            resolved = photo_dict.get(key, "") if key else (p_raw or "")
             if resolved:
                 meta["img"] = resolved
 
-        tm = re.search(r'\btags\s*:\s*\[([^\]]*)\]', body)
+        tm = re.search(r"\btags\s*:\s*\[([^\]]*)\]", block)
         if tm:
             meta["tags"] = re.findall(r'["\']([^"\']+)["\']', tm.group(1))
 
-        tsm = re.search(r'\btaste\s*:\s*\[([^\]]*)\]', body)
+        tsm = re.search(r"\btaste\s*:\s*\[([^\]]*)\]", block)
         if tsm:
             nums = [int(x.strip()) for x in tsm.group(1).split(",") if x.strip().isdigit()]
             if len(nums) == 3:
                 meta["taste"] = nums
 
-        idm = re.search(r'\bisDrink\s*:\s*(true|false)', body)
+        idm = re.search(r"\bisDrink\s*:\s*(true|false)", block)
         if idm:
             meta["isDrink"] = (idm.group(1) == "true")
 
-        dm = re.search(r'\bdesc\s*:\s*["\']([^"\']*)["\']', body)
+        dm = re.search(r'\bdesc\s*:\s*["\']([^"\']*)["\']', block)
         if dm and dm.group(1).strip():
             meta["desc"] = dm.group(1).strip()
 
-        by_guid[guid] = meta
         by_name[norm_name(name)] = meta
+        for g in re.findall(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", block, re.I):
+            by_guid[g.lower()] = meta
 
     return by_guid, by_name
 
@@ -256,10 +314,16 @@ def collect_section_items(node: dict, cat_name: str, by_guid: dict, by_name: dic
         if not variants:
             continue
 
-        meta = by_guid.get(guid) or by_name.get(norm_name(raw_name)) or {}
+        n_key = norm_name(raw_name)
+        meta = by_guid.get(guid.lower()) or by_name.get(n_key) or {}
+        if not meta:
+            for vr in variants:
+                meta = by_guid.get(vr["inG"].lower()) or by_guid.get(vr["toG"].lower()) or {}
+                if meta:
+                    break
 
         cached_img = cache_image(raw_item.get("imageLink") or "", guid, ctx)
-        img = cached_img or meta.get("img") or "img/cappuccino.webp"
+        img = cached_img or meta.get("img") or EXACT_PHOTO_MAP.get(n_key) or "img/cappuccino.webp"
 
         desc = clean_desc(raw_item.get("description") or "") or meta.get("desc") or ""
 
@@ -330,8 +394,6 @@ def main():
         encoding="utf-8",
     )
     print(f"[OK] Синхронизировано разделов: {len(categories)}, активных позиций: {total_items}")
-    for c in categories:
-        print(f"  • {c['name']}: {len(c['items'])} поз.")
 
 
 if __name__ == "__main__":
