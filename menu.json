@@ -356,7 +356,7 @@
     "items": [
       {
         "guid": "47c5a8e1-92fe-4f5d-8cfd-f2ac44d76d3f",
-        "name": "Чай \"клюква-апельсин-корица\"",
+        "name": "Чай \"Клюква-апельсин-корица\"",
         "img": "img/tea_cranberry.webp",
         "tags": [
           "SWEET"
@@ -381,7 +381,7 @@
       },
       {
         "guid": "45216347-bccb-4c9e-9ee1-f68d7d8469ef",
-        "name": "Чай \"бергамот\"",
+        "name": "Чай \"Бергамот\"",
         "img": "img/tea_earlgrey.webp",
         "tags": [],
         "isDrink": true,
@@ -429,7 +429,7 @@
       },
       {
         "guid": "3748f559-4e25-47c8-9057-582fd30f45fd",
-        "name": "Чай \"мандарин-базилик\"",
+        "name": "Чай \"Мандарин-базилик\"",
         "img": "img/tea_mandarin.webp",
         "tags": [
           "SWEET",
@@ -694,7 +694,7 @@
       },
       {
         "guid": "932cfe56-455b-496a-9f30-b942a7816785",
-        "name": "\"чай\" \"бергамот-ежевика\"",
+        "name": "Чай \"Бергамот-ежевика\"",
         "img": "img/tea_berg_berry.webp",
         "tags": [
           "SWEET"
@@ -719,7 +719,7 @@
       },
       {
         "guid": "d77dbd8b-1360-4d7b-88b8-e7abae8ba4d7",
-        "name": "\"чай\" пинаколада",
+        "name": "Чай \"Пинаколада\"",
         "img": "img/tea_pinacolada.webp",
         "tags": [
           "SWEET"
@@ -1020,7 +1020,7 @@
       },
       {
         "guid": "950a833b-abb9-42bb-b8e4-14c40ef3ff82",
-        "name": "\"Как Паша любит\"",
+        "name": "Как Паша любит",
         "img": "img/pasha_special.webp",
         "tags": [
           "HIT",
@@ -1222,7 +1222,7 @@
       },
       {
         "guid": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e",
-        "name": "Блинчик \"Жульен\"",
+        "name": "Блинчик \"Жульен",
         "img": "img/blinchik_julien.webp",
         "tags": [
           "FOOD"
@@ -1285,7 +1285,7 @@
       {
         "guid": "ab4958ce-bb80-4cc7-879f-e459c1499024",
         "name": "Блинчик Сливочная вишня",
-        "img": "img/yt_ab4958cebb804cc7879fe459c1499024.png",
+        "img": "img/blinchik_julien.webp",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1303,7 +1303,7 @@
       {
         "guid": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
         "name": "Рулет малина",
-        "img": "img/yt_02f3fac4b64c433ab105a580d6d5dac8.png",
+        "img": "img/emperor_roll.webp",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1339,7 +1339,7 @@
       {
         "guid": "c3f8b963-d896-43bb-9bd0-694b715a0265",
         "name": "Торт Трюфель",
-        "img": "img/yt_c3f8b963d89643bb9bd0694b715a0265.png",
+        "img": "img/praga_home.webp",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1537,7 +1537,7 @@
       {
         "guid": "d36ba2bb-4de8-4c46-a5ed-0b52643a0d35",
         "name": "Рождественский латте",
-        "img": "img/yt_d36ba2bb4de84c46a5ed0b52643a0d35.png",
+        "img": "img/ginger_maple.webp",
         "tags": [
           "NEWYEAR"
         ],
@@ -1562,7 +1562,7 @@
       {
         "guid": "2aea8df0-8d33-443e-8554-fd386ba2e698",
         "name": "Мандарин в шоколаде",
-        "img": "img/yt_2aea8df08d33443e8554fd386ba2e698.png",
+        "img": "img/hot_chocolate.webp",
         "tags": [
           "NEWYEAR"
         ],
@@ -1586,8 +1586,8 @@
       },
       {
         "guid": "259e322b-7c1b-4efd-a3fd-1ec02faee63b",
-        "name": "Какао \"клюква в шоколаде\"",
-        "img": "img/yt_259e322b7c1b4efda3fd1ec02faee63b.png",
+        "name": "Какао \"клюква в шоколаде",
+        "img": "img/cranberry_cinn.webp",
         "tags": [
           "NEWYEAR"
         ],
@@ -1611,8 +1611,8 @@
       },
       {
         "guid": "e0d10a80-27d2-4224-878c-229a796a6cb2",
-        "name": "Глинтвейн \"зимний вечер\"",
-        "img": "img/yt_e0d10a8027d24224878c229a796a6cb2.png",
+        "name": "Глинтвейн \"зимний вечер",
+        "img": "img/tea_rudolf.webp",
         "tags": [
           "NEWYEAR"
         ],

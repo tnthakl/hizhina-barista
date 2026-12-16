@@ -3,9 +3,7 @@ import json
 import os
 import re
 import ssl
-import struct
 import sys
-import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -28,6 +26,20 @@ def norm_name(s: str) -> str:
     s = str(s or "").lower().replace("ё", "е")
     s = re.sub(r"[^a-zа-я0-9]+", "", s)
     return re.sub(r"([а-я])\1+", r"\1", s)
+
+
+def clean_item_name(raw: str) -> str:
+    s = re.sub(r"\s+", " ", str(raw or "")).strip()
+    s = re.sub(r'^["\'«„“]+|["\'»”“]+$', "", s).strip()
+    tea_match = re.match(r'^["\'«„“]?чай["\'»”“]?\s+["\'«„“]?(.*?)["\'»”“]?$', s, re.IGNORECASE)
+    if tea_match:
+        sub = re.sub(r'^["\'«„“]+|["\'»”“]+$', "", tea_match.group(1)).strip()
+        if sub:
+            sub = sub[0].upper() + sub[1:]
+            return f'Чай "{sub}"'
+    if s:
+        s = s[0].upper() + s[1:]
+    return s
 
 
 RAW_PHOTO_MAP = {
@@ -58,8 +70,8 @@ RAW_PHOTO_MAP = {
     'Чай "Чабрец"': "img/tea_thyme.webp",
     'Чай "Лемонграсс-имбирь"': "img/tea_lemongrass.webp",
     'Чай "Облепиха-лимон-имбирь"': "img/tea_seabuck.webp",
-    '"чай" "бергамот-ежевика"': "img/tea_berg_berry.webp",
-    '"чай" пинаколада': "img/tea_pinacolada.webp",
+    'Чай "Бергамот-ежевика"': "img/tea_berg_berry.webp",
+    'Чай "Пинаколада"': "img/tea_pinacolada.webp",
     "Смузи": "img/smoothie.webp",
     "Апельсиновый фреш": "img/fresh_orange.webp",
     "Морковно-яблочный фреш": "img/fresh_carrot.webp",
@@ -70,7 +82,7 @@ RAW_PHOTO_MAP = {
     "Кокосовый раф": "img/raf_coconut.webp",
     "Банановый раф": "img/raf_banana.webp",
     "Миндальный раф": "img/raf_almond.webp",
-    '"Как Паша любит"': "img/pasha_special.webp",
+    "Как Паша любит": "img/pasha_special.webp",
     "Кофе-тюр": "img/coffee_tur.webp",
     "Медовик трюфелный": "img/medovik_truffle.webp",
     "Медовик трюфельный": "img/medovik_truffle.webp",
@@ -92,6 +104,13 @@ RAW_PHOTO_MAP = {
     "Дрип кофе": "img/drip_coffee.webp",
     "Медовые зерновые плитки": "img/honey_tiles.webp",
     "Кофе": "img/beans_1kg.webp",
+    "Рождественский латте": "img/ginger_maple.webp",
+    "Мандарин в шоколаде": "img/hot_chocolate.webp",
+    'Какао "клюква в шоколаде"': "img/cranberry_cinn.webp",
+    'Глинтвейн "зимний вечер"': "img/tea_rudolf.webp",
+    "Блинчик Сливочная вишня": "img/blinchik_julien.webp",
+    "Рулет малина": "img/emperor_roll.webp",
+    "Торт Трюфель": "img/praga_home.webp",
 }
 EXACT_PHOTO_MAP = {norm_name(k): v for k, v in RAW_PHOTO_MAP.items()}
 
@@ -115,13 +134,6 @@ def clean_desc(raw: str) -> str:
     s = html.unescape(s)
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in s.splitlines()]
     return "\n".join(ln for ln in lines if ln)
-
-
-def png_dims(data: bytes) -> str:
-    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
-        w, h = struct.unpack(">II", data[16:24])
-        return f"{w}x{h}"
-    return f"{len(data)}B"
 
 
 def load_index_metadata():
@@ -184,7 +196,7 @@ def load_index_metadata():
     return by_guid, by_name
 
 
-def cache_image(image_link: str, item_guid: str, item_name: str, ctx: ssl.SSLContext) -> str:
+def cache_image(image_link: str, item_guid: str, ctx: ssl.SSLContext) -> str:
     if not image_link or not isinstance(image_link, str):
         return ""
     url = image_link.strip()
@@ -204,26 +216,15 @@ def cache_image(image_link: str, item_guid: str, item_name: str, ctx: ssl.SSLCon
     if local_path.exists() and local_path.stat().st_size > 0:
         return local_path.as_posix()
 
-    candidates = []
-    if re.search(r"x1(\.[a-zA-Z0-9]+)$", url):
-        candidates.append(re.sub(r"x1(\.[a-zA-Z0-9]+)$", r"x3\1", url))
-        candidates.append(re.sub(r"x1(\.[a-zA-Z0-9]+)$", r"x2\1", url))
-        candidates.append(re.sub(r"x1(\.[a-zA-Z0-9]+)$", r"\1", url))
-    candidates.append(url)
-
-    for cand in candidates:
-        req = urllib.request.Request(cand, headers={"User-Agent": "HizhinaBaristaSync/1.0"})
-        try:
-            with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-                data = resp.read()
-                if data and len(data) > 500:
-                    local_path.write_bytes(data)
-                    print(f"[IMG] {item_name}: {png_dims(data)} <- {cand.split('/')[-1]}")
-                    return local_path.as_posix()
-        except Exception:
-            continue
-
-    print(f"[WARN] Не удалось скачать фото {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "HizhinaBaristaSync/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+            data = resp.read()
+            if data and len(data) > 500:
+                local_path.write_bytes(data)
+                return local_path.as_posix()
+    except Exception:
+        pass
     return url
 
 
@@ -342,12 +343,12 @@ def collect_section_items(node: dict, cat_name: str, by_guid: dict, by_name: dic
         if not guid or not raw_name:
             continue
 
-        display_name = raw_name[0].upper() + raw_name[1:]
+        display_name = clean_item_name(raw_name)
         variants = build_variants(raw_item, is_good=is_good)
         if not variants:
             continue
 
-        n_key = norm_name(raw_name)
+        n_key = norm_name(display_name)
         meta = by_guid.get(guid.lower()) or by_name.get(n_key) or {}
         if not meta:
             for vr in variants:
@@ -359,7 +360,7 @@ def collect_section_items(node: dict, cat_name: str, by_guid: dict, by_name: dic
         if local_hd and Path(local_hd).exists():
             img = local_hd
         else:
-            cached_img = cache_image(raw_item.get("imageLink") or "", guid, display_name, ctx)
+            cached_img = cache_image(raw_item.get("imageLink") or "", guid, ctx)
             img = cached_img or local_hd or "img/cappuccino.webp"
 
         desc = clean_desc(raw_item.get("description") or "") or meta.get("desc") or ""
