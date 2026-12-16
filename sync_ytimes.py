@@ -104,13 +104,13 @@ RAW_PHOTO_MAP = {
     "Дрип кофе": "img/drip_coffee.webp",
     "Медовые зерновые плитки": "img/honey_tiles.webp",
     "Кофе": "img/beans_1kg.webp",
-    "Рождественский латте": "img/ginger_maple.webp",
-    "Мандарин в шоколаде": "img/hot_chocolate.webp",
-    'Какао "клюква в шоколаде"': "img/cranberry_cinn.webp",
-    'Глинтвейн "зимний вечер"': "img/tea_rudolf.webp",
-    "Блинчик Сливочная вишня": "img/blinchik_julien.webp",
-    "Рулет малина": "img/emperor_roll.webp",
-    "Торт Трюфель": "img/praga_home.webp",
+    "Рождественский латте": "img/christmas_latte.jpg",
+    "Мандарин в шоколаде": "img/mandarin_chocolate.jpg",
+    'Какао "клюква в шоколаде"': "img/cocoa_cranberry.jpg",
+    'Глинтвейн "зимний вечер"': "img/mulled_wine_winter.jpg",
+    "Блинчик Сливочная вишня": "img/blinchik_cherry.jpg",
+    "Рулет малина": "img/roll_raspberry.jpg",
+    "Торт Трюфель": "img/truffle_cake.jpg",
 }
 EXACT_PHOTO_MAP = {norm_name(k): v for k, v in RAW_PHOTO_MAP.items()}
 

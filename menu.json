@@ -1285,7 +1285,7 @@
       {
         "guid": "ab4958ce-bb80-4cc7-879f-e459c1499024",
         "name": "Блинчик Сливочная вишня",
-        "img": "img/blinchik_julien.webp",
+        "img": "img/blinchik_cherry.jpg",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1303,7 +1303,7 @@
       {
         "guid": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
         "name": "Рулет малина",
-        "img": "img/emperor_roll.webp",
+        "img": "img/roll_raspberry.jpg",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1339,7 +1339,7 @@
       {
         "guid": "c3f8b963-d896-43bb-9bd0-694b715a0265",
         "name": "Торт Трюфель",
-        "img": "img/praga_home.webp",
+        "img": "img/truffle_cake.jpg",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1537,7 +1537,7 @@
       {
         "guid": "d36ba2bb-4de8-4c46-a5ed-0b52643a0d35",
         "name": "Рождественский латте",
-        "img": "img/ginger_maple.webp",
+        "img": "img/christmas_latte.jpg",
         "tags": [
           "NEWYEAR"
         ],
@@ -1562,7 +1562,7 @@
       {
         "guid": "2aea8df0-8d33-443e-8554-fd386ba2e698",
         "name": "Мандарин в шоколаде",
-        "img": "img/hot_chocolate.webp",
+        "img": "img/mandarin_chocolate.jpg",
         "tags": [
           "NEWYEAR"
         ],
@@ -1587,7 +1587,7 @@
       {
         "guid": "259e322b-7c1b-4efd-a3fd-1ec02faee63b",
         "name": "Какао \"клюква в шоколаде",
-        "img": "img/cranberry_cinn.webp",
+        "img": "img/cocoa_cranberry.jpg",
         "tags": [
           "NEWYEAR"
         ],
@@ -1612,7 +1612,7 @@
       {
         "guid": "e0d10a80-27d2-4224-878c-229a796a6cb2",
         "name": "Глинтвейн \"зимний вечер",
-        "img": "img/tea_rudolf.webp",
+        "img": "img/mulled_wine_winter.jpg",
         "tags": [
           "NEWYEAR"
         ],
