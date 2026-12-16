@@ -24,7 +24,7 @@ SEASON_WORDS = (
 
 
 def norm_name(s: str) -> str:
-    return re.sub(r"[^a-zа-яё0-9]+", "", str(s or "").lower())
+    s = re.sub(r"[^a-zа-яё0-9]+", "", str(s or "").lower()); return re.sub(r"([а-яё])\1+", r"\1", s)
 
 
 def clean_cat_name(name: str) -> str:
