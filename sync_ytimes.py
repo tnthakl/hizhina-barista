@@ -1,33 +1,25 @@
+import html
 import json
 import os
 import re
 import ssl
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 TOKEN = os.environ.get("YTIMES_TOKEN", "").strip()
+SHOP_GUID = os.environ.get("YTIMES_SHOP_GUID", "e98b1863-786a-4ca7-9f2a-05c7ba25c2b5").strip()
+API_URL = f"https://api.ytimes.ru/ex/menu/item/list?shopGuid={SHOP_GUID}"
+
 if not TOKEN:
     print("[ERR] Переменная YTIMES_TOKEN не задана.")
     sys.exit(1)
 
-ENDPOINTS = [
-    ("https://api.ytimes.ru/ex/v1/menu", {"Authorization": f"Bearer {TOKEN}"}),
-    ("https://api.ytimes.ru/api/v1/menu", {"Authorization": f"Bearer {TOKEN}"}),
-    ("https://api.ytimes.ru/v1/menu", {"Authorization": f"Bearer {TOKEN}"}),
-    ("https://api.ytimes.ru/api/menu", {"Authorization": f"Bearer {TOKEN}"}),
-    ("https://ytimes.ru/api/v1/menu", {"Authorization": f"Bearer {TOKEN}"}),
-    ("https://ytimes.ru/api/menu", {"Authorization": f"Bearer {TOKEN}"}),
-    ("https://api.ytimes.ru/ex/v1/nomenclature", {"Authorization": f"Bearer {TOKEN}"}),
-    ("https://api.ytimes.ru/api/v1/nomenclature", {"Authorization": f"Bearer {TOKEN}"}),
-    (f"https://api.ytimes.ru/api/menu?token={TOKEN}", {}),
-    (f"https://ytimes.ru/api/menu?token={TOKEN}", {}),
-]
-
-NY_WORDS = (
-    "новогод", "мандарин", "имбирн", "прянич", "хвойн",
-    "глинтвейн", "елов", "зимн", "рождеств", "снежн"
+SEASON_WORDS = (
+    "зимн", "новогод", "мандарин", "имбирн", "прянич",
+    "хвойн", "глинтвейн", "елов", "рождеств", "снежн"
 )
 
 
@@ -35,212 +27,313 @@ def norm_name(s: str) -> str:
     return re.sub(r"[^a-zа-яё0-9]+", "", str(s or "").lower())
 
 
-def load_local_photo_maps():
+def clean_cat_name(name: str) -> str:
+    s = re.sub(r"\s+", " ", str(name or "")).strip().rstrip(".")
+    s = s.replace("сьестн", "съестн").replace("Сьестн", "Съестн")
+    if s:
+        s = s[0].upper() + s[1:]
+    return s or "Меню"
+
+
+def clean_desc(raw: str) -> str:
+    if not raw:
+        return ""
+    s = str(raw)
+    s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
+    s = re.sub(r"<li[^>]*>", "• ", s, flags=re.I)
+    s = re.sub(r"</li>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in s.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
+def load_index_metadata():
     p = Path("index.html")
     if not p.exists():
         return {}, {}
-    html = p.read_text(encoding="utf-8")
+    src = p.read_text(encoding="utf-8")
 
     photo_dict = {}
-    pm = re.search(r'\b(?:const|let|var)\s+PHOTO\s*=\s*\{(.*?)\};', html, re.DOTALL)
+    pm = re.search(r"\b(?:const|let|var)\s+PHOTO\s*=\s*\{(.*?)\};", src, re.DOTALL)
     if pm:
         for k, v in re.findall(r'(\w+)\s*:\s*["\']([^"\']+)["\']', pm.group(1)):
             photo_dict[k] = v
 
     by_guid = {}
     by_name = {}
-    for m in re.finditer(
-        r'guid\s*:\s*["\']([^"\']+)["\'][^}]*?name\s*:\s*["\']([^"\']+)["\'][^}]*?img\s*:\s*(?:PHOTO\.(\w+)|["\']([^"\']+)["\'])',
-        html,
+    item_re = re.compile(
+        r'\{\s*guid\s*:\s*["\']([^"\']+)["\']\s*,\s*name\s*:\s*["\']([^"\']+)["\'](.*?)\bvars\s*:',
         re.DOTALL
-    ):
-        guid, name, p_key, p_raw = m.groups()
-        resolved = photo_dict.get(p_key, "") if p_key else (p_raw or "")
-        if resolved:
-            by_guid[guid] = resolved
-            by_name[norm_name(name)] = resolved
+    )
+    for m in item_re.finditer(src):
+        guid, name, body = m.groups()
+        meta = {}
+
+        im = re.search(r'\bimg\s*:\s*(?:PHOTO\.(\w+)|["\']([^"\']+)["\'])', body)
+        if im:
+            p_key, p_raw = im.groups()
+            resolved = photo_dict.get(p_key, "") if p_key else (p_raw or "")
+            if resolved:
+                meta["img"] = resolved
+
+        tm = re.search(r'\btags\s*:\s*\[([^\]]*)\]', body)
+        if tm:
+            meta["tags"] = re.findall(r'["\']([^"\']+)["\']', tm.group(1))
+
+        tsm = re.search(r'\btaste\s*:\s*\[([^\]]*)\]', body)
+        if tsm:
+            nums = [int(x.strip()) for x in tsm.group(1).split(",") if x.strip().isdigit()]
+            if len(nums) == 3:
+                meta["taste"] = nums
+
+        idm = re.search(r'\bisDrink\s*:\s*(true|false)', body)
+        if idm:
+            meta["isDrink"] = (idm.group(1) == "true")
+
+        dm = re.search(r'\bdesc\s*:\s*["\']([^"\']*)["\']', body)
+        if dm and dm.group(1).strip():
+            meta["desc"] = dm.group(1).strip()
+
+        by_guid[guid] = meta
+        by_name[norm_name(name)] = meta
+
     return by_guid, by_name
 
 
-def fetch_ytimes_payload():
-    ctx = ssl.create_default_context()
-    last_err = None
-    for url, extra_headers in ENDPOINTS:
-        headers = {
-            "Accept": "application/json",
-            "User-Agent": "HizhinaBaristaSync/1.0",
-            **extra_headers,
-        }
-        req = urllib.request.Request(url, headers=headers, method="GET")
-        try:
-            with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
-                raw = resp.read().decode("utf-8", errors="replace")
-                data = json.loads(raw)
-                safe_url = url.split("?")[0]
-                print(f"[OK] Получен ответ от {safe_url} (HTTP {resp.status})")
-                return data
-        except urllib.error.HTTPError as e:
-            safe_url = url.split("?")[0]
-            body = e.read().decode("utf-8", errors="replace")[:160]
-            last_err = f"HTTP {e.code} на {safe_url}: {body}"
-        except Exception as e:
-            safe_url = url.split("?")[0]
-            last_err = f"{type(e).__name__} на {safe_url}: {e}"
-    raise RuntimeError(last_err or "Ни один endpoint YTimes не ответил")
+def cache_image(image_link: str, item_guid: str, ctx: ssl.SSLContext) -> str:
+    if not image_link or not isinstance(image_link, str):
+        return ""
+    url = image_link.strip()
+    if not url.startswith("http"):
+        return url
+
+    parsed = urllib.parse.urlparse(url)
+    ext = Path(parsed.path).suffix.lower()
+    if ext not in (".png", ".jpg", ".jpeg", ".webp"):
+        ext = ".png"
+
+    safe_id = re.sub(r"[^a-zA-Z0-9]", "", item_guid or "") or re.sub(r"[^a-zA-Z0-9]", "", Path(parsed.path).stem)
+    img_dir = Path("img")
+    img_dir.mkdir(parents=True, exist_ok=True)
+    local_path = img_dir / f"yt_{safe_id}{ext}"
+
+    if local_path.exists() and local_path.stat().st_size > 0:
+        return local_path.as_posix()
+
+    req = urllib.request.Request(url, headers={"User-Agent": "HizhinaBaristaSync/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
+            data = resp.read()
+            if data:
+                local_path.write_bytes(data)
+                return local_path.as_posix()
+    except Exception as e:
+        print(f"[WARN] Не удалось скачать фото {url}: {e}")
+    return url
 
 
-def is_stopped(obj: dict) -> bool:
+def is_stopped(node: dict) -> bool:
     for k in ("isStop", "stopped", "inStop", "inStopList", "hidden", "isHidden", "deleted", "isDeleted", "archived"):
-        if obj.get(k) is True:
+        if node.get(k) is True:
             return True
-    if obj.get("active") is False or obj.get("isActive") is False or obj.get("available") is False:
+    if node.get("active") is False or node.get("isActive") is False or node.get("available") is False:
         return True
     return False
 
 
-def extract_categories(payload):
-    if isinstance(payload, list):
-        return payload
-    if isinstance(payload, dict):
-        for key in ("categories", "menu", "groups", "sections", "items", "result", "data"):
-            val = payload.get(key)
-            if isinstance(val, list):
-                return val
-            if isinstance(val, dict):
-                nested = extract_categories(val)
-                if nested:
-                    return nested
-    return []
+def build_variants(node: dict, is_good: bool):
+    item_guid = str(node.get("guid") or "")
+    if is_good:
+        raw_p = node.get("price")
+        if raw_p is None:
+            return []
+        price = int(round(float(raw_p)))
+        if price <= 0:
+            return []
+        return [{
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": price,
+            "disc": True,
+            "inG": item_guid,
+            "toG": item_guid,
+        }]
 
+    type_list = node.get("typeList") or []
+    if not type_list:
+        raw_p = node.get("price")
+        if raw_p is not None and float(raw_p) > 0:
+            return [{
+                "ml": 0,
+                "lbl": "Стандарт",
+                "p": int(round(float(raw_p))),
+                "disc": True,
+                "inG": item_guid,
+                "toG": item_guid,
+            }]
+        return []
 
-def map_menu(payload, by_guid, by_name):
-    raw_cats = extract_categories(payload)
-    if not raw_cats:
-        keys = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
-        raise ValueError(f"Не найдены категории в ответе YTimes. Ключи ответа: {keys}")
-
-    # Если YTimes вернул плоский список товаров с полем category / groupName
-    if raw_cats and isinstance(raw_cats[0], dict) and "items" not in raw_cats[0] and "products" not in raw_cats[0] and "goods" not in raw_cats[0]:
-        grouped = {}
-        for row in raw_cats:
-            c_name = row.get("categoryName") or row.get("groupName") or row.get("category") or "Меню"
-            c_guid = row.get("categoryGuid") or row.get("groupId") or f"cat-{norm_name(c_name)}"
-            grouped.setdefault(c_guid, {"guid": str(c_guid), "name": str(c_name), "items": []})["items"].append(row)
-        raw_cats = list(grouped.values())
-
-    mapped_cats = []
-    for cat in raw_cats:
-        if not isinstance(cat, dict) or is_stopped(cat):
+    grouped = {}
+    order = []
+    for vr in type_list:
+        if not isinstance(vr, dict) or is_stopped(vr):
             continue
-        c_guid = str(cat.get("guid") or cat.get("id") or cat.get("uuid") or norm_name(cat.get("name", "cat")))
-        c_name = str(cat.get("name") or cat.get("title") or "Раздел").strip()
-        raw_items = cat.get("items") or cat.get("products") or cat.get("goods") or cat.get("dishes") or []
+        raw_p = vr.get("price")
+        if raw_p is None:
+            continue
+        price = int(round(float(raw_p)))
+        if price <= 0:
+            continue
 
-        items_out = []
-        for it in raw_items:
-            if not isinstance(it, dict) or is_stopped(it):
-                continue
-            i_guid = str(it.get("guid") or it.get("id") or it.get("uuid") or "")
-            i_name = str(it.get("name") or it.get("title") or "").strip()
-            if not i_name:
-                continue
+        lbl = str(vr.get("name") or "Стандарт").strip()
+        key = lbl.lower()
+        if key not in grouped:
+            ml_match = re.search(r"(\d+)\s*мл", lbl, re.I)
+            ml = int(ml_match.group(1)) if ml_match else 0
+            grouped[key] = {
+                "ml": ml,
+                "lbl": lbl,
+                "p": price,
+                "disc": True,
+                "inG": "",
+                "toG": "",
+            }
+            order.append(key)
 
-            desc = str(it.get("desc") or it.get("description") or it.get("composition") or "").strip()
+        v_guid = str(vr.get("guid") or item_guid)
+        is_togo = vr.get("isTogo")
+        if is_togo is False:
+            grouped[key]["inG"] = v_guid
+            grouped[key]["p"] = price
+        elif is_togo is True:
+            grouped[key]["toG"] = v_guid
+            if not grouped[key]["inG"]:
+                grouped[key]["p"] = price
+        else:
+            grouped[key]["inG"] = v_guid
+            grouped[key]["toG"] = v_guid
 
-            # Фото: приоритет у загруженного в YTimes фото (например, десертов), иначе — локальное фото кофейни
-            remote_img = ""
-            for img_key in ("imageUrl", "image_url", "image", "img", "photo", "picture", "thumbnail"):
-                v = it.get(img_key)
-                if isinstance(v, str) and v.strip():
-                    remote_img = v.strip()
-                    break
-                if isinstance(v, dict) and v.get("url"):
-                    remote_img = str(v["url"]).strip()
-                    break
-            img = remote_img or by_guid.get(i_guid) or by_name.get(norm_name(i_name)) or "img/logo_fallback.webp"
+    variants = []
+    for key in order:
+        v = grouped[key]
+        if not v["inG"]:
+            v["inG"] = v["toG"] or item_guid
+        if not v["toG"]:
+            v["toG"] = v["inG"] or item_guid
+        variants.append(v)
 
-            # Варианты объёма и цены
-            raw_vars = it.get("vars") or it.get("variants") or it.get("sizes") or it.get("modifications") or []
-            vars_out = []
-            if isinstance(raw_vars, list) and raw_vars:
-                for vr in raw_vars:
-                    if not isinstance(vr, dict) or is_stopped(vr):
-                        continue
-                    price = vr.get("p") if vr.get("p") is not None else (vr.get("price") or vr.get("cost") or 0)
-                    price = int(round(float(price)))
-                    if price <= 0:
-                        continue
-                    ml = int(vr.get("ml") or vr.get("volume") or vr.get("weight") or 0)
-                    lbl = str(vr.get("lbl") or vr.get("name") or vr.get("title") or (f"{ml} мл" if ml > 0 else "Порция")).strip()
-                    in_g = str(vr.get("inG") or vr.get("guid") or vr.get("id") or i_guid)
-                    to_g = str(vr.get("toG") or in_g)
-                    vars_out.append({
-                        "ml": ml,
-                        "lbl": lbl,
-                        "p": price,
-                        "disc": bool(vr.get("disc", True)),
-                        "inG": in_g,
-                        "toG": to_g,
-                    })
-            else:
-                price = it.get("price") if it.get("price") is not None else (it.get("p") or it.get("cost") or 0)
-                price = int(round(float(price)))
-                if price > 0:
-                    ml = int(it.get("ml") or it.get("volume") or it.get("weight") or 0)
-                    lbl = f"{ml} мл" if ml > 0 else "Порция"
-                    vars_out.append({
-                        "ml": ml,
-                        "lbl": lbl,
-                        "p": price,
-                        "disc": True,
-                        "inG": i_guid,
-                        "toG": i_guid,
-                    })
+    variants.sort(key=lambda x: (x["ml"], x["p"]))
+    return variants
 
-            if not vars_out:
-                continue
 
-            tags = list(it.get("tags") or [])
-            low_full = f"{c_name} {i_name}".lower()
-            if any(w in low_full for w in NY_WORDS) and "NEWYEAR" not in tags:
-                tags.append("NEWYEAR")
+def collect_section_items(node: dict, cat_name: str, by_guid: dict, by_name: dict, ctx: ssl.SSLContext, out: list):
+    if not isinstance(node, dict) or is_stopped(node):
+        return
 
-            items_out.append({
-                "guid": i_guid or f"item-{norm_name(i_name)}",
-                "name": i_name,
-                "img": img,
-                "tags": tags,
-                "desc": desc,
-                "vars": vars_out,
-            })
+    for sub in sorted(node.get("categoryList") or [], key=lambda x: x.get("priority", 999999)):
+        collect_section_items(sub, cat_name, by_guid, by_name, ctx, out)
 
-        if items_out:
-            mapped_cats.append({
-                "guid": c_guid,
-                "name": c_name,
-                "items": items_out,
-            })
+    entries = []
+    for it in sorted(node.get("itemList") or [], key=lambda x: x.get("priority", 999999)):
+        entries.append((it, False))
+    for gd in sorted(node.get("goodsList") or [], key=lambda x: x.get("priority", 999999)):
+        entries.append((gd, True))
 
-    # Новогоднее меню поднимаем на первое место витрины
-    mapped_cats.sort(key=lambda c: 0 if any(w in c["name"].lower() for w in NY_WORDS) else 1)
-    return mapped_cats
+    for raw_item, is_good in entries:
+        if not isinstance(raw_item, dict) or is_stopped(raw_item):
+            continue
+        guid = str(raw_item.get("guid") or "").strip()
+        raw_name = re.sub(r"\s+", " ", str(raw_item.get("name") or "")).strip()
+        if not guid or not raw_name:
+            continue
+
+        display_name = raw_name[0].upper() + raw_name[1:]
+        variants = build_variants(raw_item, is_good=is_good)
+        if not variants:
+            continue
+
+        meta = by_guid.get(guid) or by_name.get(norm_name(raw_name)) or {}
+
+        cached_img = cache_image(raw_item.get("imageLink") or "", guid, ctx)
+        img = cached_img or meta.get("img") or "img/cappuccino.webp"
+
+        desc = clean_desc(raw_item.get("description") or "") or meta.get("desc") or ""
+
+        tags = list(meta.get("tags") or [])
+        low_check = f"{cat_name} {display_name}".lower()
+        if any(w in low_check for w in SEASON_WORDS) and "NEWYEAR" not in tags:
+            tags.append("NEWYEAR")
+
+        is_drink = meta["isDrink"] if "isDrink" in meta else (not is_good)
+        item_obj = {
+            "guid": guid,
+            "name": display_name,
+            "img": img,
+            "tags": tags,
+            "isDrink": is_drink,
+            "desc": desc,
+            "vars": variants,
+        }
+        if "taste" in meta:
+            item_obj["taste"] = meta["taste"]
+        elif is_drink:
+            item_obj["taste"] = [50, 50, 50]
+
+        out.append(item_obj)
 
 
 def main():
-    by_guid, by_name = load_local_photo_maps()
-    payload = fetch_ytimes_payload()
-    categories = map_menu(payload, by_guid, by_name)
+    ctx = ssl.create_default_context()
+    req = urllib.request.Request(
+        API_URL,
+        headers={
+            "Accept": "application/json",
+            "Authorization": TOKEN,
+            "User-Agent": "HizhinaBaristaSync/1.0",
+        },
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
+        payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+
+    if not payload.get("success"):
+        raise RuntimeError(f"Ошибка API YTimes: {payload.get('error')}")
+
+    rows = sorted(payload.get("rows") or [], key=lambda x: x.get("priority", 999999))
+    by_guid, by_name = load_index_metadata()
+
+    categories = []
+    for sec in rows:
+        if not isinstance(sec, dict) or is_stopped(sec):
+            continue
+        c_guid = str(sec.get("guid") or "").strip()
+        c_name = clean_cat_name(sec.get("name") or "")
+        items = []
+        collect_section_items(sec, c_name, by_guid, by_name, ctx, items)
+        if items:
+            categories.append({
+                "guid": c_guid,
+                "name": c_name,
+                "items": items,
+            })
+
     total_items = sum(len(c["items"]) for c in categories)
     if total_items == 0:
-        raise RuntimeError("Выгрузка пуста (0 активных позиций) — текущий menu.json сохранён без изменений.")
+        raise RuntimeError("Выгрузка вернула 0 активных позиций — menu.json не перезаписан.")
 
-    Path("menu.json").write_text(json.dumps(categories, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    Path("menu.json").write_text(
+        json.dumps(categories, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(f"[OK] Синхронизировано разделов: {len(categories)}, активных позиций: {total_items}")
+    for c in categories:
+        print(f"  • {c['name']}: {len(c['items'])} поз.")
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        print(f"[WARN] Синхронизация не завершена: {exc}")
+        print(f"[ERR] {exc}")
         sys.exit(1)

@@ -1,0 +1,1625 @@
+[
+  {
+    "guid": "8f6dfb4f-b910-499c-a1d9-563e8b0810cd",
+    "name": "Основное меню",
+    "items": [
+      {
+        "guid": "640e8a1b-e0c8-4719-88e2-a9a50ccded20",
+        "name": "Какао",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Тёплое классическое какао на молоке без кофеина.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 170,
+            "disc": true,
+            "inG": "ca50ee38-1752-46ac-a526-f29d02b3ab55",
+            "toG": "258498dd-2682-4033-919d-034eb1f44de3"
+          }
+        ],
+        "taste": [
+          0,
+          75,
+          85
+        ]
+      },
+      {
+        "guid": "b0044158-2c76-4b1c-bc1d-8cbdb8c03cfd",
+        "name": "Эспрессо",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "STRONG"
+        ],
+        "isDrink": true,
+        "desc": "Напиток, приготовленный из 7-11 граммов молотого кофе, объемом 25-35мл. Является основой для приготовления других кофейных напитков. (давление в 9 бар, температура 88-96 гр.цельсия, время экстракции около 25сек.)\nДополнительные разновидности эспрессо:\n• Ристретто - более насыщенный, меньше воды, короче пролив, меньше кофеина (около 15-20мл)\n• Лунго - менее насыщенный, больше воды, дольше пролив, больше кофеина (50-60мл)\n• Доппио - двойной эспрессо, 60мл",
+        "vars": [
+          {
+            "ml": 36,
+            "lbl": "36 мл",
+            "p": 150,
+            "disc": true,
+            "inG": "974c770c-f729-4740-b11c-814ebfe92525",
+            "toG": "e141639e-de8f-4523-87b3-07a0121f7d6a"
+          }
+        ],
+        "taste": [
+          100,
+          10,
+          0
+        ]
+      },
+      {
+        "guid": "e48c6b45-db60-4675-9f82-8754071e7232",
+        "name": "Лимонад 350 мл.",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "COLD",
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Освежающий авторский лимонад.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 150,
+            "disc": true,
+            "inG": "989b34b1-6feb-4ca1-b58d-e23255c51932",
+            "toG": "89654d8c-9e17-49d8-b185-428f7426757a"
+          }
+        ],
+        "taste": [
+          0,
+          65,
+          0
+        ]
+      },
+      {
+        "guid": "49cabee9-64c8-4563-8f90-0c0b4b8292f3",
+        "name": "Горячий шоколад",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Густой и насыщенный горячий шоколад.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 200,
+            "disc": true,
+            "inG": "d0e2fb34-6b78-4873-94f5-569b533e569e",
+            "toG": "14b91668-68d0-48cf-bdb8-cfcfec2a86d2"
+          }
+        ],
+        "taste": [
+          0,
+          85,
+          70
+        ]
+      },
+      {
+        "guid": "d3c8f69b-6cdd-4c20-9f05-206d6f485c7c",
+        "name": "Бэбичино",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Воздушное тёплое молочко с пенкой для юных гостей.",
+        "vars": [
+          {
+            "ml": 300,
+            "lbl": "300мл",
+            "p": 130,
+            "disc": true,
+            "inG": "221506ca-db76-472c-88e5-42ce31343218",
+            "toG": "13abd970-3401-4786-b3e7-fd18506ad57f"
+          }
+        ],
+        "taste": [
+          0,
+          50,
+          100
+        ]
+      },
+      {
+        "guid": "896fa6cd-c8e4-41ab-a39c-a7db76444232",
+        "name": "Американо",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "STRONG"
+        ],
+        "isDrink": true,
+        "desc": "Американо (или кофе по-американски) - способ приготовления кофе, заключающийся в добавлении горячей воды в эспрессо. Это позволяет получить менее крепкий (в зависимости от соотношения кофе и воды), чем классический эспрессо, напиток.\nОбъем около 150мл.",
+        "vars": [
+          {
+            "ml": 130,
+            "lbl": "130мл",
+            "p": 120,
+            "disc": true,
+            "inG": "c68730e0-300e-40ed-87e8-06afe8f21199",
+            "toG": "b487b0ad-43df-431a-ab73-ac79321cc932"
+          },
+          {
+            "ml": 210,
+            "lbl": "210мл",
+            "p": 150,
+            "disc": true,
+            "inG": "6a15d16b-db27-49b3-9a15-6bb411115aa1",
+            "toG": "5e5e752b-00be-4714-af0a-4f51b7decd77"
+          }
+        ],
+        "taste": [
+          75,
+          10,
+          0
+        ]
+      },
+      {
+        "guid": "6d68ce33-5085-41c8-af7f-d568b9c31cfe",
+        "name": "Раф",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "HIT",
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Бархатный сливочный напиток на эспрессо с ванильным сахаром.",
+        "vars": [
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 250,
+            "disc": true,
+            "inG": "394f0279-6806-4a81-a056-099c1806a7fe",
+            "toG": "d0fe19d4-639b-43d5-aec8-a5aeb215e97f"
+          }
+        ],
+        "taste": [
+          45,
+          70,
+          80
+        ]
+      },
+      {
+        "guid": "18f21984-c971-45c1-8cb8-b266da5f3634",
+        "name": "Мокачино",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Кофе, горячий шоколад и нежная молочная пенка.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 175,
+            "disc": true,
+            "inG": "4f404637-f994-4690-955c-226fb5a5cdfb",
+            "toG": "ffe7ec56-5d42-4203-90ca-681b22855c91"
+          }
+        ],
+        "taste": [
+          50,
+          75,
+          70
+        ]
+      },
+      {
+        "guid": "1996fcd9-1631-48b1-8b53-c99ef2cb0315",
+        "name": "Матча латте",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Японский зелёный чай матча на взбитом молоке.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 150,
+            "disc": true,
+            "inG": "ef9b6f9f-9ec5-47ac-9d6b-aece103cefa8",
+            "toG": "e75227cf-d7ae-470c-adde-21d66bc30957"
+          }
+        ],
+        "taste": [
+          40,
+          45,
+          80
+        ]
+      },
+      {
+        "guid": "4372f0e4-406f-4756-9745-f430a79bc46b",
+        "name": "Свежесваренный кофе (фильтр)",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "STRONG"
+        ],
+        "isDrink": true,
+        "desc": "Свежесваренный чёрный кофе с чистым ароматом зерна.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 250,
+            "disc": true,
+            "inG": "be0eaf2a-e48d-4b32-b897-0043e4e00669",
+            "toG": "21a2af64-06af-4bf1-b84f-d79c36c4e61e"
+          }
+        ],
+        "taste": [
+          80,
+          15,
+          0
+        ]
+      },
+      {
+        "guid": "f018e7cb-ab52-4e18-a0cb-2a5580dfb074",
+        "name": "Капучино",
+        "img": "img/yt_f018e7cbab524e18a0cb2a5580dfb074.png",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Кофейный напиток с большим количеством густой молочной пены.",
+        "vars": [
+          {
+            "ml": 300,
+            "lbl": "300мл",
+            "p": 165,
+            "disc": true,
+            "inG": "4e50d81a-e477-4731-b646-6ec740364ade",
+            "toG": "fc15d4a0-c91d-455d-90ab-71878f40ad74"
+          },
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 220,
+            "disc": true,
+            "inG": "b5fdc7cb-72ac-4227-8ef4-ca48ad2e2ab9",
+            "toG": "6f13ad1c-8f46-4531-a8b7-16fc3f6e4084"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "7c04ae4a-a43d-498d-8301-6c0485e19260",
+        "name": "Латте",
+        "img": "img/yt_7c04ae4aa43d498d83016c0485e19260.png",
+        "tags": [
+          "HIT"
+        ],
+        "isDrink": true,
+        "desc": "Кофейный напиток с большим количеством молока и небольшим количеством пенки. В отличие от капучино пенка более жидкая и ее меньше, а молока в целом больше",
+        "vars": [
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 180,
+            "disc": true,
+            "inG": "001e3b6d-fe9b-45e2-9781-308a1e4f035c",
+            "toG": "5347c3ee-d169-4fbf-aad0-d214e5924632"
+          }
+        ],
+        "taste": [
+          45,
+          35,
+          85
+        ]
+      },
+      {
+        "guid": "6d951e43-603b-45b6-a70a-112a5531f03d",
+        "name": "Флет Уайт",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "HIT",
+          "STRONG"
+        ],
+        "isDrink": true,
+        "desc": "Двойной эспрессо с подогретым молоком и небольшой пенкой. Обладает более ярко выраженным кофейным вкусом относительно латте/капучино",
+        "vars": [
+          {
+            "ml": 250,
+            "lbl": "250мл",
+            "p": 190,
+            "disc": true,
+            "inG": "432c790a-9e0d-403c-b11a-fefaa95d8031",
+            "toG": "eae69f12-61df-417d-a4de-75dc835b3889"
+          }
+        ],
+        "taste": [
+          85,
+          20,
+          55
+        ]
+      }
+    ]
+  },
+  {
+    "guid": "52e08996-1243-4fce-ba9a-3a4816a5bae9",
+    "name": "Чаи",
+    "items": [
+      {
+        "guid": "47c5a8e1-92fe-4f5d-8cfd-f2ac44d76d3f",
+        "name": "Чай \"клюква-апельсин-корица\"",
+        "img": "img/yt_47c5a8e192fe4f5d8cfdf2ac44d76d3f.png",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Пряный ягодный чай в чайнике 600 мл.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 250,
+            "disc": true,
+            "inG": "d7ca9095-61b6-4985-868e-e993ccbfb2ec",
+            "toG": "d7ca9095-61b6-4985-868e-e993ccbfb2ec"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "45216347-bccb-4c9e-9ee1-f68d7d8469ef",
+        "name": "Чай \"бергамот\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Классический Эрл Грей с бергамотом.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 150,
+            "disc": true,
+            "inG": "0e5395e4-7118-4ae2-b37f-0dac90ae7b18",
+            "toG": "0e5395e4-7118-4ae2-b37f-0dac90ae7b18"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "85e71393-0cb0-4757-a75c-585c6faff4c0",
+        "name": "Чай \"Манговый улун\"",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Улун с ароматом спелого манго.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 150,
+            "disc": true,
+            "inG": "9ca32da4-501d-42c7-847f-818a9e99c4ac",
+            "toG": "9ca32da4-501d-42c7-847f-818a9e99c4ac"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "3748f559-4e25-47c8-9057-582fd30f45fd",
+        "name": "Чай \"мандарин-базилик\"",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET",
+          "NEWYEAR"
+        ],
+        "isDrink": true,
+        "desc": "Цитрусово-пряный чай в чайнике 600 мл.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 250,
+            "disc": true,
+            "inG": "dd59a53a-9942-4164-bc93-6cf5a8b82c4d",
+            "toG": "dd59a53a-9942-4164-bc93-6cf5a8b82c4d"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "69f2d44a-b72e-4f0d-9913-f4cf3ae5e1ab",
+        "name": "Чай \"Молочный улун\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Китайский бирюзовый чай со сливочным ароматом.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 150,
+            "disc": true,
+            "inG": "e64186e8-2b9c-474e-8e24-074f6a72b2b7",
+            "toG": "e64186e8-2b9c-474e-8e24-074f6a72b2b7"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "7ec4c474-3d4d-4349-8711-c83f37d18338",
+        "name": "Чай \"Пуэр 5лет\"",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "STRONG"
+        ],
+        "isDrink": true,
+        "desc": "Выдержанный тонизирующий китайский пуэр.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 200,
+            "disc": true,
+            "inG": "5ee54c44-da4d-4725-8d9a-86df67bef611",
+            "toG": "5ee54c44-da4d-4725-8d9a-86df67bef611"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "fa714b01-e8b2-49f0-9964-62b670214bf9",
+        "name": "Чай \"Рудольф\"",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Фирменный согревающий чайный сбор.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 200,
+            "disc": true,
+            "inG": "c044e85a-2da6-4a15-b18a-29634cb0a40b",
+            "toG": "c044e85a-2da6-4a15-b18a-29634cb0a40b"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "d1244a65-d31c-493a-97e6-effcb5ea84ba",
+        "name": "Чай \"Сенча\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Классический японский зелёный чай.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 150,
+            "disc": true,
+            "inG": "2d124b5e-7fe0-495a-a4bb-49420bf49993",
+            "toG": "2d124b5e-7fe0-495a-a4bb-49420bf49993"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "75397855-79f4-47f4-ba66-1e21f31602a4",
+        "name": "Чай \"Таёжный сбор\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Чай с лесными ягодами и травами.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 150,
+            "disc": true,
+            "inG": "0b99e058-1025-434b-ab1d-79ee60821363",
+            "toG": "0b99e058-1025-434b-ab1d-79ee60821363"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "7d6db2b7-c903-4bb4-ac17-7d4d51f3545d",
+        "name": "Чай \"Фруктовый\"",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Яркий фруктово-ягодный настой.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 150,
+            "disc": true,
+            "inG": "86da9ae2-4f42-4030-b37a-91f5d6c2f5b3",
+            "toG": "86da9ae2-4f42-4030-b37a-91f5d6c2f5b3"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "026e66cf-b5e9-4f0d-bbbf-405169d112f1",
+        "name": "Чай \"Цейлонский\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Крупнолистовой чёрный чай.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 130,
+            "disc": true,
+            "inG": "dfbd4ae7-3c66-4af1-bf3d-f1d464b5766f",
+            "toG": "dfbd4ae7-3c66-4af1-bf3d-f1d464b5766f"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "1397c7b4-a834-4888-89cc-24af6b2396cf",
+        "name": "Чай \"Чабрец\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Чёрный чай с душистым чабрецом.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 150,
+            "disc": true,
+            "inG": "69d0b972-c48b-4cff-b051-c024812f82ab",
+            "toG": "69d0b972-c48b-4cff-b051-c024812f82ab"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "96a2d352-a14f-475c-8809-906d054142d1",
+        "name": "Чай \"Лемонграсс-имбирь\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "Освежающий травяной чай с имбирём.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 250,
+            "disc": true,
+            "inG": "0b010a99-db93-4b5e-b8bd-240f19dbc8d9",
+            "toG": "0b010a99-db93-4b5e-b8bd-240f19dbc8d9"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "30c01564-9065-421e-963d-fc48132daa59",
+        "name": "Чай \"Облепиха-лимон-имбирь\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 250,
+            "disc": true,
+            "inG": "a1b25346-8732-4d6b-91a9-7fbd27d82937",
+            "toG": "a1b25346-8732-4d6b-91a9-7fbd27d82937"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "932cfe56-455b-496a-9f30-b942a7816785",
+        "name": "\"чай\" \"бергамот-ежевика\"",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Чёрный чай с ягодами ежевики и бергамотом.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 250,
+            "disc": true,
+            "inG": "c98665b3-9ee4-4145-9e9b-cc065438c11b",
+            "toG": "c98665b3-9ee4-4145-9e9b-cc065438c11b"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "d77dbd8b-1360-4d7b-88b8-e7abae8ba4d7",
+        "name": "\"чай\" пинаколада",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Тропический чай с ананасом и кокосом.",
+        "vars": [
+          {
+            "ml": 600,
+            "lbl": "чайник 600мл.",
+            "p": 250,
+            "disc": true,
+            "inG": "702a879a-3b97-4434-97f2-198c671799e2",
+            "toG": "702a879a-3b97-4434-97f2-198c671799e2"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  {
+    "guid": "df2ee421-54d1-40eb-9989-6e82b1bf6632",
+    "name": "Летнее меню",
+    "items": [
+      {
+        "guid": "47ba8d08-161f-42e6-9314-0f7c4f44182c",
+        "name": "Смузи",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "COLD",
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Густой ягодно-фруктовый смузи.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 270,
+            "disc": true,
+            "inG": "3f958e56-8c3b-40ff-8beb-8483f6aab460",
+            "toG": "11f50b22-9dc1-4a10-a005-db659aee4a57"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "c0172084-56fc-4930-adc2-081c26dde78d",
+        "name": "Апельсиновый фреш",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 300,
+            "lbl": "300мл",
+            "p": 250,
+            "disc": true,
+            "inG": "71e454d8-0474-48f2-ad56-1bf3f1a518ea",
+            "toG": "303fdbe4-8e42-4b36-8941-e6c88705a6b4"
+          },
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 300,
+            "disc": true,
+            "inG": "f2846819-0bae-4997-889f-834f26486cf8",
+            "toG": "b8970cff-78f5-4c36-8775-d7d4e4dce874"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "3bc922ea-454b-46ec-b94b-347a1209992c",
+        "name": "Морковно-яблочный фреш",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "COLD"
+        ],
+        "isDrink": true,
+        "desc": "Витаминный свежевыжатый фреш.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 250,
+            "disc": true,
+            "inG": "b7abdccf-044a-4494-9e46-ce4cb450518f",
+            "toG": "71d33dec-e9ed-48f4-afbe-2d1c92c5d5a3"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  {
+    "guid": "8b83d72f-f40a-437b-beac-1e8d979464a0",
+    "name": "Авторское меню",
+    "items": [
+      {
+        "guid": "0d3f4806-d443-4b87-a992-8b5f2f624aab",
+        "name": "Вайт мокачино",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Кофе с нежным белым шоколадом и молочной пеной.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 200,
+            "disc": true,
+            "inG": "e57a200e-1bab-4d1f-9e18-c0407e48f603",
+            "toG": "79f49d40-97f3-4120-b9d4-45227ad88ece"
+          }
+        ],
+        "taste": [
+          50,
+          80,
+          75
+        ]
+      },
+      {
+        "guid": "10cd64d4-6ba3-47b7-b5ce-d75add8de99e",
+        "name": "Бамбл",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "HIT",
+          "COLD",
+          "STRONG"
+        ],
+        "isDrink": true,
+        "desc": "Эспрессо, свежевыжатый апельсиновый сок, карамель и лёд.",
+        "vars": [
+          {
+            "ml": 300,
+            "lbl": "300мл",
+            "p": 250,
+            "disc": true,
+            "inG": "9f39dc16-a4a1-4c43-b4bc-ecc821513719",
+            "toG": "ab5892bd-6494-4c61-8ad0-fac347e07103"
+          }
+        ],
+        "taste": [
+          75,
+          55,
+          0
+        ]
+      },
+      {
+        "guid": "23031597-d3b8-4cb2-9746-5e388d745638",
+        "name": "Раф с халвой",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "HIT",
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Бархатный раф с натуральной воздушной халвой.",
+        "vars": [
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 270,
+            "disc": true,
+            "inG": "8eda6f92-4a77-4b46-a1c8-e714ea2991e5",
+            "toG": "9556a7e6-2fc2-4b4a-a8c8-de81af1b1622"
+          }
+        ],
+        "taste": [
+          45,
+          80,
+          80
+        ]
+      },
+      {
+        "guid": "8a6b95ad-5e76-43f9-997d-112eaceded3d",
+        "name": "Арахисовый раф",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "HIT",
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Сливочный раф с насыщенной арахисовой пастой.",
+        "vars": [
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 285,
+            "disc": true,
+            "inG": "0948a373-5866-47a2-bf79-f806543cd1ef",
+            "toG": "9e3ac6bd-e85b-4ebb-b2bd-908f4e4d88dd"
+          }
+        ],
+        "taste": [
+          45,
+          80,
+          80
+        ]
+      },
+      {
+        "guid": "e3eb59b7-6af2-40ef-bbd6-b4792f5b3700",
+        "name": "Кокосовый раф",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Сливочный раф с мягким кокосовым послевкусием.",
+        "vars": [
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 270,
+            "disc": true,
+            "inG": "3821ef17-6866-491a-8816-4e9d9dffac1d",
+            "toG": "d30fd399-4145-4871-b573-68ddbcd0506d"
+          }
+        ],
+        "taste": [
+          45,
+          75,
+          80
+        ]
+      },
+      {
+        "guid": "a23bf1b8-36f4-4327-8b54-b50f7e6ed03a",
+        "name": "Банановый раф",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Нежный раф на сливках со вкусом спелого банана.",
+        "vars": [
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 270,
+            "disc": true,
+            "inG": "bef95699-fa3d-43b2-90eb-685cb20209be",
+            "toG": "ee89ee45-de1b-4e4b-aa91-d0c69dd3c925"
+          }
+        ],
+        "taste": [
+          45,
+          75,
+          80
+        ]
+      },
+      {
+        "guid": "28e36369-d8a6-4870-a7bc-424a819638af",
+        "name": "Миндальный раф",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Сливочный раф с ореховым оттенком миндаля.",
+        "vars": [
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 270,
+            "disc": true,
+            "inG": "d5cd1b5d-1130-4db1-8883-c5cd8c10337c",
+            "toG": "ed3b1c77-2441-42f0-987f-708648d44eb9"
+          }
+        ],
+        "taste": [
+          45,
+          75,
+          80
+        ]
+      },
+      {
+        "guid": "950a833b-abb9-42bb-b8e4-14c40ef3ff82",
+        "name": "\"Как Паша любит\"",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 250,
+            "lbl": "250мл",
+            "p": 170,
+            "disc": true,
+            "inG": "650abef2-92f2-44ee-ae98-fcd1c4bb731f",
+            "toG": "7fb033fa-4cea-49a2-969b-2da405105e0a"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "2c6a4ae2-c7c6-4fa1-a500-5bcac5f8cd54",
+        "name": "Кофе-тюр",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": true,
+        "desc": "Двойной эспрессо со свежевыжатым апельсиновым фрешем, подогретые и взбитые вместе в питчере.",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 250,
+            "disc": true,
+            "inG": "112d50e3-8db2-495e-b65e-07b8c8e00d00",
+            "toG": "15b403ed-6f5f-4d18-9cb3-5e981b71e9dc"
+          }
+        ],
+        "taste": [
+          55,
+          65,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "guid": "ae10ef4a-4841-4618-a0ca-b3eff5c298d6",
+    "name": "Кондитерка и съестное",
+    "items": [
+      {
+        "guid": "cf4756ec-8fef-4234-a538-97e3270efd25",
+        "name": "Медовик трюфелный",
+        "img": "img/yt_cf4756ec8fef4234a53897e3270efd25.png",
+        "tags": [
+          "FOOD",
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Медовые коржи с шоколадно-трюфельным кремом.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 70,
+            "disc": true,
+            "inG": "cf4756ec-8fef-4234-a538-97e3270efd25",
+            "toG": "cf4756ec-8fef-4234-a538-97e3270efd25"
+          }
+        ]
+      },
+      {
+        "guid": "417cc371-e575-4f6d-a370-ff0a05e02e5c",
+        "name": "Прага",
+        "img": "img/yt_417cc371e5754f6da370ff0a05e02e5c.png",
+        "tags": [
+          "FOOD",
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Классический шоколадный бисквит с глазурью.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 150,
+            "disc": true,
+            "inG": "417cc371-e575-4f6d-a370-ff0a05e02e5c",
+            "toG": "417cc371-e575-4f6d-a370-ff0a05e02e5c"
+          }
+        ]
+      },
+      {
+        "guid": "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc",
+        "name": "Пицца",
+        "img": "img/yt_97cf705b48b24ec2bc89fd30b9dddcdc.png",
+        "tags": [
+          "FOOD"
+        ],
+        "isDrink": false,
+        "desc": "Горячая сытная пицца к чаю или кофе.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 90,
+            "disc": true,
+            "inG": "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc",
+            "toG": "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc"
+          }
+        ]
+      },
+      {
+        "guid": "918e2486-14c4-4eae-8ae7-679bb0be27e0",
+        "name": "Запеканка творожная",
+        "img": "img/yt_918e248614c44eae8ae7679bb0be27e0.png",
+        "tags": [
+          "FOOD",
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Домашняя нежная творожная запеканка.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 120,
+            "disc": true,
+            "inG": "918e2486-14c4-4eae-8ae7-679bb0be27e0",
+            "toG": "918e2486-14c4-4eae-8ae7-679bb0be27e0"
+          }
+        ]
+      },
+      {
+        "guid": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a",
+        "name": "Кекс Лимонный",
+        "img": "img/yt_ba3f11d35e234419b0e3a4d531148f9a.png",
+        "tags": [
+          "FOOD",
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Ароматный кекс с цитрусовой ноткой.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 85,
+            "disc": true,
+            "inG": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a",
+            "toG": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a"
+          }
+        ]
+      },
+      {
+        "guid": "21d9e32c-4be5-42a7-b880-555db3e58269",
+        "name": "Звездное с дом. кремом",
+        "img": "img/yt_21d9e32c4be542a7b880555db3e58269.png",
+        "tags": [
+          "FOOD",
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Пирожное с домашним заварным кремом.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 180,
+            "disc": true,
+            "inG": "21d9e32c-4be5-42a7-b880-555db3e58269",
+            "toG": "21d9e32c-4be5-42a7-b880-555db3e58269"
+          }
+        ]
+      },
+      {
+        "guid": "58e5c7b3-be08-4c9a-9375-dd7caf2d95ff",
+        "name": "Сендвич с тунцом",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "FOOD"
+        ],
+        "isDrink": false,
+        "desc": "Сытный сэндвич с филе тунца и свежими овощами.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 280,
+            "disc": true,
+            "inG": "58e5c7b3-be08-4c9a-9375-dd7caf2d95ff",
+            "toG": "58e5c7b3-be08-4c9a-9375-dd7caf2d95ff"
+          }
+        ]
+      },
+      {
+        "guid": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e",
+        "name": "Блинчик \"Жульен\"",
+        "img": "img/yt_75ab1c3722614b50a3d89e9a6e8cac5e.png",
+        "tags": [
+          "FOOD"
+        ],
+        "isDrink": false,
+        "desc": "Сытный блинчик с курицей и грибами в сливочном соусе.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 130,
+            "disc": true,
+            "inG": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e",
+            "toG": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e"
+          }
+        ]
+      },
+      {
+        "guid": "ec12f872-a645-4390-bc42-dc710d689701",
+        "name": "Сендвич ветчина сыр",
+        "img": "img/yt_ec12f872a6454390bc42dc710d689701.png",
+        "tags": [
+          "HIT",
+          "FOOD"
+        ],
+        "isDrink": false,
+        "desc": "Сытный сэндвич на тостовом хлебе с ветчиной и сыром.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 250,
+            "disc": true,
+            "inG": "ec12f872-a645-4390-bc42-dc710d689701",
+            "toG": "ec12f872-a645-4390-bc42-dc710d689701"
+          }
+        ]
+      },
+      {
+        "guid": "36ad9503-eb47-4159-ae7f-26a24399af50",
+        "name": "Сюрприз с дом. кремом",
+        "img": "img/yt_36ad9503eb474159ae7f26a24399af50.png",
+        "tags": [
+          "FOOD",
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Десерт с нежным домашним кремом.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 220,
+            "disc": true,
+            "inG": "36ad9503-eb47-4159-ae7f-26a24399af50",
+            "toG": "36ad9503-eb47-4159-ae7f-26a24399af50"
+          }
+        ]
+      },
+      {
+        "guid": "ab4958ce-bb80-4cc7-879f-e459c1499024",
+        "name": "Блинчик Сливочная вишня",
+        "img": "img/yt_ab4958cebb804cc7879fe459c1499024.png",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 100,
+            "disc": true,
+            "inG": "ab4958ce-bb80-4cc7-879f-e459c1499024",
+            "toG": "ab4958ce-bb80-4cc7-879f-e459c1499024"
+          }
+        ]
+      },
+      {
+        "guid": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
+        "name": "Рулет малина",
+        "img": "img/yt_02f3fac4b64c433ab105a580d6d5dac8.png",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 160,
+            "disc": true,
+            "inG": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
+            "toG": "02f3fac4-b64c-433a-b105-a580d6d5dac8"
+          }
+        ]
+      },
+      {
+        "guid": "9fb35ed4-6076-456b-8564-0cc79edb9e01",
+        "name": "Тирамиссу домашний",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 200,
+            "disc": true,
+            "inG": "9fb35ed4-6076-456b-8564-0cc79edb9e01",
+            "toG": "9fb35ed4-6076-456b-8564-0cc79edb9e01"
+          }
+        ]
+      },
+      {
+        "guid": "c3f8b963-d896-43bb-9bd0-694b715a0265",
+        "name": "Торт Трюфель",
+        "img": "img/yt_c3f8b963d89643bb9bd0694b715a0265.png",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 170,
+            "disc": true,
+            "inG": "c3f8b963-d896-43bb-9bd0-694b715a0265",
+            "toG": "c3f8b963-d896-43bb-9bd0-694b715a0265"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "guid": "febb25a5-bb0b-4d69-af5a-3adae413f93b",
+    "name": "Прочее",
+    "items": [
+      {
+        "guid": "429626e9-4a77-4e7a-85e6-99494e01a174",
+        "name": "Альтернативное молоко",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 300,
+            "lbl": "300мл",
+            "p": 70,
+            "disc": true,
+            "inG": "85ee8385-d537-4e37-94a1-a918353fa889",
+            "toG": "85ee8385-d537-4e37-94a1-a918353fa889"
+          },
+          {
+            "ml": 400,
+            "lbl": "400мл",
+            "p": 80,
+            "disc": true,
+            "inG": "7aad2fd1-4b62-458f-89cc-af44ef74ecad",
+            "toG": "7aad2fd1-4b62-458f-89cc-af44ef74ecad"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "362e0149-7448-45a4-85d0-fdc195d2a272",
+        "name": "Шоколадка",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Мини-шоколадка к кофе.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 30,
+            "disc": true,
+            "inG": "362e0149-7448-45a4-85d0-fdc195d2a272",
+            "toG": "362e0149-7448-45a4-85d0-fdc195d2a272"
+          }
+        ]
+      },
+      {
+        "guid": "feb5933a-9396-45b9-a831-22e83380a179",
+        "name": "Сироп",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 40,
+            "disc": true,
+            "inG": "feb5933a-9396-45b9-a831-22e83380a179",
+            "toG": "feb5933a-9396-45b9-a831-22e83380a179"
+          }
+        ]
+      },
+      {
+        "guid": "3a6d7466-fc96-46b7-9e12-54b06e72c2dd",
+        "name": "Батончик протеиновый",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "FOOD"
+        ],
+        "isDrink": false,
+        "desc": "Полезный белковый перекус без лишнего сахара.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 95,
+            "disc": true,
+            "inG": "3a6d7466-fc96-46b7-9e12-54b06e72c2dd",
+            "toG": "3a6d7466-fc96-46b7-9e12-54b06e72c2dd"
+          }
+        ]
+      },
+      {
+        "guid": "4dfbceb6-40c8-4d4b-8b97-b53e430d8c0e",
+        "name": "Маршмеллоу",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 40,
+            "disc": true,
+            "inG": "4dfbceb6-40c8-4d4b-8b97-b53e430d8c0e",
+            "toG": "4dfbceb6-40c8-4d4b-8b97-b53e430d8c0e"
+          }
+        ]
+      },
+      {
+        "guid": "c01dc7a4-467c-422b-a8a4-150691c842aa",
+        "name": "Дрип кофе",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 150,
+            "disc": true,
+            "inG": "c01dc7a4-467c-422b-a8a4-150691c842aa",
+            "toG": "c01dc7a4-467c-422b-a8a4-150691c842aa"
+          }
+        ]
+      },
+      {
+        "guid": "b819dbe1-4208-4365-aea1-032bba9bb3bd",
+        "name": "Медовые зерновые плитки",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "FOOD",
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Натуральные медовые плитки к чаю.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 45,
+            "disc": true,
+            "inG": "b819dbe1-4208-4365-aea1-032bba9bb3bd",
+            "toG": "b819dbe1-4208-4365-aea1-032bba9bb3bd"
+          }
+        ]
+      },
+      {
+        "guid": "723ecae2-6daa-48c4-844c-ea9f484f329f",
+        "name": "Кофе",
+        "img": "img/cappuccino.webp",
+        "tags": [
+          "STRONG"
+        ],
+        "isDrink": false,
+        "desc": "Свежеобжаренный зерновой кофе для дома и офиса.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 2500,
+            "disc": true,
+            "inG": "723ecae2-6daa-48c4-844c-ea9f484f329f",
+            "toG": "723ecae2-6daa-48c4-844c-ea9f484f329f"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "guid": "5665e961-e8de-48fa-a5dc-c0bd8a71eee6",
+    "name": "Зимнее меню",
+    "items": [
+      {
+        "guid": "d36ba2bb-4de8-4c46-a5ed-0b52643a0d35",
+        "name": "Рождественский латте",
+        "img": "img/yt_d36ba2bb4de84c46a5ed0b52643a0d35.png",
+        "tags": [
+          "NEWYEAR"
+        ],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 250,
+            "disc": true,
+            "inG": "46fa5000-6e14-4e41-8655-7a5cfae32e70",
+            "toG": "782b47b0-cbc7-4292-b9ea-df9ba75b4b1c"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "2aea8df0-8d33-443e-8554-fd386ba2e698",
+        "name": "Мандарин в шоколаде",
+        "img": "img/yt_2aea8df08d33443e8554fd386ba2e698.png",
+        "tags": [
+          "NEWYEAR"
+        ],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 250,
+            "disc": true,
+            "inG": "5ba3827e-8871-4179-b71c-0d1f0a25e76e",
+            "toG": "033f235a-7c34-4207-8c0b-bc6d987511ee"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "259e322b-7c1b-4efd-a3fd-1ec02faee63b",
+        "name": "Какао \"клюква в шоколаде\"",
+        "img": "img/yt_259e322b7c1b4efda3fd1ec02faee63b.png",
+        "tags": [
+          "NEWYEAR"
+        ],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 250,
+            "disc": true,
+            "inG": "ab141239-a31f-4a40-998e-bcc84b11a02b",
+            "toG": "a5bc546f-a88c-4d8f-b817-d570bff223a0"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      },
+      {
+        "guid": "e0d10a80-27d2-4224-878c-229a796a6cb2",
+        "name": "Глинтвейн \"зимний вечер\"",
+        "img": "img/yt_e0d10a8027d24224878c229a796a6cb2.png",
+        "tags": [
+          "NEWYEAR"
+        ],
+        "isDrink": true,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 350,
+            "lbl": "350мл",
+            "p": 250,
+            "disc": true,
+            "inG": "e7069f60-64fb-43ed-a9e3-c07d28189429",
+            "toG": "ba9c5854-d47c-4d22-a7ee-8da249f1ad58"
+          }
+        ],
+        "taste": [
+          50,
+          50,
+          50
+        ]
+      }
+    ]
+  }
+]

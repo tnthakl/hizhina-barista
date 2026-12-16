@@ -20,18 +20,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch menu from YTimes
+      - name: Fetch menu and photos from YTimes
         env:
           YTIMES_TOKEN: ${{ secrets.YTIMES_TOKEN }}
         run: python3 sync_ytimes.py
 
-      - name: Commit updated menu.json
+      - name: Commit updated menu and photos
         run: |
-          if [ -n "$(git status --porcelain menu.json)" ]; then
+          if [ -n "$(git status --porcelain menu.json img/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add menu.json
-            git commit -m "chore: sync menu from YTimes"
+            git add menu.json img/
+            git commit -m "chore: sync menu and photos from YTimes"
             git push
           else
             echo "No menu changes."
