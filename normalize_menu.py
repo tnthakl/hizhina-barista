@@ -12,6 +12,7 @@ def clean_name(s: str) -> str:
     if s in PROTECTED_NAMES:
         return s
 
+    s = re.sub(r"([Тт]рюфел)н(ый|ая|ое|ые)", r"\1ьн\2", s)
     s = re.sub(r"Тирамиссу", "Тирамису", s)
     s = re.sub(r"тирамиссу", "тирамису", s)
     s = re.sub(r"Звездное", "Звёздное", s)
