@@ -1562,7 +1562,7 @@
       {
         "guid": "2aea8df0-8d33-443e-8554-fd386ba2e698",
         "name": "Мандарин в шоколаде",
-        "img": "img/mandarin_chocolate_card_v2.jpg",
+        "img": "img/mandarin_chocolate_card.jpg",
         "tags": [
           "NEWYEAR"
         ],
@@ -1587,7 +1587,7 @@
       {
         "guid": "259e322b-7c1b-4efd-a3fd-1ec02faee63b",
         "name": "Какао «Клюква в шоколаде»",
-        "img": "img/cocoa_cranberry_card_v2.jpg",
+        "img": "img/cocoa_cranberry_card.jpg",
         "tags": [
           "NEWYEAR"
         ],
@@ -1612,7 +1612,7 @@
       {
         "guid": "e0d10a80-27d2-4224-878c-229a796a6cb2",
         "name": "Глинтвейн «Зимний вечер»",
-        "img": "img/mulled_wine_winter_card_v2.jpg",
+        "img": "img/mulled_wine_winter_card.jpg",
         "tags": [
           "NEWYEAR"
         ],

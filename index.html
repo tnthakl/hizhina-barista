@@ -758,6 +758,21 @@ footer, .footer {
   padding-bottom: max(120px, calc(96px + env(safe-area-inset-bottom, 0px)));
 }
 </style>
+<style id="hb-poster-modal-css">
+.sheet-photo-head.is-poster {
+  height: auto !important;
+  aspect-ratio: auto !important;
+  background: #ede3d6 !important;
+}
+.sheet-photo-head.is-poster img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 72vh !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+}
+</style>
 </head>
 <body>
 
@@ -1867,7 +1882,15 @@ function openItem(guid) {
   const img = document.getElementById("miImg");
   img.dataset.fb = "";
   img.alt = it.name;
-  img.src = it.img;
+  const _pm = String(it.img || "").match(/img\/(christmas_latte|mandarin_chocolate|cocoa_cranberry|mulled_wine_winter)_/);
+  const _ph = img.parentElement;
+  if (_pm) {
+    img.src = `img/${_pm[1]}_full.jpg`;
+    if (_ph) _ph.classList.add("is-poster");
+  } else {
+    img.src = it.img;
+    if (_ph) _ph.classList.remove("is-poster");
+  }
   img.onerror = () => imgFallback(img, it.name);
 
   document.getElementById("miTitle").textContent = it.name;
