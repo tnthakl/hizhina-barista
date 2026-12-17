@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сравнение фото: YTimes vs HD</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#f6efe6;color:#241710}
+  header{position:sticky;top:0;z-index:10;background:#241710;color:#fff;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  header h1{margin:0 0 4px;font-size:17px}
+  #stats{font-size:12px;color:#d9c6b2;margin-bottom:10px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:0;border-radius:999px;padding:7px 12px;font-size:13px;background:#3a271c;color:#f6efe6;cursor:pointer}
+  .tab.active{background:#c7925b;color:#1b110b;font-weight:600}
+  main{padding:12px;max-width:900px;margin:0 auto}
+  h2{margin:18px 0 10px;font-size:18px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid.cmp{grid-template-columns:1fr}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(36,23,16,.08)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#e8dfd3}
+  .img-box{position:relative;aspect-ratio:1/1;background:#efe6da;overflow:hidden}
+  .img-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .empty{display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:#7a6554;padding:8px;text-align:center}
+  .badge{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:600;padding:3px 6px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff}
+  .badge.bad{background:#b42318}
+  .badge.ok{background:#067647}
+  .info{padding:9px 10px}
+  .title{font-size:14px;font-weight:700;line-height:1.25}
+  .meta{font-size:12px;color:#6e5a49;margin-top:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Тест фото: YTimes vs текущие HD</h1>
+  <div id="stats"></div>
+  <div class="tabs">
+    <button class="tab active" data-mode="yt">Как с YTimes</button>
+    <button class="tab" data-mode="hd">Как сейчас (HD)</button>
+    <button class="tab" data-mode="cmp">Рядом</button>
+  </div>
+</header>
+<main id="app"></main>
+<script>
+const DATA = [{"cat": "Основное меню", "name": "Какао", "lbl": "350мл", "price": 170, "hd": "img/cocoa.webp", "yt": ""}, {"cat": "Основное меню", "name": "Эспрессо", "lbl": "36 мл", "price": 150, "hd": "img/espresso.webp", "yt": ""}, {"cat": "Основное меню", "name": "Лимонад 350 мл.", "lbl": "350мл", "price": 150, "hd": "img/lemonade.webp", "yt": ""}, {"cat": "Основное меню", "name": "Горячий шоколад", "lbl": "350мл", "price": 200, "hd": "img/hot_chocolate.webp", "yt": ""}, {"cat": "Основное меню", "name": "Бэбичино", "lbl": "300мл", "price": 130, "hd": "img/babyccino.webp", "yt": ""}, {"cat": "Основное меню", "name": "Американо", "lbl": "130мл", "price": 120, "hd": "img/americano.webp", "yt": ""}, {"cat": "Основное меню", "name": "Раф", "lbl": "400мл", "price": 250, "hd": "img/raf_classic.webp", "yt": ""}, {"cat": "Основное меню", "name": "Мокачино", "lbl": "350мл", "price": 175, "hd": "img/mochaccino.webp", "yt": ""}, {"cat": "Основное меню", "name": "Матча латте", "lbl": "350мл", "price": 150, "hd": "img/matcha_latte.webp", "yt": ""}, {"cat": "Основное меню", "name": "Свежесваренный кофе (фильтр)", "lbl": "350мл", "price": 250, "hd": "img/filter_coffee.webp", "yt": ""}, {"cat": "Основное меню", "name": "Капучино", "lbl": "300мл", "price": 165, "hd": "img/cappuccino.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/d60b0538-9da3-4164-8e6b-ca29339839dbx1.png"}, {"cat": "Основное меню", "name": "Латте", "lbl": "400мл", "price": 180, "hd": "img/latte.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/2c0babe6-7136-4a0f-9ec9-03196ab90664x1.png"}, {"cat": "Основное меню", "name": "Флет Уайт", "lbl": "250мл", "price": 190, "hd": "img/flatwhite.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Клюква-апельсин-корица\"", "lbl": "чайник 600мл.", "price": 250, "hd": "img/tea_cranberry.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/f81f7756-de58-4e47-bcd6-44914982e555x1.png"}, {"cat": "Чаи", "name": "Чай \"Бергамот\"", "lbl": "чайник 600мл.", "price": 150, "hd": "img/tea_earlgrey.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Манговый улун\"", "lbl": "чайник 600мл.", "price": 150, "hd": "img/tea_mango_ool.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Мандарин-базилик\"", "lbl": "чайник 600мл.", "price": 250, "hd": "img/tea_mandarin.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Молочный улун\"", "lbl": "чайник 600мл.", "price": 150, "hd": "img/tea_milk_oolong.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Пуэр 5лет\"", "lbl": "чайник 600мл.", "price": 200, "hd": "img/tea_puer.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Рудольф\"", "lbl": "чайник 600мл.", "price": 200, "hd": "img/tea_rudolf.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Сенча\"", "lbl": "чайник 600мл.", "price": 150, "hd": "img/tea_sencha.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Таёжный сбор\"", "lbl": "чайник 600мл.", "price": 150, "hd": "img/tea_taiga.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Фруктовый\"", "lbl": "чайник 600мл.", "price": 150, "hd": "img/tea_fruit.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Цейлонский\"", "lbl": "чайник 600мл.", "price": 130, "hd": "img/tea_ceylon.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Чабрец\"", "lbl": "чайник 600мл.", "price": 150, "hd": "img/tea_thyme.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Лемонграсс-имбирь\"", "lbl": "чайник 600мл.", "price": 250, "hd": "img/tea_lemongrass.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Облепиха-лимон-имбирь\"", "lbl": "чайник 600мл.", "price": 250, "hd": "img/tea_seabuck.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Бергамот-ежевика\"", "lbl": "чайник 600мл.", "price": 250, "hd": "img/tea_berg_berry.webp", "yt": ""}, {"cat": "Чаи", "name": "Чай \"Пинаколада\"", "lbl": "чайник 600мл.", "price": 250, "hd": "img/tea_pinacolada.webp", "yt": ""}, {"cat": "Летнее меню", "name": "Смузи", "lbl": "350мл", "price": 270, "hd": "img/smoothie.webp", "yt": ""}, {"cat": "Летнее меню", "name": "Апельсиновый фреш", "lbl": "300мл", "price": 250, "hd": "img/fresh_orange.webp", "yt": ""}, {"cat": "Летнее меню", "name": "Морковно-яблочный фреш", "lbl": "350мл", "price": 250, "hd": "img/fresh_carrot.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Вайт мокачино", "lbl": "350мл", "price": 200, "hd": "img/white_mocha.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Бамбл", "lbl": "300мл", "price": 250, "hd": "img/bumble.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Раф с халвой", "lbl": "400мл", "price": 270, "hd": "img/raf_halva.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Арахисовый раф", "lbl": "400мл", "price": 285, "hd": "img/raf_peanut.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Кокосовый раф", "lbl": "400мл", "price": 270, "hd": "img/raf_coconut.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Банановый раф", "lbl": "400мл", "price": 270, "hd": "img/raf_banana.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Миндальный раф", "lbl": "400мл", "price": 270, "hd": "img/raf_almond.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Как Паша любит", "lbl": "250мл", "price": 170, "hd": "img/pasha_special.webp", "yt": ""}, {"cat": "Авторское меню", "name": "Кофе-тюр", "lbl": "350мл", "price": 250, "hd": "img/coffee_tur.webp", "yt": ""}, {"cat": "Кондитерка и съестное", "name": "Медовик трюфелный", "lbl": "1 шт", "price": 70, "hd": "img/medovik_truffle.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/005f1ddb-33a0-4930-bd10-1305adb73f9ax1.png"}, {"cat": "Кондитерка и съестное", "name": "Прага", "lbl": "1 шт", "price": 150, "hd": "img/praga_cake.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/dd3a8fa4-0c57-4bee-9731-bcf8ae21de1cx1.png"}, {"cat": "Кондитерка и съестное", "name": "Пицца", "lbl": "1 шт", "price": 90, "hd": "img/mini_pizza.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/c58f2862-3468-4423-a312-8121a1d1df56x1.png"}, {"cat": "Кондитерка и съестное", "name": "Запеканка творожная", "lbl": "1 шт", "price": 120, "hd": "img/zapekanka.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/f3b84c7e-840a-45d0-bc2a-645741303060x1.png"}, {"cat": "Кондитерка и съестное", "name": "Кекс Лимонный", "lbl": "1 шт", "price": 85, "hd": "img/keks_lemon.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/0dbde6e8-0e27-40c1-aed3-2f119a7b0193x1.png"}, {"cat": "Кондитерка и съестное", "name": "Звездное с дом. кремом", "lbl": "1 шт", "price": 180, "hd": "img/star_cream.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/21a7aeb4-ef4e-4dd2-b2b7-c8fca02d8e9ax1.png"}, {"cat": "Кондитерка и съестное", "name": "Сендвич с тунцом", "lbl": "1 шт", "price": 280, "hd": "img/sandwich_tuna.webp", "yt": ""}, {"cat": "Кондитерка и съестное", "name": "Блинчик \"Жульен", "lbl": "1 шт", "price": 130, "hd": "img/blinchik_julien.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/e88f23a6-6eea-4bbf-83a7-27e9ae5c5e3dx1.png"}, {"cat": "Кондитерка и съестное", "name": "Сендвич ветчина сыр", "lbl": "1 шт", "price": 250, "hd": "img/sandwich_ham.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/b8b0acb6-2b33-4791-ad4c-03d14d8c19dcx1.png"}, {"cat": "Кондитерка и съестное", "name": "Сюрприз с дом. кремом", "lbl": "1 шт", "price": 220, "hd": "img/surprise_cream.webp", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/7c9ab24f-471c-4583-a6ba-894dc41a698bx1.png"}, {"cat": "Кондитерка и съестное", "name": "Блинчик Сливочная вишня", "lbl": "1 шт", "price": 100, "hd": "img/blinchik_cherry_v2.jpg", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/cd76cf08-df9f-4673-b670-00578c64674bx1.png"}, {"cat": "Кондитерка и съестное", "name": "Рулет малина", "lbl": "1 шт", "price": 160, "hd": "img/roll_raspberry_v2.jpg", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/41bc56d8-6bde-4dfb-89d0-c90c23192c10x1.png"}, {"cat": "Кондитерка и съестное", "name": "Тирамиссу домашний", "lbl": "1 шт", "price": 200, "hd": "img/tiramisu.webp", "yt": ""}, {"cat": "Кондитерка и съестное", "name": "Торт Трюфель", "lbl": "1 шт", "price": 170, "hd": "img/truffle_cake.jpg", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/a1083db3-a1e8-4f04-af8a-1278224e7412x1.png"}, {"cat": "Прочее", "name": "Альтернативное молоко", "lbl": "300мл", "price": 70, "hd": "img/latte.webp", "yt": ""}, {"cat": "Прочее", "name": "Шоколадка", "lbl": "1 шт", "price": 30, "hd": "img/chocolate_mini.webp", "yt": ""}, {"cat": "Прочее", "name": "Сироп", "lbl": "1 шт", "price": 40, "hd": "img/karamelka.webp", "yt": ""}, {"cat": "Прочее", "name": "Батончик протеиновый", "lbl": "1 шт", "price": 95, "hd": "img/protein_bar.webp", "yt": ""}, {"cat": "Прочее", "name": "Маршмеллоу", "lbl": "1 шт", "price": 40, "hd": "img/babyccino.webp", "yt": ""}, {"cat": "Прочее", "name": "Дрип кофе", "lbl": "1 шт", "price": 150, "hd": "img/drip_coffee.webp", "yt": ""}, {"cat": "Прочее", "name": "Медовые зерновые плитки", "lbl": "1 шт", "price": 45, "hd": "img/honey_tiles.webp", "yt": ""}, {"cat": "Прочее", "name": "Кофе", "lbl": "1 шт", "price": 2500, "hd": "img/beans_1kg.webp", "yt": ""}, {"cat": "Зимнее меню", "name": "Рождественский латте", "lbl": "350мл", "price": 250, "hd": "img/christmas_latte_v2.jpg", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/82779574-9dad-4c0e-9f5f-12a79ca2d5c1x1.png"}, {"cat": "Зимнее меню", "name": "Мандарин в шоколаде", "lbl": "350мл", "price": 250, "hd": "img/mandarin_chocolate_v2.jpg", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/01c21c0b-d81f-45e1-a7d7-68bb8a8a4727x1.png"}, {"cat": "Зимнее меню", "name": "Какао \"клюква в шоколаде", "lbl": "350мл", "price": 250, "hd": "img/cocoa_cranberry_v2.jpg", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/5c5fc25e-562b-4106-9c93-4145d4b6d3b7x1.png"}, {"cat": "Зимнее меню", "name": "Глинтвейн \"зимний вечер", "lbl": "350мл", "price": 250, "hd": "img/mulled_wine_winter_v2.jpg", "yt": "https://img.ytstatic.ru/ac/hizhinabarista/menu-item/263b8b3f-4943-4543-8a32-3e586243e801x1.png"}];
+const app = document.getElementById('app');
+const withYt = DATA.filter(x => x.yt).length;
+document.getElementById('stats').textContent =
+  `Позиций: ${DATA.length} • С фото в YTimes: ${withYt} • Без фото: ${DATA.length - withYt}`;
+
+function makeImgBox(src, label, isYt) {
+  const box = document.createElement('div');
+  box.className = 'img-box';
+  if (!src) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = isYt ? 'Нет фото в YTimes' : 'Нет фото';
+    box.appendChild(empty);
+    return box;
+  }
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = label;
+  img.loading = 'lazy';
+  img.referrerPolicy = 'no-referrer';
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = label + '…';
+  img.addEventListener('load', () => {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    badge.textContent = `${label} ${w}×${h}`;
+    badge.classList.add(w < 400 ? 'bad' : 'ok');
+  });
+  img.addEventListener('error', () => {
+    badge.textContent = `${label}: ошибка`;
+    badge.classList.add('bad');
+  });
+  box.appendChild(img);
+  box.appendChild(badge);
+  return box;
+}
+
+function render(mode) {
+  app.innerHTML = '';
+  const groups = new Map();
+  for (const it of DATA) {
+    if (!groups.has(it.cat)) groups.set(it.cat, []);
+    groups.get(it.cat).push(it);
+  }
+  for (const [cat, items] of groups) {
+    const h = document.createElement('h2');
+    h.textContent = `${cat} (${items.length})`;
+    app.appendChild(h);
+    const grid = document.createElement('div');
+    grid.className = mode === 'cmp' ? 'grid cmp' : 'grid';
+    for (const it of items) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      if (mode === 'cmp') {
+        const pair = document.createElement('div');
+        pair.className = 'pair';
+        pair.appendChild(makeImgBox(it.hd, 'HD', false));
+        pair.appendChild(makeImgBox(it.yt, 'YT', true));
+        card.appendChild(pair);
+      } else if (mode === 'hd') {
+        card.appendChild(makeImgBox(it.hd, 'HD', false));
+      } else {
+        card.appendChild(makeImgBox(it.yt, 'YT', true));
+      }
+      const info = document.createElement('div');
+      info.className = 'info';
+      const title = document.createElement('div');
+      title.className = 'title';
+      title.textContent = it.name;
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = [it.lbl, it.price ? `${it.price} ₽` : ''].filter(Boolean).join(' • ');
+      info.appendChild(title);
+      info.appendChild(meta);
+      card.appendChild(info);
+      grid.appendChild(card);
+    }
+    app.appendChild(grid);
+  }
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.mode);
+  });
+});
+
+render('yt');
+</script>
+</body>
+</html>
