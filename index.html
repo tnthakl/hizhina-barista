@@ -2728,57 +2728,34 @@ init();
     var imgs = document.querySelectorAll("img:not([decoding])");
     for (var i = 0; i < imgs.length; i++) imgs[i].setAttribute("decoding", "async");
   }
-  function syncCount(){
-    var el = document.querySelector("[data-hb-count]");
-    if (!el) return;
-    var bucket = Math.floor(Date.now() / 300000);
-    fetch("menu.json?v=" + bucket).then(function(r){ return r.json(); }).then(function(data){
-      var cats = Array.isArray(data) ? data : (data.categories || data.rows || []);
-      var n = 0;
-      for (var i = 0; i < cats.length; i++) n += (cats[i].items || []).length;
-      if (n > 0) el.textContent = String(n);
-    }).catch(function(){});
-  }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function(){ applyAsyncImgs(); syncCount(); });
-  } else { applyAsyncImgs(); syncCount(); }
+    document.addEventListener("DOMContentLoaded", applyAsyncImgs);
+  } else { applyAsyncImgs(); }
   window.addEventListener("load", function(){ setTimeout(applyAsyncImgs, 800); });
 })();
 </script>
 <script id="hb-live-counts">
 (function(){
   var FALLBACK_TOTAL = 67;
-  var FALLBACK_CATS = [13, 16, 3, 9, 14, 8, 4];
-  function applyCounts(total, catsList){
-    if (typeof total === "number" && total > 0) {
-      var st = document.getElementById("statTotalCount");
-      if (st) st.textContent = String(total);
-      document.querySelectorAll("[data-hb-count]").forEach(function(el){
-        el.textContent = String(total);
-      });
-    }
-    if (Array.isArray(catsList) && catsList.length) {
-      var btns = document.querySelectorAll(".cat-ed-btn");
-      btns.forEach(function(btn, idx){
-        if (idx < catsList.length) {
-          var n = catsList[idx];
-          if (/Смотреть\s+\d+\s+поз\./i.test(btn.textContent)) {
-            btn.textContent = "Смотреть " + n + " поз.";
-          }
-        }
-      });
-    }
+  function setTotal(n){
+    if (typeof n !== "number" || n <= 0) return;
+    var st = document.getElementById("statTotalCount");
+    if (st) st.textContent = String(n);
+    document.querySelectorAll("[data-hb-count]").forEach(function(el){
+      el.textContent = String(n);
+    });
   }
-  applyCounts(FALLBACK_TOTAL, FALLBACK_CATS);
+  setTotal(FALLBACK_TOTAL);
   var bucket = Math.floor(Date.now() / 60000);
   fetch("./menu.json?v=" + bucket, { cache: "no-store" })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(data){
       if (!data) return;
       var arr = Array.isArray(data) ? data : (data.categories || data.rows || []);
-      var perCat = arr.map(function(c){ return (c && Array.isArray(c.items)) ? c.items.length : 0; });
-      var sum = perCat.reduce(function(a, b){ return a + b; }, 0);
-      if (sum > 0) applyCounts(sum, perCat);
+      var sum = arr.reduce(function(acc, c){
+        return acc + ((c && Array.isArray(c.items)) ? c.items.length : 0);
+      }, 0);
+      if (sum > 0) setTotal(sum);
     })
     .catch(function(){});
 })();
