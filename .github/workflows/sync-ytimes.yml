@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-ytimes
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -23,8 +27,9 @@ jobs:
       - name: Fetch menu and photos from YTimes
         env:
           YTIMES_TOKEN: ${{ secrets.YTIMES_TOKEN }}
-        run: python3 sync_ytimes.py
-        python3 normalize_menu.py
+        run: |
+          python3 sync_ytimes.py
+          python3 normalize_menu.py
 
       - name: Commit updated menu and photos
         run: |
@@ -33,6 +38,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add menu.json img/
             git commit -m "chore: sync menu and photos from YTimes"
+            git pull --rebase origin main
             git push
           else
             echo "No menu changes."
