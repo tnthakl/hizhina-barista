@@ -1078,7 +1078,7 @@
       {
         "guid": "cf4756ec-8fef-4234-a538-97e3270efd25",
         "name": "Медовик трюфелный",
-        "img": "img/medovik_truffle.webp",
+        "img": "img/medovik_truffle_real.jpg",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1099,7 +1099,7 @@
       {
         "guid": "417cc371-e575-4f6d-a370-ff0a05e02e5c",
         "name": "Прага",
-        "img": "img/praga_cake.webp",
+        "img": "img/praga_cake_real.jpg",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1120,7 +1120,7 @@
       {
         "guid": "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc",
         "name": "Пицца",
-        "img": "img/mini_pizza.webp",
+        "img": "img/mini_pizza_real.jpg",
         "tags": [
           "FOOD"
         ],
@@ -1140,7 +1140,7 @@
       {
         "guid": "918e2486-14c4-4eae-8ae7-679bb0be27e0",
         "name": "Запеканка творожная",
-        "img": "img/zapekanka.webp",
+        "img": "img/zapekanka_real.jpg",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1161,7 +1161,7 @@
       {
         "guid": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a",
         "name": "Кекс Лимонный",
-        "img": "img/keks_lemon.webp",
+        "img": "img/keks_lemon_real.jpg",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1182,7 +1182,7 @@
       {
         "guid": "21d9e32c-4be5-42a7-b880-555db3e58269",
         "name": "Звездное с дом. кремом",
-        "img": "img/star_cream.webp",
+        "img": "img/star_cream_real.jpg",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1223,7 +1223,7 @@
       {
         "guid": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e",
         "name": "Блинчик \"Жульен",
-        "img": "img/blinchik_julien.webp",
+        "img": "img/blinchik_julien_real.jpg",
         "tags": [
           "FOOD"
         ],
@@ -1264,7 +1264,7 @@
       {
         "guid": "36ad9503-eb47-4159-ae7f-26a24399af50",
         "name": "Сюрприз с дом. кремом",
-        "img": "img/surprise_cream.webp",
+        "img": "img/surprise_cream_real.jpg",
         "tags": [
           "FOOD",
           "SWEET"
@@ -1285,7 +1285,7 @@
       {
         "guid": "ab4958ce-bb80-4cc7-879f-e459c1499024",
         "name": "Блинчик Сливочная вишня",
-        "img": "img/blinchik_cherry_v2.jpg",
+        "img": "img/blinchik_cherry_real.jpg",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1303,7 +1303,7 @@
       {
         "guid": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
         "name": "Рулет малина",
-        "img": "img/roll_raspberry_v2.jpg",
+        "img": "img/roll_raspberry_real.jpg",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1339,7 +1339,7 @@
       {
         "guid": "c3f8b963-d896-43bb-9bd0-694b715a0265",
         "name": "Торт Трюфель",
-        "img": "img/truffle_cake.jpg",
+        "img": "img/truffle_cake_real.jpg",
         "tags": [],
         "isDrink": false,
         "desc": "",
