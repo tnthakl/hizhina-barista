@@ -2799,5 +2799,55 @@ init();
     .catch(function(){});
 })();
 </script>
+<script id="hb-work-hours">
+(function(){
+  function getMskNow(){
+    var fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Europe/Moscow",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    var parts = fmt.formatToParts(new Date());
+    var m = {};
+    parts.forEach(function(p){ m[p.type] = p.value; });
+    var hr = parseInt(m.hour, 10);
+    if (hr === 24) hr = 0;
+    var mn = parseInt(m.minute, 10);
+    var wd = m.weekday;
+    var isWknd = (wd === "Sat" || wd === "Sun");
+    return { mins: hr * 60 + mn, wd: wd, isWknd: isWknd };
+  }
+  function getStatus(){
+    var t = getMskNow();
+    if (!t.isWknd) {
+      if (t.mins >= 460 && t.mins < 1320) return { open: true, text: "До 22:00" };
+      if (t.mins < 460) return { open: false, text: "Откроемся в 7:40" };
+      return { open: false, text: t.wd === "Fri" ? "Откроемся в 9:00" : "Откроемся в 7:40" };
+    } else {
+      if (t.mins >= 540 && t.mins < 1380) return { open: true, text: "До 23:00" };
+      if (t.mins < 540) return { open: false, text: "Откроемся в 9:00" };
+      return { open: false, text: t.wd === "Sun" ? "Откроемся в 7:40" : "Откроемся в 9:00" };
+    }
+  }
+  function applyHours(){
+    var st = getStatus();
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue;
+      if (!v) continue;
+      if (/Луначарского/i.test(v) && /(До\s+2[23]:00|Откроемся\s+в\s+\d+:\d+)/i.test(v)) {
+        node.nodeValue = v.replace(/(До\s+2[23]:00|Откроемся\s+в\s+\d+:\d+)/i, st.text);
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyHours);
+  } else { applyHours(); }
+  setInterval(applyHours, 60000);
+})();
+</script>
 </body>
 </html>
