@@ -763,7 +763,7 @@
             "ml": 350,
             "lbl": "350 мл",
             "p": 270,
-            "disc": true,
+            "disc": false,
             "inG": "3f958e56-8c3b-40ff-8beb-8483f6aab460",
             "toG": "11f50b22-9dc1-4a10-a005-db659aee4a57"
           }
@@ -789,7 +789,7 @@
             "ml": 300,
             "lbl": "300 мл",
             "p": 250,
-            "disc": true,
+            "disc": false,
             "inG": "71e454d8-0474-48f2-ad56-1bf3f1a518ea",
             "toG": "303fdbe4-8e42-4b36-8941-e6c88705a6b4"
           },
@@ -797,7 +797,7 @@
             "ml": 400,
             "lbl": "400 мл",
             "p": 300,
-            "disc": true,
+            "disc": false,
             "inG": "f2846819-0bae-4997-889f-834f26486cf8",
             "toG": "b8970cff-78f5-4c36-8775-d7d4e4dce874"
           }
@@ -822,7 +822,7 @@
             "ml": 350,
             "lbl": "350 мл",
             "p": 250,
-            "disc": true,
+            "disc": false,
             "inG": "b7abdccf-044a-4494-9e46-ce4cb450518f",
             "toG": "71d33dec-e9ed-48f4-afbe-2d1c92c5d5a3"
           }
@@ -853,7 +853,7 @@
             "ml": 350,
             "lbl": "350 мл",
             "p": 200,
-            "disc": true,
+            "disc": false,
             "inG": "e57a200e-1bab-4d1f-9e18-c0407e48f603",
             "toG": "79f49d40-97f3-4120-b9d4-45227ad88ece"
           }
@@ -880,7 +880,7 @@
             "ml": 300,
             "lbl": "300 мл",
             "p": 250,
-            "disc": true,
+            "disc": false,
             "inG": "9f39dc16-a4a1-4c43-b4bc-ecc821513719",
             "toG": "ab5892bd-6494-4c61-8ad0-fac347e07103"
           }
@@ -906,7 +906,7 @@
             "ml": 400,
             "lbl": "400 мл",
             "p": 270,
-            "disc": true,
+            "disc": false,
             "inG": "8eda6f92-4a77-4b46-a1c8-e714ea2991e5",
             "toG": "9556a7e6-2fc2-4b4a-a8c8-de81af1b1622"
           }
@@ -932,7 +932,7 @@
             "ml": 400,
             "lbl": "400 мл",
             "p": 285,
-            "disc": true,
+            "disc": false,
             "inG": "0948a373-5866-47a2-bf79-f806543cd1ef",
             "toG": "9e3ac6bd-e85b-4ebb-b2bd-908f4e4d88dd"
           }
@@ -957,7 +957,7 @@
             "ml": 400,
             "lbl": "400 мл",
             "p": 270,
-            "disc": true,
+            "disc": false,
             "inG": "3821ef17-6866-491a-8816-4e9d9dffac1d",
             "toG": "d30fd399-4145-4871-b573-68ddbcd0506d"
           }
@@ -982,7 +982,7 @@
             "ml": 400,
             "lbl": "400 мл",
             "p": 270,
-            "disc": true,
+            "disc": false,
             "inG": "bef95699-fa3d-43b2-90eb-685cb20209be",
             "toG": "ee89ee45-de1b-4e4b-aa91-d0c69dd3c925"
           }
@@ -1007,7 +1007,7 @@
             "ml": 400,
             "lbl": "400 мл",
             "p": 270,
-            "disc": true,
+            "disc": false,
             "inG": "d5cd1b5d-1130-4db1-8883-c5cd8c10337c",
             "toG": "ed3b1c77-2441-42f0-987f-708648d44eb9"
           }
@@ -1033,7 +1033,7 @@
             "ml": 250,
             "lbl": "250 мл",
             "p": 170,
-            "disc": true,
+            "disc": false,
             "inG": "650abef2-92f2-44ee-ae98-fcd1c4bb731f",
             "toG": "7fb033fa-4cea-49a2-969b-2da405105e0a"
           }
@@ -1058,7 +1058,7 @@
             "ml": 350,
             "lbl": "350 мл",
             "p": 250,
-            "disc": true,
+            "disc": false,
             "inG": "112d50e3-8db2-495e-b65e-07b8c8e00d00",
             "toG": "15b403ed-6f5f-4d18-9cb3-5e981b71e9dc"
           }
@@ -1090,7 +1090,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 70,
-            "disc": true,
+            "disc": false,
             "inG": "cf4756ec-8fef-4234-a538-97e3270efd25",
             "toG": "cf4756ec-8fef-4234-a538-97e3270efd25"
           }
@@ -1111,7 +1111,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 150,
-            "disc": true,
+            "disc": false,
             "inG": "417cc371-e575-4f6d-a370-ff0a05e02e5c",
             "toG": "417cc371-e575-4f6d-a370-ff0a05e02e5c"
           }
@@ -1131,7 +1131,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 90,
-            "disc": true,
+            "disc": false,
             "inG": "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc",
             "toG": "97cf705b-48b2-4ec2-bc89-fd30b9dddcdc"
           }
@@ -1152,7 +1152,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 120,
-            "disc": true,
+            "disc": false,
             "inG": "918e2486-14c4-4eae-8ae7-679bb0be27e0",
             "toG": "918e2486-14c4-4eae-8ae7-679bb0be27e0"
           }
@@ -1173,7 +1173,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 85,
-            "disc": true,
+            "disc": false,
             "inG": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a",
             "toG": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a"
           }
@@ -1194,7 +1194,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 180,
-            "disc": true,
+            "disc": false,
             "inG": "21d9e32c-4be5-42a7-b880-555db3e58269",
             "toG": "21d9e32c-4be5-42a7-b880-555db3e58269"
           }
@@ -1214,7 +1214,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 280,
-            "disc": true,
+            "disc": false,
             "inG": "58e5c7b3-be08-4c9a-9375-dd7caf2d95ff",
             "toG": "58e5c7b3-be08-4c9a-9375-dd7caf2d95ff"
           }
@@ -1234,7 +1234,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 130,
-            "disc": true,
+            "disc": false,
             "inG": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e",
             "toG": "75ab1c37-2261-4b50-a3d8-9e9a6e8cac5e"
           }
@@ -1255,7 +1255,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 250,
-            "disc": true,
+            "disc": false,
             "inG": "ec12f872-a645-4390-bc42-dc710d689701",
             "toG": "ec12f872-a645-4390-bc42-dc710d689701"
           }
@@ -1276,7 +1276,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 220,
-            "disc": true,
+            "disc": false,
             "inG": "36ad9503-eb47-4159-ae7f-26a24399af50",
             "toG": "36ad9503-eb47-4159-ae7f-26a24399af50"
           }
@@ -1294,7 +1294,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 100,
-            "disc": true,
+            "disc": false,
             "inG": "ab4958ce-bb80-4cc7-879f-e459c1499024",
             "toG": "ab4958ce-bb80-4cc7-879f-e459c1499024"
           }
@@ -1312,7 +1312,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 160,
-            "disc": true,
+            "disc": false,
             "inG": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
             "toG": "02f3fac4-b64c-433a-b105-a580d6d5dac8"
           }
@@ -1330,7 +1330,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 200,
-            "disc": true,
+            "disc": false,
             "inG": "9fb35ed4-6076-456b-8564-0cc79edb9e01",
             "toG": "9fb35ed4-6076-456b-8564-0cc79edb9e01"
           }
@@ -1348,7 +1348,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 170,
-            "disc": true,
+            "disc": false,
             "inG": "c3f8b963-d896-43bb-9bd0-694b715a0265",
             "toG": "c3f8b963-d896-43bb-9bd0-694b715a0265"
           }
@@ -1372,7 +1372,7 @@
             "ml": 300,
             "lbl": "300 мл",
             "p": 70,
-            "disc": true,
+            "disc": false,
             "inG": "85ee8385-d537-4e37-94a1-a918353fa889",
             "toG": "85ee8385-d537-4e37-94a1-a918353fa889"
           },
@@ -1380,7 +1380,7 @@
             "ml": 400,
             "lbl": "400 мл",
             "p": 80,
-            "disc": true,
+            "disc": false,
             "inG": "7aad2fd1-4b62-458f-89cc-af44ef74ecad",
             "toG": "7aad2fd1-4b62-458f-89cc-af44ef74ecad"
           }
@@ -1405,7 +1405,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 30,
-            "disc": true,
+            "disc": false,
             "inG": "362e0149-7448-45a4-85d0-fdc195d2a272",
             "toG": "362e0149-7448-45a4-85d0-fdc195d2a272"
           }
@@ -1423,7 +1423,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 40,
-            "disc": true,
+            "disc": false,
             "inG": "feb5933a-9396-45b9-a831-22e83380a179",
             "toG": "feb5933a-9396-45b9-a831-22e83380a179"
           }
@@ -1443,7 +1443,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 95,
-            "disc": true,
+            "disc": false,
             "inG": "3a6d7466-fc96-46b7-9e12-54b06e72c2dd",
             "toG": "3a6d7466-fc96-46b7-9e12-54b06e72c2dd"
           }
@@ -1461,7 +1461,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 40,
-            "disc": true,
+            "disc": false,
             "inG": "4dfbceb6-40c8-4d4b-8b97-b53e430d8c0e",
             "toG": "4dfbceb6-40c8-4d4b-8b97-b53e430d8c0e"
           }
@@ -1481,7 +1481,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 150,
-            "disc": true,
+            "disc": false,
             "inG": "c01dc7a4-467c-422b-a8a4-150691c842aa",
             "toG": "c01dc7a4-467c-422b-a8a4-150691c842aa"
           }
@@ -1502,7 +1502,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 45,
-            "disc": true,
+            "disc": false,
             "inG": "b819dbe1-4208-4365-aea1-032bba9bb3bd",
             "toG": "b819dbe1-4208-4365-aea1-032bba9bb3bd"
           }
@@ -1522,7 +1522,7 @@
             "ml": 0,
             "lbl": "1 шт",
             "p": 2500,
-            "disc": true,
+            "disc": false,
             "inG": "723ecae2-6daa-48c4-844c-ea9f484f329f",
             "toG": "723ecae2-6daa-48c4-844c-ea9f484f329f"
           }

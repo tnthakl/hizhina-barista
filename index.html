@@ -1623,21 +1623,34 @@ function init() {
 }
 
 function updateClock() {
-  const now = new Date();
-  const day = now.getDay();
-  const wknd = day === 0 || day === 6;
-  const [oH, cH] = wknd ? CONFIG.schedule.weekend : CONFIG.schedule.weekday;
-  const mins = now.getHours() * 60 + now.getMinutes();
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Moscow",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  });
+  const parts = {};
+  fmt.formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+  let hr = parseInt(parts.hour, 10);
+  if (hr === 24) hr = 0;
+  const mins = hr * 60 + parseInt(parts.minute, 10);
+  const wd = parts.weekday;
+  const wknd = wd === "Sat" || wd === "Sun";
+  const openMin = wknd ? 9 * 60 : 7 * 60 + 40;
+  const closeMin = wknd ? 23 * 60 : 22 * 60;
   const dot = document.getElementById("liveDot");
   const txt = document.getElementById("liveText");
-  if (mins >= oH * 60 && mins < cH * 60) {
+  if (!dot || !txt) return;
+  if (mins >= openMin && mins < closeMin) {
     dot.classList.remove("closed");
-    txt.textContent = `До ${cH}:00 • Луначарского, 1а`;
+    txt.textContent = `До ${wknd ? "23:00" : "22:00"} • Луначарского, 1а`;
   } else {
     dot.classList.add("closed");
-    const nextDay = mins >= cH * 60 ? (day + 1) % 7 : day;
-    const nextWknd = nextDay === 0 || nextDay === 6;
-    txt.textContent = `Закрыто • с ${nextWknd ? "09:00" : "08:00"}`;
+    const nextOrder = { Mon:"Tue", Tue:"Wed", Wed:"Thu", Thu:"Fri", Fri:"Sat", Sat:"Sun", Sun:"Mon" };
+    const nextDay = mins >= closeMin ? (nextOrder[wd] || wd) : wd;
+    const nextWknd = nextDay === "Sat" || nextDay === "Sun";
+    txt.textContent = `Закрыто • с ${nextWknd ? "09:00" : "07:40"}`;
   }
 }
 
@@ -2797,56 +2810,6 @@ init();
       if (arr.length) applyCategories(arr);
     })
     .catch(function(){});
-})();
-</script>
-<script id="hb-work-hours">
-(function(){
-  function getMskNow(){
-    var fmt = new Intl.DateTimeFormat("en-US", {
-      timeZone: "Europe/Moscow",
-      weekday: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    });
-    var parts = fmt.formatToParts(new Date());
-    var m = {};
-    parts.forEach(function(p){ m[p.type] = p.value; });
-    var hr = parseInt(m.hour, 10);
-    if (hr === 24) hr = 0;
-    var mn = parseInt(m.minute, 10);
-    var wd = m.weekday;
-    var isWknd = (wd === "Sat" || wd === "Sun");
-    return { mins: hr * 60 + mn, wd: wd, isWknd: isWknd };
-  }
-  function getStatus(){
-    var t = getMskNow();
-    if (!t.isWknd) {
-      if (t.mins >= 460 && t.mins < 1320) return { open: true, text: "До 22:00" };
-      if (t.mins < 460) return { open: false, text: "Откроемся в 7:40" };
-      return { open: false, text: t.wd === "Fri" ? "Откроемся в 9:00" : "Откроемся в 7:40" };
-    } else {
-      if (t.mins >= 540 && t.mins < 1380) return { open: true, text: "До 23:00" };
-      if (t.mins < 540) return { open: false, text: "Откроемся в 9:00" };
-      return { open: false, text: t.wd === "Sun" ? "Откроемся в 7:40" : "Откроемся в 9:00" };
-    }
-  }
-  function applyHours(){
-    var st = getStatus();
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    var node;
-    while ((node = walker.nextNode())) {
-      var v = node.nodeValue;
-      if (!v) continue;
-      if (/Луначарского/i.test(v) && /(До\s+2[23]:00|Откроемся\s+в\s+\d+:\d+)/i.test(v)) {
-        node.nodeValue = v.replace(/(До\s+2[23]:00|Откроемся\s+в\s+\d+:\d+)/i, st.text);
-      }
-    }
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyHours);
-  } else { applyHours(); }
-  setInterval(applyHours, 60000);
 })();
 </script>
 </body>

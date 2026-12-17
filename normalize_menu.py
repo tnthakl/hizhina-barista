@@ -92,6 +92,29 @@ def normalize_file(path: Path = Path("menu.json")) -> tuple:
                     if nl != v["lbl"]:
                         v["lbl"] = nl
                         changed += 1
+    NO_DISCOUNT_CAT_GUIDS = {
+        "8b83d72f-f40a-437b-beac-1e8d979464a0",  # Авторское меню
+        "df2ee421-54d1-40eb-9989-6e82b1bf6632",  # Летнее меню
+        "ae10ef4a-4841-4618-a0ca-b3eff5c298d6",  # Кондитерка и съестное
+        "febb25a5-bb0b-4d69-af5a-3adae413f93b",  # Прочее
+    }
+    NO_DISCOUNT_CAT_NAMES = {"авторское меню", "летнее меню", "кондитерка и съестное", "прочее"}
+    for _cat in cats:
+        if not isinstance(_cat, dict):
+            continue
+        _cg = str(_cat.get("guid") or _cat.get("id") or "").strip().lower()
+        _cn = re.sub(r"\s+", " ", str(_cat.get("name") or "")).strip().lower()
+        _allow = not (_cg in NO_DISCOUNT_CAT_GUIDS or _cn in NO_DISCOUNT_CAT_NAMES or "кондитерка" in _cn)
+        for _it in _cat.get("items") or []:
+            if not isinstance(_it, dict):
+                continue
+            if "disc" in _it and _it["disc"] != _allow:
+                _it["disc"] = _allow
+                changed += 1
+            for _v in _it.get("vars") or []:
+                if isinstance(_v, dict) and _v.get("disc") != _allow:
+                    _v["disc"] = _allow
+                    changed += 1
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
