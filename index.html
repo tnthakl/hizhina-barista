@@ -2539,7 +2539,24 @@ function saveCardProfile() {
   const phoneInp = document.getElementById("cardPhoneInp");
   const nameVal = (nameInp ? nameInp.value : "").trim().replace(/[<>]/g, "").slice(0, 40);
   const phoneDig = normalizePromoPhone(phoneInp ? phoneInp.value : "");
-  const bdayVal = document.getElementById("cardBdayInp").value.trim();
+  const bdayInp = document.getElementById("cardBdayInp");
+  const bdayVal = (bdayInp ? bdayInp.value : "").trim();
+  if (bdayVal) {
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(bdayVal);
+    if (!m) {
+      toast("Дата рождения: формат ДД.ММ.ГГГГ");
+      if (bdayInp) bdayInp.focus();
+      return;
+    }
+    const dd = +m[1], mm = +m[2], yy = +m[3];
+    const dt = new Date(yy, mm - 1, dd);
+    const curY = new Date().getFullYear();
+    if (yy < 1920 || yy > curY - 5 || dt.getFullYear() !== yy || dt.getMonth() !== mm - 1 || dt.getDate() !== dd) {
+      toast("Укажите реальную дату рождения");
+      if (bdayInp) bdayInp.focus();
+      return;
+    }
+  }
   if (nameVal.length < 2) {
     toast("Укажите ваше имя (минимум 2 буквы)");
     if (nameInp) nameInp.focus();
