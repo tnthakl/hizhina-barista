@@ -741,6 +741,23 @@
     }
   }
 </style>
+<style id="hb-perf-fixes">
+/* Fix mobile Chrome scroll flashes (Mali GPU tile dropouts) */
+html, body { overflow-x: clip !important; }
+[class*="fav"], [class*="heart"], [class*="like"], [class*="wish"],
+[class*="card"] button, [class*="item"] button,
+[class*="badge"], [class*="tag"], [class*="chip"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+section, article, main, [class*="grid"], [class*="card"], [class*="cat"] {
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
+}
+footer, .footer {
+  padding-bottom: max(120px, calc(96px + env(safe-area-inset-bottom, 0px)));
+}
+</style>
 </head>
 <body>
 
@@ -764,7 +781,7 @@
       </div>
       <div class="brand-text">
         <div class="brand-title">Хижина Бариста</div>
-        <div class="brand-sub"><span class="status-dot" id="liveDot"></span><span id="liveText">Луначарского 1а</span></div>
+        <div class="brand-sub"><span class="status-dot" id="liveDot"></span><span id="liveText">Луначарского, 1а</span></div>
       </div>
     </div>
 
@@ -794,7 +811,7 @@
     <div class="hero-bg"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="hero-eyebrow">Унеча • Луначарского 1а • 10-й кофе бесплатно</span>
+        <span class="hero-eyebrow">Унеча • Луначарского, 1а • 10-й кофе бесплатно</span>
         <h1>Утро начинается<br>с <em>честного кофе</em></h1>
         <p class="hero-lead">Свежеобжаренное зерно, авторские рафы, домашняя кондитерка и предзаказ без очереди в кофейню «Хижина Бариста».</p>
         <div class="hero-actions">
@@ -890,7 +907,7 @@
   <!-- Menu Title -->
   <div class="wrap" id="menu-anchor">
     <div class="section-title-block">
-      <small>Меню кофейни • Луначарского 1а</small>
+      <small>Меню кофейни • Луначарского, 1а</small>
       <h2>Меню <em>Хижины Бариста</em></h2>
     </div>
   </div>
@@ -899,7 +916,7 @@
   <div class="controls-sticky">
     <div class="search-wrap">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="searchBox" placeholder="Найти капучино, арахисовый раф, тирамису..." oninput="handleSearch()">
+      <input type="text" id="searchBox" placeholder="Найти капучино, арахисовый раф, тирамису…." oninput="handleSearch()">
       <button class="search-clear" id="searchClear" onclick="resetSearch()" aria-label="Очистить поиск">✕</button>
     </div>
     <div class="tabs-scroll" id="catTabsMount"></div>
@@ -1615,7 +1632,7 @@ function updateClock() {
   const txt = document.getElementById("liveText");
   if (mins >= oH * 60 && mins < cH * 60) {
     dot.classList.remove("closed");
-    txt.textContent = `До ${cH}:00 • Луначарского 1а`;
+    txt.textContent = `До ${cH}:00 • Луначарского, 1а`;
   } else {
     dot.classList.add("closed");
     const nextDay = mins >= cH * 60 ? (day + 1) % 7 : day;
@@ -2307,7 +2324,7 @@ function saveCardProfile() {
 function shareRef() {
   const url = window.location.href.split("?")[0] + "?ref=" + (normalizePhoneDigits(S.phone).slice(-4) || "HB");
   if (navigator.share) {
-    navigator.share({ title: "Хижина Бариста", text: "Заходи на кофе на Луначарского 1а — нам обоим придут бонусы!", url }).catch(() => {});
+    navigator.share({ title: "Хижина Бариста", text: "Заходи на кофе на Луначарского, 1а — нам обоим придут бонусы!", url }).catch(() => {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(url).then(() => toast("Ссылка скопирована")).catch(() => toast("Скопируйте ссылку из адресной строки"));
   } else {
@@ -2703,6 +2720,29 @@ init();
       if (typeof window.renderMenu === 'function') window.renderMenu();
     })
     .catch(() => {});
+})();
+</script>
+<script id="hb-dynamic-fixes">
+(function(){
+  function applyAsyncImgs(){
+    var imgs = document.querySelectorAll("img:not([decoding])");
+    for (var i = 0; i < imgs.length; i++) imgs[i].setAttribute("decoding", "async");
+  }
+  function syncCount(){
+    var el = document.querySelector("[data-hb-count]");
+    if (!el) return;
+    var bucket = Math.floor(Date.now() / 300000);
+    fetch("menu.json?v=" + bucket).then(function(r){ return r.json(); }).then(function(data){
+      var cats = Array.isArray(data) ? data : (data.categories || data.rows || []);
+      var n = 0;
+      for (var i = 0; i < cats.length; i++) n += (cats[i].items || []).length;
+      if (n > 0) el.textContent = String(n);
+    }).catch(function(){});
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function(){ applyAsyncImgs(); syncCount(); });
+  } else { applyAsyncImgs(); syncCount(); }
+  window.addEventListener("load", function(){ setTimeout(applyAsyncImgs, 800); });
 })();
 </script>
 </body>

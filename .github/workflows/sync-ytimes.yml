@@ -24,6 +24,7 @@ jobs:
         env:
           YTIMES_TOKEN: ${{ secrets.YTIMES_TOKEN }}
         run: python3 sync_ytimes.py
+        python3 normalize_menu.py
 
       - name: Commit updated menu and photos
         run: |
