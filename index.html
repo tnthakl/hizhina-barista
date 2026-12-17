@@ -2136,7 +2136,7 @@ function addUpsell() {
   renderCart(); renderMenu(); toast("Комбо −10% включено!");
 }
 function buildComboNow() {
-  const d = findItem("f018e7cb-ab52-4e18-a0cb-2a5580dfb074"), f = findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404");
+  const d = findItem("f018e7cb-ab52-4e18-a0cb-2a5580dfb074"), f = (findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404") || ((MENU.find(c => c && c.guid === "ae10ef4a-4841-4618-a0ca-b3eff5c298d6") || {}).items || []).find(x => x && !x.isDrink && Array.isArray(x.vars) && x.vars.length > 0) || null);
   pushCart(d, d.vars[0], MILKS[0], [], []); pushCart(f, f.vars[0], MILKS[0], [], []);
   renderMenu(); openCart(); toast("Комбо «Капучино + Синобон» собрано");
 }
