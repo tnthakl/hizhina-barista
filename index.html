@@ -1181,6 +1181,7 @@ footer, .footer {
         <input type="text" class="input-box" id="mcPromo" style="margin-top:0;" placeholder="Введите промокод">
         <button class="opt-chip" onclick="usePromo()">Применить</button>
       </div>
+      <div id="mcPromoNote" style="display:none;margin-top:8px;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.35;"></div>
 
       <div class="card-paper" style="margin-top:12px;padding:12px 14px;font-size:13px;">
         <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>Подытог</span><span id="mcSub">0 ₽</span></div>
@@ -2009,7 +2010,7 @@ function calcCart() {
   });
   const combo = hasD && hasF;
   const pUp = S.promo.toUpperCase();
-  const pr = CONFIG.validPromos.includes(pUp);
+  const pr = isPromoAllowed(pUp);
   let rate = 0, lbl = "";
   if (combo && pr) { rate = 0.15; lbl = `Комбо + ${pUp} −15%`; }
   else if (combo) { rate = 0.10; lbl = "Комбо (Напиток + Десерт) −10%"; }
@@ -2035,6 +2036,12 @@ function updateCartBars() {
 function openCart() {
   haptic("light");
   document.getElementById("baristaCardMount").innerHTML = "";
+  if (S._promoMsg === "NEED_REG" && isGuestRegistered()) S._promoMsg = null;
+  if (S.promo && !isPromoAllowed(S.promo)) {
+    if (isPromoUsed(S.promo, S.phone)) S._promoMsg = "USED";
+    else if (!isGuestRegistered()) S._promoMsg = "NEED_REG";
+    S.promo = "";
+  }
   document.getElementById("mcPromo").value = S.promo;
   renderCart();
   openModal("modCart");
@@ -2044,6 +2051,7 @@ function renderCart() {
   const list = document.getElementById("mcList");
   const c = calcCart();
   const cBar = document.getElementById("comboBarBox");
+  syncPromoNote();
 
   if (!S.cart.length) {
     list.innerHTML = `<p style="color:var(--muted);padding:14px 0;">Корзина пока пуста</p>`;
@@ -2147,23 +2155,146 @@ function buildComboNow() {
   pushCart(d, d.vars[0], MILKS[0], [], []); pushCart(f, f.vars[0], MILKS[0], [], []);
   renderMenu(); openCart(); toast("Комбо «Капучино + Синобон» собрано");
 }
+const PROMO_USED_KEY = "hb3_used_promos_v1";
+
+function normalizePromoPhone(raw) {
+  const d = typeof normalizePhoneDigits === "function"
+    ? normalizePhoneDigits(raw || "")
+    : String(raw || "").replace(/\D/g, "");
+  if (d.length === 11 && d[0] === "8") return "7" + d.slice(1);
+  if (d.length === 10 && d[0] === "9") return "7" + d;
+  return d;
+}
+
+function isValidPromoPhone(raw) {
+  return /^79\d{9}$/.test(normalizePromoPhone(raw));
+}
+
+function isGuestRegistered() {
+  return String(S.guestName || "").trim().length >= 2 && isValidPromoPhone(S.phone);
+}
+
+function getUsedPromosMap() {
+  const map = lsGet(PROMO_USED_KEY, {});
+  return (map && typeof map === "object" && !Array.isArray(map)) ? map : {};
+}
+
+function isPromoUsed(code, phoneRaw) {
+  const up = String(code || "").trim().toUpperCase();
+  if (!up) return false;
+  const entry = getUsedPromosMap()[up];
+  if (!entry || typeof entry !== "object") return false;
+  if (entry.device === true) return true;
+  const phones = Array.isArray(entry.phones) ? entry.phones : [];
+  const p = normalizePromoPhone(phoneRaw);
+  return !!(p && phones.includes(p));
+}
+
+function markPromoUsed(code, phoneA, phoneB) {
+  const up = String(code || "").trim().toUpperCase();
+  if (!up) return;
+  const map = getUsedPromosMap();
+  const prev = (map[up] && typeof map[up] === "object") ? map[up] : {};
+  const set = new Set(Array.isArray(prev.phones) ? prev.phones : []);
+  [phoneA, phoneB].forEach(r => {
+    const p = normalizePromoPhone(r);
+    if (isValidPromoPhone(p)) set.add(p);
+  });
+  map[up] = { device: true, phones: Array.from(set), at: new Date().toISOString() };
+  lsSet(PROMO_USED_KEY, map);
+}
+
+function isPromoAllowed(code) {
+  const up = String(code || "").trim().toUpperCase();
+  if (!up || !CONFIG.validPromos.includes(up)) return false;
+  if (!isGuestRegistered()) return false;
+  if (isPromoUsed(up, S.phone)) return false;
+  return true;
+}
+
+function goRegisterForPromo() {
+  closeModal("modCart");
+  switchView("card");
+  setTimeout(() => {
+    const inp = document.getElementById("cardNameInp");
+    if (inp) {
+      inp.scrollIntoView({ behavior: "smooth", block: "center" });
+      inp.focus();
+    }
+  }, 180);
+}
+
+function syncPromoNote() {
+  const box = document.getElementById("mcPromoNote");
+  if (!box) return;
+  const msg = S._promoMsg;
+  if (msg === "NEED_REG" && !isGuestRegistered()) {
+    box.style.display = "block";
+    box.style.background = "rgba(184, 122, 58, 0.12)";
+    box.style.border = "1px solid rgba(184, 122, 58, 0.35)";
+    box.style.color = "var(--ink)";
+    box.innerHTML =
+      '<div>Чтобы применить промокод, сначала зарегистрируйтесь в карте гостя (имя и номер телефона РФ).</div>' +
+      '<button type="button" onclick="goRegisterForPromo()" style="margin-top:8px;width:100%;border:none;border-radius:10px;padding:9px 12px;background:var(--espresso);color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--sans);">Зарегистрироваться в карте гостя</button>';
+  } else if (msg === "USED") {
+    box.style.display = "block";
+    box.style.background = "rgba(190, 60, 50, 0.09)";
+    box.style.border = "1px solid rgba(190, 60, 50, 0.28)";
+    box.style.color = "#8b2d26";
+    box.textContent = "Этот промокод уже использован — его можно применить только один раз.";
+  } else if (msg === "INVALID") {
+    box.style.display = "block";
+    box.style.background = "rgba(190, 60, 50, 0.09)";
+    box.style.border = "1px solid rgba(190, 60, 50, 0.28)";
+    box.style.color = "#8b2d26";
+    box.textContent = "Промокод не найден.";
+  } else if (S.promo && isPromoAllowed(S.promo)) {
+    box.style.display = "block";
+    box.style.background = "rgba(46, 125, 79, 0.10)";
+    box.style.border = "1px solid rgba(46, 125, 79, 0.28)";
+    box.style.color = "var(--green)";
+    box.textContent = `Промокод ${S.promo} применён (−10%, сработает один раз при оформлении).`;
+  } else {
+    box.style.display = "none";
+    box.innerHTML = "";
+  }
+}
+
 function usePromo() {
-  const raw = document.getElementById("mcPromo").value.trim().toUpperCase();
+  const inp = document.getElementById("mcPromo");
+  const raw = (inp ? inp.value : "").trim().toUpperCase();
   if (!raw) {
     S.promo = "";
+    S._promoMsg = null;
     renderCart();
     toast("Промокод сброшен");
     return;
   }
-  if (CONFIG.validPromos.includes(raw)) {
-    S.promo = raw;
-    renderCart();
-    toast(`Промокод ${raw} применён!`);
-  } else {
+  if (!isGuestRegistered()) {
     S.promo = "";
+    S._promoMsg = "NEED_REG";
+    renderCart();
+    toast("Чтобы ввести промокод, зарегистрируйтесь");
+    return;
+  }
+  if (!CONFIG.validPromos.includes(raw)) {
+    S.promo = "";
+    S._promoMsg = "INVALID";
     renderCart();
     toast("Промокод не найден");
+    return;
   }
+  if (isPromoUsed(raw, S.phone)) {
+    S.promo = "";
+    S._promoMsg = "USED";
+    renderCart();
+    toast("Этот промокод можно использовать только 1 раз");
+    return;
+  }
+  S.promo = raw;
+  S._promoMsg = "APPLIED";
+  renderCart();
+  toast(`Промокод ${raw} применён!`);
 }
 function setPickTime(el, t) {
   S.pickTime = t;
@@ -2196,26 +2327,55 @@ function showBaristaScreen() {
 function submitOrder() {
   if (!S.cart.length) { toast("Корзина пуста"); return; }
   const phRaw = document.getElementById("mcPhone").value.trim();
-  const phDig = normalizePhoneDigits(phRaw);
+  const phDig = normalizePromoPhone(phRaw);
   if (phDig.length < 11) {
     toast("Введите корректный номер телефона");
     document.getElementById("mcPhone").focus();
     return;
   }
+  const activePromo = String(S.promo || "").trim().toUpperCase();
+  if (activePromo) {
+    if (!CONFIG.validPromos.includes(activePromo)) {
+      S.promo = "";
+      S._promoMsg = null;
+    } else if (!isGuestRegistered()) {
+      S.promo = "";
+      S._promoMsg = "NEED_REG";
+      renderCart();
+      toast("Для промокода нужна регистрация в карте гостя");
+      return;
+    } else if (isPromoUsed(activePromo, phDig) || isPromoUsed(activePromo, S.phone)) {
+      S.promo = "";
+      S._promoMsg = "USED";
+      renderCart();
+      toast("Этот промокод уже был использован");
+      return;
+    }
+  }
+  const regPhoneBefore = S.phone;
+  const c = calcCart();
+  const promoWasApplied = !!(activePromo && isPromoAllowed(activePromo));
   S.phone = formatPhonePretty(phDig);
   lsSetStr("hb3_phone", S.phone);
   renderCard();
 
-  const c = calcCart();
   const ord = {
     id: "ХБ-" + Math.floor(100 + Math.random() * 899),
     at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     pick: S.pickTime,
     mode: S.mode === "TOGO" ? "С собой" : "В зале",
     total: c.total,
+    promo: promoWasApplied ? activePromo : "",
     step: 1,
     items: JSON.parse(JSON.stringify(S.cart))
   };
+  if (promoWasApplied) {
+    markPromoUsed(activePromo, phDig, regPhoneBefore);
+    S.promo = "";
+    S._promoMsg = null;
+    const promoInp = document.getElementById("mcPromo");
+    if (promoInp) promoInp.value = "";
+  }
   S.last = ord.items; lsSet("hb3_last", S.last); updateRepeatPerk();
   S.activeOrd = ord; lsSet("hb3_act", ord);
   S.hist.unshift(ord); if (S.hist.length > 10) S.hist.pop(); lsSet("hb3_hist", S.hist);
@@ -2375,18 +2535,31 @@ window.syncLoyaltyFromPOS = function(realStamps) {
 };
 
 function saveCardProfile() {
-  const nameVal = document.getElementById("cardNameInp").value.trim();
-  const phoneDig = normalizePhoneDigits(document.getElementById("cardPhoneInp").value);
+  const nameInp = document.getElementById("cardNameInp");
+  const phoneInp = document.getElementById("cardPhoneInp");
+  const nameVal = (nameInp ? nameInp.value : "").trim().replace(/[<>]/g, "").slice(0, 40);
+  const phoneDig = normalizePromoPhone(phoneInp ? phoneInp.value : "");
   const bdayVal = document.getElementById("cardBdayInp").value.trim();
-  if (phoneDig.length < 11) { toast("Введите корректный номер телефона"); return; }
+  if (nameVal.length < 2) {
+    toast("Укажите ваше имя (минимум 2 буквы)");
+    if (nameInp) nameInp.focus();
+    return;
+  }
+  if (!isValidPromoPhone(phoneDig)) {
+    toast("Введите корректный номер РФ (+7 9XX XXX-XX-XX)");
+    if (phoneInp) phoneInp.focus();
+    return;
+  }
   S.phone = formatPhonePretty(phoneDig);
-  if (nameVal) S.guestName = nameVal;
+  S.guestName = nameVal;
   S.guestBday = bdayVal;
   lsSetStr("hb3_phone", S.phone);
   lsSetStr("hb3_name", S.guestName);
   lsSetStr("hb3_bday", S.guestBday);
+  const fromPromo = S._promoMsg === "NEED_REG";
+  if (fromPromo) S._promoMsg = null;
   renderCard();
-  toast("Данные карты сохранены!");
+  toast(fromPromo ? "Вы зарегистрированы! Вернитесь в корзину для промокода" : "Данные карты сохранены!");
 }
 
 
