@@ -22,13 +22,25 @@ def clean_name(s: str) -> str:
     s = re.sub(r"^Лимонад\s+350\s*мл\.?$", "Лимонад", s, flags=re.I)
     s = re.sub(r"\s+ветчина\s+сыр$", " ветчина-сыр", s, flags=re.I)
 
+    if s.count('"') % 2 == 1:
+        s = s + '"'
+    if s.count("«") > s.count("»"):
+        s = s + "»"
+
     def _quote_repl(m):
         inner = m.group(1).strip()
         if inner:
             inner = inner[0].upper() + inner[1:]
         return "«" + inner + "»"
 
+    def _guil_repl(m):
+        inner = m.group(1).strip()
+        if inner:
+            inner = inner[0].upper() + inner[1:]
+        return "«" + inner + "»"
+
     s = re.sub(r'"([^"]+)"', _quote_repl, s)
+    s = re.sub(r'«([^»]+)»', _guil_repl, s)
     if s == "Блинчик Сливочная вишня":
         s = "Блинчик «Сливочная вишня»"
     return re.sub(r"\s+", " ", s).strip() or orig

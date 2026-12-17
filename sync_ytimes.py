@@ -30,7 +30,8 @@ def norm_name(s: str) -> str:
 
 def clean_item_name(raw: str) -> str:
     s = re.sub(r"\s+", " ", str(raw or "")).strip()
-    s = re.sub(r'^["\'«„“]+|["\'»”“]+$', "", s).strip()
+    if len(s) >= 2 and s[0] in ('"«„“' + "'") and s[-1] in ('"»”“' + "'") and '"' not in s[1:-1]:
+        s = s[1:-1].strip()
     tea_match = re.match(r'^["\'«„“]?чай["\'»”“]?\s+["\'«„“]?(.*?)["\'»”“]?$', s, re.IGNORECASE)
     if tea_match:
         sub = re.sub(r'^["\'«„“]+|["\'»”“]+$', "", tea_match.group(1)).strip()
