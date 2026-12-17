@@ -848,7 +848,7 @@ footer, .footer {
           <img class="cat-ed-img" id="edImgAuthor" alt="Авторское">
           <div class="cat-ed-foot">
             <p>«Как Паша любит», Бамбл, Арахисовый раф, Халва</p>
-            <button class="cat-ed-btn">Смотреть 10 поз.</button>
+            <button class="cat-ed-btn">Смотреть 9 поз.</button>
           </div>
         </div>
 
@@ -857,7 +857,7 @@ footer, .footer {
           <img class="cat-ed-img" id="edImgDessert" alt="Десерты">
           <div class="cat-ed-foot">
             <p>Синобон, Тирамису, Красный бархат, Фисташковый рулет, Сэндвичи</p>
-            <button class="cat-ed-btn">Смотреть 29 поз.</button>
+            <button class="cat-ed-btn">Смотреть 14 поз.</button>
           </div>
         </div>
 
@@ -2737,12 +2737,50 @@ init();
 <script id="hb-live-counts">
 (function(){
   var FALLBACK_TOTAL = 67;
+  var TITLE_TO_CAT = {
+    "классика": "основное меню",
+    "авторское": "авторское меню",
+    "десерты и еда": "кондитерка и съестное",
+    "чаи": "чаи"
+  };
   function setTotal(n){
     if (typeof n !== "number" || n <= 0) return;
     var st = document.getElementById("statTotalCount");
     if (st) st.textContent = String(n);
     document.querySelectorAll("[data-hb-count]").forEach(function(el){
       el.textContent = String(n);
+    });
+  }
+  function applyCategories(arr){
+    var byGuid = Object.create(null);
+    var byName = Object.create(null);
+    arr.forEach(function(c){
+      if (!c || !Array.isArray(c.items)) return;
+      var cnt = c.items.length;
+      var gid = String(c.guid || c.id || "").trim().toLowerCase();
+      var nm = String(c.name || "").trim().toLowerCase();
+      if (gid) byGuid[gid] = cnt;
+      if (nm) byName[nm] = cnt;
+    });
+    document.querySelectorAll(".cat-editorial").forEach(function(card){
+      var btn = card.querySelector(".cat-ed-btn");
+      if (!btn) return;
+      var oc = card.getAttribute("onclick") || "";
+      var m = oc.match(/jumpToCat\(['"]([^'"]+)['"]\)/);
+      var cnt = undefined;
+      if (m) {
+        var gid = m[1].trim().toLowerCase();
+        if (gid in byGuid) cnt = byGuid[gid];
+      }
+      if (cnt === undefined) {
+        var h3 = card.querySelector("h3");
+        var t = h3 ? h3.textContent.trim().toLowerCase() : "";
+        var mapped = TITLE_TO_CAT[t] || t;
+        if (mapped in byName) cnt = byName[mapped];
+      }
+      if (typeof cnt === "number") {
+        btn.textContent = "Смотреть " + cnt + " поз.";
+      }
     });
   }
   setTotal(FALLBACK_TOTAL);
@@ -2756,6 +2794,7 @@ init();
         return acc + ((c && Array.isArray(c.items)) ? c.items.length : 0);
       }, 0);
       if (sum > 0) setTotal(sum);
+      if (arr.length) applyCategories(arr);
     })
     .catch(function(){});
 })();
