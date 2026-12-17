@@ -1171,7 +1171,7 @@ footer, .footer {
           <img id="upImg" src="" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;">
           <div style="min-width:0;">
             <div style="font-size:10px;font-weight:800;color:var(--caramel-dark);text-transform:uppercase;">Включить комбо −10%</div>
-            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="upName">Булочка синобон • 90 ₽</div>
+            <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="upName">Добавьте позицию для комбо</div>
           </div>
         </div>
         <button class="p-buy-btn" onclick="addUpsell()">+ Добавить</button>
@@ -2076,13 +2076,40 @@ function renderCart() {
   `).join("");
 
   const up = document.getElementById("mcUpsell");
-  if (!c.combo) {
-    up.style.display = "flex";
-    const target = c.hasD ? findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404") : findItem("950a833b-abb9-42bb-b8e4-14c40ef3ff82");
-    window._upItem = target;
-    document.getElementById("upImg").src = target.img;
-    document.getElementById("upName").textContent = `${target.name} • ${target.vars[0].p} ₽`;
-  } else {
+  if (up && !c.combo) {
+    const pickFallback = (wantDessert) => {
+      const prefGuid = wantDessert
+        ? "ae10ef4a-4841-4618-a0ca-b3eff5c298d6"
+        : "8f6dfb4f-b910-499c-a1d9-563e8b0810cd";
+      const pools = [];
+      const prefCat = MENU.find(cat => cat && cat.guid === prefGuid);
+      if (prefCat && Array.isArray(prefCat.items)) pools.push(prefCat.items);
+      MENU.forEach(cat => {
+        if (!cat || /проче/i.test(cat.name || "")) return;
+        if (Array.isArray(cat.items)) pools.push(cat.items);
+      });
+      for (const arr of pools) {
+        const hit = arr.find(it => it && Array.isArray(it.vars) && it.vars.length > 0 && (wantDessert ? !it.isDrink : !!it.isDrink));
+        if (hit) return hit;
+      }
+      return null;
+    };
+    const target = c.hasD
+      ? (findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404") || pickFallback(true))
+      : (findItem("950a833b-abb9-42bb-b8e4-14c40ef3ff82") || pickFallback(false));
+    if (target && Array.isArray(target.vars) && target.vars.length > 0) {
+      up.style.display = "flex";
+      window._upItem = target;
+      const upImgEl = document.getElementById("upImg");
+      const upNameEl = document.getElementById("upName");
+      if (upImgEl) upImgEl.src = target.img || "";
+      if (upNameEl) upNameEl.textContent = `${target.name} • ${target.vars[0].p} ₽`;
+    } else {
+      window._upItem = null;
+      up.style.display = "none";
+    }
+  } else if (up) {
+    window._upItem = null;
     up.style.display = "none";
   }
 
@@ -2598,10 +2625,12 @@ init();
   function isShopOpenMsk() {
     const now = new Date();
     const msk = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 60000);
-    const h = msk.getHours();
+    const mins = msk.getHours() * 60 + msk.getMinutes();
     const day = msk.getDay(); // 0=Вс, 6=Сб
-    const closeH = (day === 0 || day === 6) ? 23 : 22;
-    return { open: h >= 8 && h < closeH, closeH };
+    const wknd = day === 0 || day === 6;
+    const openMin = wknd ? 9 * 60 : 7 * 60 + 40;
+    const closeMin = wknd ? 23 * 60 : 22 * 60;
+    return { open: mins >= openMin && mins < closeMin, openTxt: wknd ? '09:00' : '07:40', closeH: wknd ? 23 : 22 };
   }
 
   function deepFreeze(obj) {
@@ -2649,7 +2678,7 @@ init();
 
       const st = isShopOpenMsk();
       if (!st.open) {
-        showNotice('Кофейня сейчас закрыта. Предзаказы принимаются с 08:00 до ' + st.closeH + ':00.');
+        showNotice('Кофейня сейчас закрыта. Предзаказы принимаются с ' + (st.openTxt || '07:40') + ' до ' + st.closeH + ':00.');
         return;
       }
 
