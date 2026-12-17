@@ -1885,11 +1885,18 @@ function openItem(guid) {
   const _pm = String(it.img || "").match(/img\/(christmas_latte|mandarin_chocolate|cocoa_cranberry|mulled_wine_winter)_/);
   const _ph = img.parentElement;
   if (_pm) {
-    img.src = `img/${_pm[1]}_full.jpg`;
+    const _fullSrc = `img/${_pm[1]}_full.jpg`;
     if (_ph) _ph.classList.add("is-poster");
+    if (img.getAttribute("src") !== _fullSrc) {
+      img.src = it.img;
+      const _pre = new Image();
+      const _targetGuid = it.guid;
+      _pre.onload = () => { if (S.cur && S.cur.guid === _targetGuid) img.src = _fullSrc; };
+      _pre.src = _fullSrc;
+    }
   } else {
-    img.src = it.img;
     if (_ph) _ph.classList.remove("is-poster");
+    if (img.getAttribute("src") !== it.img) img.src = it.img;
   }
   img.onerror = () => imgFallback(img, it.name);
 
@@ -2650,7 +2657,7 @@ init();
     for (const row of S.cart) {
       const qty = Math.floor(Number(row && row.qty));
       if (!row || !Number.isFinite(qty) || qty < 1) continue;
-      const realItem = row.guid ? byGuid.get(row.guid) : null;
+      const _gid = row.itemGuid || row.guid; const realItem = _gid ? byGuid.get(_gid) : null;
       if (realItem) {
         const realVar = (realItem.vars || []).find(v => v.lbl === row.vol) || realItem.vars[0];
         if (!realVar) continue;
@@ -2863,6 +2870,15 @@ init();
     })
     .catch(function(){});
 })();
+</script>
+<script id="hb-poster-preload">
+window.addEventListener("load", function(){
+  setTimeout(function(){
+    ["christmas_latte","mandarin_chocolate","cocoa_cranberry","mulled_wine_winter"].forEach(function(s){
+      var im = new Image(); im.src = "img/" + s + "_full.jpg";
+    });
+  }, 1500);
+});
 </script>
 </body>
 </html>
