@@ -942,7 +942,7 @@ footer, .footer {
         <h3>Уютная точка в сердце Унечи</h3>
         <p>Мы варим эспрессо строго по техкарте при 9 барах, держим свежее альтернативное молоко и собираем домашние десерты на витрину каждый день. Заглядывайте на ул. Луначарского, 1а — или оформляйте предзаказ заранее.</p>
         <div class="fs-stats">
-          <div class="fs-stat"><strong id="statTotalCount">90</strong><span>позиций в меню</span></div>
+          <div class="fs-stat"><strong id="statTotalCount">67</strong><span>позиций в меню</span></div>
           <div class="fs-stat"><strong>10-й</strong><span>кофе в подарок</span></div>
           <div class="fs-stat"><strong>10 мин</strong><span>среднее время</span></div>
         </div>
@@ -1227,7 +1227,7 @@ footer, .footer {
         • Точный GUID точки: <code>e98b1863-786a-4ca7-9f2a-05c7ba25c2b5</code><br>
         • Учёт флага <code>canApplyDiscount</code> по каждой позиции и объёму.<br>
         • Режимы <code>TOGO</code> и <code>IN</code> передают разные <code>recipeTypeGuid</code> в кассу.<br>
-        • Все 90 позиций со своими индивидуальными фото (работает без VPN).
+        • Все 67 позиций со своими индивидуальными фото (работает без VPN).
       </div>
       <button class="btn-dark" onclick="closeModal('modOwner')">Закрыть</button>
     </div>
@@ -2743,6 +2743,44 @@ init();
     document.addEventListener("DOMContentLoaded", function(){ applyAsyncImgs(); syncCount(); });
   } else { applyAsyncImgs(); syncCount(); }
   window.addEventListener("load", function(){ setTimeout(applyAsyncImgs, 800); });
+})();
+</script>
+<script id="hb-live-counts">
+(function(){
+  var FALLBACK_TOTAL = 67;
+  var FALLBACK_CATS = [13, 16, 3, 9, 14, 8, 4];
+  function applyCounts(total, catsList){
+    if (typeof total === "number" && total > 0) {
+      var st = document.getElementById("statTotalCount");
+      if (st) st.textContent = String(total);
+      document.querySelectorAll("[data-hb-count]").forEach(function(el){
+        el.textContent = String(total);
+      });
+    }
+    if (Array.isArray(catsList) && catsList.length) {
+      var btns = document.querySelectorAll(".cat-ed-btn");
+      btns.forEach(function(btn, idx){
+        if (idx < catsList.length) {
+          var n = catsList[idx];
+          if (/Смотреть\s+\d+\s+поз\./i.test(btn.textContent)) {
+            btn.textContent = "Смотреть " + n + " поз.";
+          }
+        }
+      });
+    }
+  }
+  applyCounts(FALLBACK_TOTAL, FALLBACK_CATS);
+  var bucket = Math.floor(Date.now() / 60000);
+  fetch("./menu.json?v=" + bucket, { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){
+      if (!data) return;
+      var arr = Array.isArray(data) ? data : (data.categories || data.rows || []);
+      var perCat = arr.map(function(c){ return (c && Array.isArray(c.items)) ? c.items.length : 0; });
+      var sum = perCat.reduce(function(a, b){ return a + b; }, 0);
+      if (sum > 0) applyCounts(sum, perCat);
+    })
+    .catch(function(){});
 })();
 </script>
 </body>
