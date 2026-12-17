@@ -2813,86 +2813,92 @@ init();
 })();
 </script>
 <style id="hb-winter-posters-css">
-#hbPosterBlock {
-  margin: 14px 0 16px;
-  padding: 10px;
-  background: #f5ece0;
-  border: 1px solid rgba(110, 74, 46, 0.18);
-  border-radius: 16px;
+.hb-modal-poster-wrap {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  background: #ede3d6 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
-#hbPosterBlock .hb-poster-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #4b3120;
+.hb-modal-poster-img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 64vh !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #ede3d6 !important;
+  cursor: zoom-in !important;
+  display: block !important;
 }
-#hbPosterBlock .hb-poster-head span:last-child {
+#hbPosterHint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  background: rgba(28, 19, 14, 0.78);
+  color: #fff;
   font-size: 11px;
-  font-weight: 600;
-  color: #9b6b3e;
-}
-#hbPosterBlock img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 12px;
-  object-fit: contain;
-  background: #ede3d6;
-  cursor: zoom-in;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  pointer-events: none;
 }
 #hbPosterLightbox {
   position: fixed;
   inset: 0;
   z-index: 999999;
-  background: rgba(16, 11, 8, 0.94);
+  background: rgba(16, 11, 8, 0.96);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 12px;
 }
 #hbPosterLightbox.open {
   display: flex;
 }
 #hbPosterLightbox img {
   max-width: 100%;
-  max-height: 92vh;
+  max-height: 94vh;
   width: auto;
   height: auto;
-  border-radius: 12px;
-  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.55);
 }
 #hbPosterLightbox .hb-lb-close {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   width: 42px;
   height: 42px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22);
   color: #fff;
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
   cursor: pointer;
 }
 </style>
 <script id="hb-winter-posters">
 (function() {
-  var POSTERS = {
-    "рождественский латте": "img/christmas_latte_full.jpg",
-    "мандарин в шоколаде": "img/mandarin_chocolate_full.jpg",
-    "клюква в шоколаде": "img/cocoa_cranberry_full.jpg",
-    "зимний вечер": "img/mulled_wine_winter_full.jpg"
-  };
+  var SLUGS = [
+    "christmas_latte",
+    "mandarin_chocolate",
+    "cocoa_cranberry",
+    "mulled_wine_winter"
+  ];
+  var MODAL_IMG_ID = "";
 
-  function findPoster(text) {
-    if (!text) return null;
-    var low = String(text).toLowerCase();
-    for (var k in POSTERS) {
-      if (low.indexOf(k) !== -1) return POSTERS[k];
+  function slugFromSrc(src) {
+    if (!src) return null;
+    for (var i = 0; i < SLUGS.length; i++) {
+      if (src.indexOf(SLUGS[i] + "_card") !== -1 || src.indexOf(SLUGS[i] + "_full") !== -1) {
+        return SLUGS[i];
+      }
     }
     return null;
   }
@@ -2915,90 +2921,109 @@ init();
     return lb;
   }
 
-  function getModalHost() {
-    var nodes = document.querySelectorAll('[class*="sheet"], [class*="modal"], [id*="modal" i], [id*="sheet" i], [class*="drawer"], [class*="dialog"]');
-    var best = null;
-    var bestLen = Infinity;
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      var txt = (el.textContent || "").toLowerCase();
-      if (txt.indexOf("объём") === -1 && txt.indexOf("участвует в комбо") === -1 && txt.indexOf("крепость") === -1) continue;
-      if (!el.querySelector("h1, h2, h3, [id*='title' i], [id*='name' i]")) continue;
-      if (txt.length < bestLen) {
-        best = el;
-        bestLen = txt.length;
+  function isInsideFixedModal(el) {
+    var cur = el;
+    while (cur && cur !== document.body) {
+      var st = window.getComputedStyle(cur);
+      if (st.position === "fixed") return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
+  function findModalImgs() {
+    if (MODAL_IMG_ID) {
+      var exact = document.getElementById(MODAL_IMG_ID);
+      if (exact) return [exact];
+    }
+    var out = [];
+    var imgs = document.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (im.closest("#hbPosterLightbox")) continue;
+      if (im.closest(".products-grid, .cat-showcase-scroll, [class*='prod-card'], [class*='product-card']")) continue;
+      if (isInsideFixedModal(im)) out.push(im);
+    }
+    return out;
+  }
+
+  function bindZoom(im) {
+    if (im.dataset.hbZoomBound === "1") return;
+    im.dataset.hbZoomBound = "1";
+    im.addEventListener("click", function(e) {
+      if (!im.classList.contains("hb-modal-poster-img")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var lb = ensureLightbox();
+      lb.querySelector("img").src = im.getAttribute("src");
+      lb.classList.add("open");
+    });
+  }
+
+  function applyToModalImg(im) {
+    var rawSrc = im.getAttribute("src") || "";
+    var slug = slugFromSrc(rawSrc);
+    var wrap = im.parentElement;
+    if (slug) {
+      var fullSrc = "img/" + slug + "_full.jpg";
+      if (rawSrc !== fullSrc) {
+        im.setAttribute("src", fullSrc);
+      }
+      im.classList.add("hb-modal-poster-img");
+      if (wrap) {
+        wrap.classList.add("hb-modal-poster-wrap");
+        if (window.getComputedStyle(wrap).position === "static") {
+          wrap.style.position = "relative";
+        }
+        var hint = wrap.querySelector("#hbPosterHint");
+        if (!hint) {
+          hint = document.createElement("div");
+          hint.id = "hbPosterHint";
+          hint.textContent = "Нажмите, чтобы увеличить рецепт";
+          wrap.appendChild(hint);
+        }
+        hint.style.display = "block";
+      }
+      bindZoom(im);
+    } else {
+      im.classList.remove("hb-modal-poster-img");
+      if (wrap) {
+        wrap.classList.remove("hb-modal-poster-wrap");
+        var h = wrap.querySelector("#hbPosterHint");
+        if (h) h.style.display = "none";
       }
     }
-    if (!best) return null;
-    var desc = best.querySelector('[id*="desc" i], [class*="desc" i], p');
-    return { box: best, desc: desc };
   }
 
-  function findActivePoster(box) {
-    var titleEl = box.querySelector("h1, h2, h3, [id*='title' i], [id*='name' i], [class*='title' i], [class*='name' i]");
-    if (titleEl) {
-      var byTitle = findPoster(titleEl.textContent);
-      if (byTitle) return byTitle;
+  var busy = false;
+  function scan() {
+    if (busy) return;
+    busy = true;
+    try {
+      var oldBlock = document.getElementById("hbPosterBlock");
+      if (oldBlock) oldBlock.remove();
+      var list = findModalImgs();
+      for (var i = 0; i < list.length; i++) applyToModalImg(list[i]);
+    } finally {
+      busy = false;
     }
-    var im = box.querySelector("img:not(#hbPosterImg)");
-    if (im) {
-      var src = im.getAttribute("src") || "";
-      if (src.indexOf("christmas_latte_card") !== -1) return POSTERS["рождественский латте"];
-      if (src.indexOf("mandarin_chocolate_card") !== -1) return POSTERS["мандарин в шоколаде"];
-      if (src.indexOf("cocoa_cranberry_card") !== -1) return POSTERS["клюква в шоколаде"];
-      if (src.indexOf("mulled_wine_winter_card") !== -1) return POSTERS["зимний вечер"];
-    }
-    return null;
   }
 
-  function syncPoster() {
-    var host = getModalHost();
-    if (!host || !host.box) return;
-    var posterUrl = findActivePoster(host.box);
-    var block = document.getElementById("hbPosterBlock");
-    if (!posterUrl) {
-      if (block) block.style.display = "none";
-      return;
-    }
-    if (!block) {
-      block = document.createElement("div");
-      block.id = "hbPosterBlock";
-      block.innerHTML =
-        '<div class="hb-poster-head">' +
-          '<span>Постер и рецепт от бариста</span>' +
-          '<span>Нажмите, чтобы увеличить</span>' +
-        '</div>' +
-        '<img id="hbPosterImg" alt="Постер и рецепт напитка" loading="lazy">';
-      block.querySelector("img").addEventListener("click", function(e) {
-        e.stopPropagation();
-        var lb = ensureLightbox();
-        lb.querySelector("img").src = this.src;
-        lb.classList.add("open");
-      });
-      if (host.desc && host.desc.parentElement) {
-        host.desc.parentElement.insertBefore(block, host.desc.nextSibling);
-      } else {
-        host.box.appendChild(block);
-      }
-    }
-    var pImg = block.querySelector("#hbPosterImg");
-    if (pImg && pImg.getAttribute("src") !== posterUrl) {
-      pImg.setAttribute("src", posterUrl);
-    }
-    block.style.display = "block";
+  var mo = new MutationObserver(function() { scan(); });
+  function start() {
+    scan();
+    mo.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["src", "class", "style"]
+    });
   }
-
-  document.addEventListener("click", function() {
-    setTimeout(syncPoster, 50);
-    setTimeout(syncPoster, 220);
-  }, true);
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function() {
-      setTimeout(syncPoster, 300);
-    });
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    setTimeout(syncPoster, 300);
+    start();
   }
 })();
 </script>
