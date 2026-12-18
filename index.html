@@ -2610,9 +2610,8 @@ function renderOrders() {
           <div style="height:5px;border-radius:99px;background:${o.step>=3?'#34D35C':'rgba(255,255,255,0.2)'}"></div>
         </div>
         <div style="font-size:12px;color:rgba(255,255,255,0.75);">${o.items.map(i => `${i.qty}× ${escHtml(i.name)}`).join(", ")} • <strong>${o.total} ₽</strong></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-          <button class="btn-glass" style="padding:10px;font-size:12px;" onclick="nextOrdStep()">Статус</button>
-          <button class="btn-caramel" style="padding:10px;font-size:12px;" onclick="finishOrd()">Забрал кофе</button>
+        <div style="margin-top:12px;">
+          <button class="btn-caramel" style="width:100%;padding:10px;font-size:12px;" onclick="finishOrd()">Забрал кофе</button>
         </div>
       </div>`;
   } else { b.classList.remove("show"); m.innerHTML = ""; }
@@ -2629,12 +2628,6 @@ function renderOrders() {
     </div>`).join("") : `<div class="card-paper" style="margin-top:0;color:var(--muted);font-size:13px;">Здесь появятся прошлые заказы для повтора в 1 тап.</div>`;
 }
 
-function nextOrdStep() {
-  if (!S.activeOrd) return;
-  S.activeOrd.step = S.activeOrd.step >= 3 ? 1 : S.activeOrd.step + 1;
-  lsSet("hb3_act", S.activeOrd);
-  renderOrders();
-}
 function finishOrd() {
   S.activeOrd = null;
   try { localStorage.removeItem("hb3_act"); } catch (e) {}
