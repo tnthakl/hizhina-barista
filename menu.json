@@ -1353,6 +1353,60 @@
             "toG": "c3f8b963-d896-43bb-9bd0-694b715a0265"
           }
         ]
+      },
+      {
+        "guid": "5183ec54-2708-4f5f-989c-a54658415ebf",
+        "name": "Сникерс",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 158,
+            "disc": false,
+            "inG": "5183ec54-2708-4f5f-989c-a54658415ebf",
+            "toG": "5183ec54-2708-4f5f-989c-a54658415ebf"
+          }
+        ]
+      },
+      {
+        "guid": "44b60ad0-4030-4b82-b43d-c1a61cbaae0a",
+        "name": "Панье",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 170,
+            "disc": false,
+            "inG": "44b60ad0-4030-4b82-b43d-c1a61cbaae0a",
+            "toG": "44b60ad0-4030-4b82-b43d-c1a61cbaae0a"
+          }
+        ]
+      },
+      {
+        "guid": "939c7655-bed9-4b7f-be0f-8f4785e95e10",
+        "name": "Орио",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 170,
+            "disc": false,
+            "inG": "939c7655-bed9-4b7f-be0f-8f4785e95e10",
+            "toG": "939c7655-bed9-4b7f-be0f-8f4785e95e10"
+          }
+        ]
       }
     ]
   },
