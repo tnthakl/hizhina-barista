@@ -781,7 +781,7 @@ footer, .footer {
 <!-- ==================== TOP HEADER ==================== -->
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand" onclick="onBrandTap()">
+    <div class="brand">
       <div class="brand-emblem">
         <img src="logo.webp" alt="Хижина Бариста" onerror="this.remove()">
         <svg width="38" height="38" viewBox="0 0 100 100" fill="none" aria-hidden="true">
@@ -1037,19 +1037,14 @@ footer, .footer {
 
     <div class="card-paper">
       <strong style="font-size:15px;">Анкета карты гостя</strong>
-      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Не нужно качать Wallet на Android — укажите номер телефона — назовите код дня на кассе, чтобы копить чашки и получить 10-й напиток в подарок.</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Не нужно качать Wallet на Android — укажите номер телефона и назовите код дня на кассе, чтобы копить чашки и получить 10-й напиток в подарок.</p>
       <input type="text" class="input-box" id="cardNameInp" placeholder="Ваше имя">
       <input type="tel" class="input-box" id="cardPhoneInp" placeholder="+7 (9XX) XXX-XX-XX" oninput="formatPhoneInput(this)">
       <input type="text" class="input-box" id="cardBdayInp" placeholder="Дата рождения (ДД.ММ.ГГГГ — для подарка)" inputmode="numeric" maxlength="10" oninput="formatDateInput(this)">
       <button class="btn-dark" onclick="saveCardProfile()">Сохранить данные карты</button>
     </div>
 
-    <div class="card-paper">
-      <strong style="font-size:15px;">Пригласи друга на кофе</strong>
-      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Поделись ссылкой — после его первого заказа вам обоим начислятся приветственные бонусы.</p>
-      <button class="btn-outline" onclick="shareRef()">Отправить приглашение</button>
-    </div>
-  </div>
+</div>
 </div>
 
 <!-- ==================== VIEW 4: ЗАКАЗЫ И КОНТАКТЫ ==================== -->
@@ -1216,39 +1211,14 @@ footer, .footer {
         <button onclick="closeModal('modReview')" style="background:var(--cream-deep);border:none;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;color:var(--ink);">✕</button>
       </div>
       <p style="font-size:13px;color:var(--muted);margin-top:4px;">Честная обратная связь помогает держать вкус в «Хижине Бариста» на высоте.</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
-        <button class="btn-caramel" style="background:var(--green);" onclick="revGood()">Всё отлично ★</button>
-        <button class="btn-outline" style="margin-top:0;" onclick="document.getElementById('revBadForm').style.display='block'">Есть замечание</button>
+      <div style="margin-top:16px;">
+        <button class="btn-caramel" style="width:100%;background:var(--green);" onclick="revGood()">Всё отлично ★</button>
       </div>
-      <div id="revBadForm" style="display:none;margin-top:12px;">
-        <textarea class="input-box" id="revBadTxt" rows="3" placeholder="Расскажите, что пошло не так — сообщение уйдёт напрямую владельцу кофейни"></textarea>
-        <button class="btn-dark" onclick="revSendBad()">Отправить лично владельцу</button>
-      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">Если что-то пошло не так — скажите бариста на стойке, мы сразу поможем.</p>
     </div>
   </div>
 </div>
 
-<!-- ==================== MODAL: HIDDEN OWNER PANEL (5 TAPS) ==================== -->
-<div class="modal-bg" id="modOwner" onclick="closeBg(event,'modOwner')">
-  <div class="sheet" style="padding-top:16px;">
-    <div class="sheet-pad">
-      <span style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--caramel-dark);letter-spacing:1px;">Закрытый режим владельца</span>
-      <h3 class="serif" style="font-size:28px;margin-top:2px;">Пульт «Хижины Бариста»</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
-        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">База</span><strong style="display:block;font-size:15px;color:var(--green);margin-top:2px;" id="ownItemsCount">Загрузка...</strong></div>
-        <div class="card-paper" style="margin-top:0;padding:12px;"><span style="font-size:11px;color:var(--muted);">Перехвачено жалоб</span><strong style="display:block;font-size:15px;color:var(--caramel-dark);margin-top:2px;" id="ownTickets">0</strong></div>
-      </div>
-      <div class="card-paper" style="font-size:12px;color:var(--muted);line-height:1.5;">
-        <strong style="color:var(--ink);display:block;margin-bottom:4px;">Готово к подключению живого API:</strong>
-        • Точный GUID точки: <code>e98b1863-786a-4ca7-9f2a-05c7ba25c2b5</code><br>
-        • Учёт флага <code>canApplyDiscount</code> по каждой позиции и объёму.<br>
-        • Режимы <code>TOGO</code> и <code>IN</code> передают разные <code>recipeTypeGuid</code> в кассу.<br>
-        • Все 67 позиций со своими индивидуальными фото (работает без VPN).
-      </div>
-      <button class="btn-dark" onclick="closeModal('modOwner')">Закрыть</button>
-    </div>
-  </div>
-</div>
 
 <script>
 // ==================== 90 ИНДИВИДУАЛЬНЫХ ФОТО (БЕЗ ВНЕШНИХ ССЫЛОК И БЕЗ VPN) ====================
@@ -1383,7 +1353,6 @@ function lsSetStr(key, val) {
 const CONFIG = {
   shopGuid: "e98b1863-786a-4ca7-9f2a-05c7ba25c2b5",
   yandexReviewUrl: "https://yandex.ru/maps/?text=Унеча%20Луначарского%201а%20Хижина%20Бариста",
-  schedule: { weekday: [8, 22], weekend: [9, 23] },
   validPromos: ["ПАША"]
 };
 
@@ -1526,14 +1495,12 @@ let S = {
   guestName: lsGetStr("hb3_name", ""),
   guestBday: lsGetStr("hb3_bday", ""),
   stamps: 0,
-  tickets: Number(lsGetStr("hb3_tickets", "0")) || 0,
   promo: "",
   pickTime: "Через 10 мин",
   guideTemp: "ANY",
   cur: null, curV: 0, curM: 0, curA: [], curP: []
 };
 
-let brandTaps = 0;
 const tg = window.Telegram && window.Telegram.WebApp;
 
 function totalMenuCount() {
@@ -1624,7 +1591,6 @@ function init() {
 
   const cnt = totalMenuCount();
   document.getElementById("statTotalCount").textContent = String(cnt);
-  document.getElementById("ownItemsCount").textContent = `${cnt} позиций • OK`;
 
   updateClock();
   setInterval(updateClock, 60000);
@@ -1725,16 +1691,6 @@ function setMode(m) {
   toast(m === "TOGO" ? "Режим: с собой" : "Режим: в зале");
 }
 
-function onBrandTap() {
-  brandTaps++;
-  clearTimeout(window._bt);
-  window._bt = setTimeout(() => { brandTaps = 0; }, 1800);
-  if (brandTaps >= 5) {
-    brandTaps = 0;
-    document.getElementById("ownTickets").textContent = String(S.tickets);
-    openModal("modOwner");
-  }
-}
 
 function jumpToCat(catGuid) {
   S.cat = catGuid;
@@ -2151,9 +2107,18 @@ function addUpsell() {
   renderCart(); renderMenu(); toast("Комбо −10% включено!");
 }
 function buildComboNow() {
-  const d = findItem("f018e7cb-ab52-4e18-a0cb-2a5580dfb074"), f = (findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404") || ((MENU.find(c => c && c.guid === "ae10ef4a-4841-4618-a0ca-b3eff5c298d6") || {}).items || []).find(x => x && !x.isDrink && Array.isArray(x.vars) && x.vars.length > 0) || null);
-  pushCart(d, d.vars[0], MILKS[0], [], []); pushCart(f, f.vars[0], MILKS[0], [], []);
-  renderMenu(); openCart(); toast("Комбо «Капучино + Синобон» собрано");
+  const d = findItem("f018e7cb-ab52-4e18-a0cb-2a5580dfb074");
+  const dCat = MENU.find(c => c && c.guid === "ae10ef4a-4841-4618-a0ca-b3eff5c298d6");
+  const f = findItem("9d55b18d-71cc-44c6-bb39-de46cecdb404") || (dCat && Array.isArray(dCat.items) ? dCat.items.find(x => x && !x.isDrink && Array.isArray(x.vars) && x.vars.length > 0) : null);
+  if (!d || !f || !Array.isArray(d.vars) || !d.vars.length || !Array.isArray(f.vars) || !f.vars.length) {
+    toast("Комбо временно недоступно");
+    return;
+  }
+  pushCart(d, d.vars[0], MILKS[0], [], []);
+  pushCart(f, f.vars[0], MILKS[0], [], []);
+  renderMenu();
+  openCart();
+  toast(`Комбо «${d.name} + ${f.name}» собрано`);
 }
 const PROMO_USED_KEY = "hb3_used_promos_v1";
 
@@ -2581,16 +2546,6 @@ function saveCardProfile() {
 
 
 
-function shareRef() {
-  const url = window.location.href.split("?")[0] + "?ref=" + (normalizePhoneDigits(S.phone).slice(-4) || "HB");
-  if (navigator.share) {
-    navigator.share({ title: "Хижина Бариста", text: "Заходи на кофе на Луначарского, 1а — нам обоим придут бонусы!", url }).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(url).then(() => toast("Ссылка скопирована")).catch(() => toast("Скопируйте ссылку из адресной строки"));
-  } else {
-    toast("Ссылка готова: " + url);
-  }
-}
 
 // ==================== ORDERS & REVIEW ====================
 function renderOrders() {
@@ -2645,21 +2600,11 @@ function reOrder(i) {
 }
 
 function openReview() {
-  document.getElementById("revBadForm").style.display = "none";
   openModal("modReview");
 }
 function revGood() {
   window.open(CONFIG.yandexReviewUrl, "_blank", "noopener");
   closeModal("modReview");
-}
-function revSendBad() {
-  const t = document.getElementById("revBadTxt").value.trim();
-  if (!t) { toast("Напишите пару слов"); return; }
-  S.tickets++;
-  lsSetStr("hb3_tickets", S.tickets);
-  document.getElementById("revBadTxt").value = "";
-  closeModal("modReview");
-  toast("Сообщение ушло напрямую владельцу");
 }
 
 init();
@@ -2918,8 +2863,6 @@ init();
       if (typeof MENU !== 'undefined') {
         deepFreeze(MENU);
         const total = MENU.reduce((acc, c) => acc + ((c.items && c.items.length) || 0), 0);
-        const cntEl = document.getElementById('ownItemsCount');
-        if (cntEl) cntEl.textContent = total + ' позиций • каталог';
       }
       if (typeof CONFIG !== 'undefined') deepFreeze(CONFIG);
     } catch (e) {}
@@ -2968,10 +2911,8 @@ init();
       if (!valid.length) return;
       MENU = valid;
       const total = MENU.reduce((acc, c) => acc + c.items.length, 0);
-      const cntEl = document.getElementById('ownItemsCount');
-      if (cntEl) cntEl.textContent = total + ' позиций • YTimes OK';
-      if (typeof window.renderCats === 'function') window.renderCats();
-      if (typeof window.renderBest === 'function') window.renderBest();
+      if (typeof window.renderCatTabs === 'function') window.renderCatTabs();
+      if (typeof window.renderHeroBest === 'function') window.renderHeroBest();
       if (typeof window.renderMenu === 'function') window.renderMenu();
     })
     .catch(() => {});
