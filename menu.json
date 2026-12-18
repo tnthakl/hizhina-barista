@@ -1355,24 +1355,6 @@
         ]
       },
       {
-        "guid": "5183ec54-2708-4f5f-989c-a54658415ebf",
-        "name": "Сникерс",
-        "img": "img/cappuccino.webp",
-        "tags": [],
-        "isDrink": false,
-        "desc": "",
-        "vars": [
-          {
-            "ml": 0,
-            "lbl": "1 шт",
-            "p": 158,
-            "disc": false,
-            "inG": "5183ec54-2708-4f5f-989c-a54658415ebf",
-            "toG": "5183ec54-2708-4f5f-989c-a54658415ebf"
-          }
-        ]
-      },
-      {
         "guid": "44b60ad0-4030-4b82-b43d-c1a61cbaae0a",
         "name": "Панье",
         "img": "img/cappuccino.webp",
@@ -1405,6 +1387,24 @@
             "disc": false,
             "inG": "939c7655-bed9-4b7f-be0f-8f4785e95e10",
             "toG": "939c7655-bed9-4b7f-be0f-8f4785e95e10"
+          }
+        ]
+      },
+      {
+        "guid": "fd1aab17-8aba-4880-95e7-d3c216ac2020",
+        "name": "Сникерс",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 158,
+            "disc": false,
+            "inG": "fd1aab17-8aba-4880-95e7-d3c216ac2020",
+            "toG": "fd1aab17-8aba-4880-95e7-d3c216ac2020"
           }
         ]
       }
@@ -1443,26 +1443,6 @@
           50,
           50,
           50
-        ]
-      },
-      {
-        "guid": "362e0149-7448-45a4-85d0-fdc195d2a272",
-        "name": "Шоколадка",
-        "img": "img/chocolate_mini.webp",
-        "tags": [
-          "SWEET"
-        ],
-        "isDrink": false,
-        "desc": "Мини-шоколадка к кофе.",
-        "vars": [
-          {
-            "ml": 0,
-            "lbl": "1 шт",
-            "p": 30,
-            "disc": false,
-            "inG": "362e0149-7448-45a4-85d0-fdc195d2a272",
-            "toG": "362e0149-7448-45a4-85d0-fdc195d2a272"
-          }
         ]
       },
       {
@@ -1579,6 +1559,26 @@
             "disc": false,
             "inG": "723ecae2-6daa-48c4-844c-ea9f484f329f",
             "toG": "723ecae2-6daa-48c4-844c-ea9f484f329f"
+          }
+        ]
+      },
+      {
+        "guid": "da79b75f-34ac-437b-ad23-372318633a9e",
+        "name": "Шоколадка",
+        "img": "img/chocolate_mini.webp",
+        "tags": [
+          "SWEET"
+        ],
+        "isDrink": false,
+        "desc": "Мини-шоколадка к кофе.",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 30,
+            "disc": false,
+            "inG": "da79b75f-34ac-437b-ad23-372318633a9e",
+            "toG": "da79b75f-34ac-437b-ad23-372318633a9e"
           }
         ]
       }
