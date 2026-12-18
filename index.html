@@ -698,6 +698,7 @@
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(229, 180, 104, 0.4);
   }
+  body.modal-open .toast { top: max(12px, env(safe-area-inset-top, 0px)); }
   .hb-sec-toast {
     position: fixed;
     left: 50%;
@@ -899,7 +900,7 @@ footer, .footer {
           <div class="perk-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           </div>
-          <div><strong id="perkCardTitle">Карта •••• 4821</strong><span id="perkCardSub">7 из 9 чашек до подарка</span></div>
+          <div><strong id="perkCardTitle">Карта гостя</strong><span id="perkCardSub">10-й кофе бесплатно</span></div>
         </div>
 
         <div class="perk-card" onclick="buildComboNow()">
@@ -1163,7 +1164,7 @@ footer, .footer {
 
       <div id="mcUpsell" style="display:none;margin-top:12px;background:var(--white);border:1.5px dashed var(--caramel);border-radius:16px;padding:10px 12px;align-items:center;justify-content:space-between;gap:10px;">
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <img id="upImg" src="" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;">
+          <img id="upImg" src="" alt="" onerror="imgFallback(this)" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;">
           <div style="min-width:0;">
             <div style="font-size:10px;font-weight:800;color:var(--caramel-dark);text-transform:uppercase;">Включить комбо −10%</div>
             <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="upName">Добавьте позицию для комбо</div>
@@ -1172,8 +1173,9 @@ footer, .footer {
         <button class="p-buy-btn" onclick="addUpsell()">+ Добавить</button>
       </div>
 
+      <div id="mcCheckoutWrap">
       <div style="display:flex;gap:8px;margin-top:12px;">
-        <input type="text" class="input-box" id="mcPromo" style="margin-top:0;" placeholder="Введите промокод">
+        <input type="text" class="input-box" id="mcPromo" style="margin-top:0;" placeholder="Введите промокод" onkeydown="if(event.key==='Enter'){event.preventDefault();usePromo();}">
         <button class="opt-chip" onclick="usePromo()">Применить</button>
       </div>
       <div id="mcPromoNote" style="display:none;margin-top:8px;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.35;"></div>
@@ -1198,6 +1200,7 @@ footer, .footer {
       <button class="btn-caramel" style="width:100%;margin-top:14px;" onclick="submitOrder()">Оформить предзаказ</button>
       <button class="btn-outline" onclick="showBaristaScreen()">Показать крупно бариста на кассе</button>
       <div id="baristaCardMount"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -1353,7 +1356,8 @@ function lsSetStr(key, val) {
 const CONFIG = {
   shopGuid: "e98b1863-786a-4ca7-9f2a-05c7ba25c2b5",
   yandexReviewUrl: "https://yandex.ru/maps/?text=Унеча%20Луначарского%201а%20Хижина%20Бариста",
-  validPromos: ["ПАША"]
+  validPromos: ["ПАША"],
+  apiBaseUrl: ""
 };
 
 const MILKS = [
@@ -1653,7 +1657,7 @@ function renderHeroBest() {
   ];
   document.getElementById("heroBestMount").innerHTML = ids.map(id => {
     const it = findItem(id);
-    if (!it) return "";
+    if (!it || !Array.isArray(it.vars) || !it.vars.length) return "";
     return `
       <div class="best-row" onclick="openItem('${it.guid}')">
         <img src="${it.img}" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
@@ -1687,7 +1691,9 @@ function setMode(m) {
   document.getElementById("mTogo").classList.toggle("active", m === "TOGO");
   document.getElementById("mIn").classList.toggle("active", m === "IN");
   document.getElementById("mcMode").textContent = m === "TOGO" ? "С собой" : "В зале";
+  syncCartWithMenu(false);
   renderMenu();
+  if (document.getElementById("modCart").classList.contains("open")) renderCart();
   toast(m === "TOGO" ? "Режим: с собой" : "Режим: в зале");
 }
 
@@ -1859,7 +1865,9 @@ function openItem(guid) {
 
   document.getElementById("miTitle").textContent = it.name;
   document.getElementById("miDesc").textContent = it.desc;
-  document.getElementById("miInOnlyBanner").classList.toggle("show", !!it.inOnly);
+  const _ib = document.getElementById("miInOnlyBanner");
+  _ib.classList.toggle("show", !!it.inOnly);
+  if (it.inOnly) _ib.textContent = (it.vars && it.vars[0] && it.vars[0].ml === 600) ? "Подаётся только в зале • стеклянный чайник 600 мл" : "Подаётся только в зале (недоступно с собой)";
   updateModalFav();
 
   const tBox = document.getElementById("miTaste");
@@ -1905,9 +1913,9 @@ function renderModalState() {
       const sel = S.curA.includes(i);
       return `<button class="opt-chip ${sel ? 'selected' : ''}" onclick="toggleModA(${i})">${escHtml(a.name)} (+${a.price} ₽)</button>`;
     }).join("");
-    document.getElementById("miPrefs").innerHTML = PREFS.map(p => {
+    document.getElementById("miPrefs").innerHTML = PREFS.map((p, i) => {
       const sel = S.curP.includes(p);
-      return `<button class="opt-chip ${sel ? 'selected' : ''}" onclick="toggleModP('${escHtml(p)}')">${escHtml(p)}</button>`;
+      return `<button class="opt-chip ${sel ? 'selected' : ''}" onclick="toggleModP(${i})">${escHtml(p)}</button>`;
     }).join("");
   }
 
@@ -1917,7 +1925,7 @@ function renderModalState() {
 }
 
 function toggleModA(i) { const k = S.curA.indexOf(i); if (k >= 0) S.curA.splice(k, 1); else S.curA.push(i); renderModalState(); }
-function toggleModP(p) { const k = S.curP.indexOf(p); if (k >= 0) S.curP.splice(k, 1); else S.curP.push(p); renderModalState(); }
+function toggleModP(i) { const p = PREFS[i]; if (!p) return; const k = S.curP.indexOf(p); if (k >= 0) S.curP.splice(k, 1); else S.curP.push(p); renderModalState(); }
 
 function confirmAddItem() {
   const it = S.cur, v = it.vars[S.curV];
@@ -1931,6 +1939,10 @@ function confirmAddItem() {
   toast(`Добавлено: ${it.name}`);
 }
 
+function buildCartSig(itemGuid, rGuid, mods) {
+  return `${itemGuid}_${rGuid}_${mods.join("|")}`;
+}
+
 function pushCart(it, v, m, a, p) {
   const mode = it.inOnly ? "IN" : S.mode;
   const rGuid = mode === "TOGO" ? v.toG : v.inG;
@@ -1941,16 +1953,106 @@ function pushCart(it, v, m, a, p) {
   if (m && m.id !== "std") mods.push(m.name + " молоко");
   a.forEach(x => mods.push(x.name));
   p.forEach(x => mods.push(x));
-  const sig = `${it.guid}_${rGuid}_${mods.join("|")}`;
+  const sig = buildCartSig(it.guid, rGuid, mods);
   const ex = S.cart.find(c => c.sig === sig);
-  if (ex) ex.qty++;
+  if (ex) ex.qty = Math.min(15, ex.qty + 1);
   else S.cart.push({
-    sig, itemGuid: it.guid, rGuid, name: it.name, img: it.img, vol: v.lbl,
-    baseP: v.p, modP: mP + aP, allowD, isDrink: !!it.isDrink, inOnly: !!it.inOnly,
+    sig, itemGuid: it.guid, rGuid, mode, ml: v.ml || 0,
+    name: it.name, img: it.img, vol: v.lbl,
+    baseP: v.p, modP: Math.max(0, mP + aP), allowD: !!allowD,
+    isDrink: !!it.isDrink, inOnly: !!it.inOnly,
+    milkId: (m && m.id) || "std",
+    milkGuid: (m && m.id !== "std" && m.guid) ? m.guid : null,
+    addonIds: a.map(x => x.id),
+    addonGuids: a.map(x => x.guid).filter(Boolean),
+    prefs: [...p],
     modTxt: mods.join(", "), qty: 1
   });
   saveCart();
 }
+
+function syncCartWithMenu(dropMissing) {
+  if (!Array.isArray(S.cart)) { S.cart = []; return { removed: 0, count: 0 }; }
+  const byGuid = new Map();
+  MENU.forEach(cat => (cat.items || []).forEach(it => { if (it && it.guid) byGuid.set(it.guid, it); }));
+  const merged = new Map();
+  let removed = 0;
+
+  for (const row of S.cart) {
+    const qty = Math.floor(Number(row && row.qty));
+    if (!row || !Number.isFinite(qty) || qty < 1) { removed++; continue; }
+    const gid = row.itemGuid || row.guid;
+    const it = gid ? byGuid.get(gid) : null;
+    if (!it || !Array.isArray(it.vars) || !it.vars.length) {
+      if (dropMissing) { removed++; continue; }
+      const safeRow = Object.assign({}, row, {
+        itemGuid: gid,
+        qty: Math.min(qty, 15),
+        baseP: Math.max(0, Number(row.baseP) || 0),
+        modP: Math.max(0, Number(row.modP) || 0)
+      });
+      const k = safeRow.sig || String(gid);
+      if (merged.has(k)) merged.get(k).qty = Math.min(15, merged.get(k).qty + safeRow.qty);
+      else merged.set(k, safeRow);
+      continue;
+    }
+    const v = it.vars.find(vr => vr.lbl === row.vol) || it.vars[0];
+    const mode = it.inOnly ? "IN" : S.mode;
+    const rGuid = mode === "TOGO" ? v.toG : v.inG;
+    const allowD = (mode === "TOGO" && v.toDisc !== undefined) ? v.toDisc : v.disc;
+
+    let modP = Math.max(0, Number(row.modP) || 0);
+    let modTxt = String(row.modTxt || "");
+    let milkId = row.milkId || null;
+    let milkGuid = row.milkGuid || null;
+    let addonIds = Array.isArray(row.addonIds) ? row.addonIds : null;
+    let addonGuids = Array.isArray(row.addonGuids) ? row.addonGuids : null;
+    let prefs = Array.isArray(row.prefs) ? row.prefs : null;
+
+    if (milkId !== null || addonIds !== null) {
+      const mObj = MILKS.find(x => x.id === (milkId || "std")) || MILKS[0];
+      const aObjs = (addonIds || []).map(id => ADDONS.find(x => x.id === id)).filter(Boolean);
+      const pArr = (prefs || []).filter(x => PREFS.includes(x));
+      modP = it.isDrink ? (milkPrice(mObj, v.ml) + aObjs.reduce((s, x) => s + x.price, 0)) : 0;
+      const mods = [];
+      if (it.isDrink) {
+        if (mObj.id !== "std") mods.push(mObj.name + " молоко");
+        aObjs.forEach(x => mods.push(x.name));
+        pArr.forEach(x => mods.push(x));
+      }
+      modTxt = mods.join(", ");
+      milkId = mObj.id;
+      milkGuid = (mObj.id !== "std" && mObj.guid) ? mObj.guid : null;
+      addonIds = aObjs.map(x => x.id);
+      addonGuids = aObjs.map(x => x.guid).filter(Boolean);
+      prefs = pArr;
+    }
+
+    const sig = buildCartSig(it.guid, rGuid, modTxt ? modTxt.split(", ") : []);
+    const clean = {
+      sig, itemGuid: it.guid, rGuid, mode, ml: v.ml || 0,
+      name: it.name, img: it.img, vol: v.lbl,
+      baseP: Math.max(0, Number(v.p) || 0),
+      modP: Math.max(0, modP),
+      allowD: !!allowD,
+      isDrink: !!it.isDrink,
+      inOnly: !!it.inOnly,
+      modTxt, qty: Math.min(qty, 15)
+    };
+    if (milkId !== null) clean.milkId = milkId;
+    if (milkGuid !== null) clean.milkGuid = milkGuid;
+    if (addonIds !== null) clean.addonIds = addonIds;
+    if (addonGuids !== null) clean.addonGuids = addonGuids;
+    if (prefs !== null) clean.prefs = prefs;
+
+    if (merged.has(sig)) merged.get(sig).qty = Math.min(15, merged.get(sig).qty + clean.qty);
+    else merged.set(sig, clean);
+  }
+  S.cart = Array.from(merged.values());
+  saveCart();
+  return { removed, count: S.cart.length };
+}
+window.syncCartWithMenu = syncCartWithMenu;
 
 function saveCart() {
   lsSet("hb3_cart", S.cart);
@@ -1972,7 +2074,7 @@ function calcCart() {
   else if (combo) { rate = 0.10; lbl = "Комбо (Напиток + Десерт) −10%"; }
   else if (pr) { rate = 0.10; lbl = `Промокод ${pUp} −10%`; }
   const disc = Math.round(discBase * rate);
-  return { sub, disc, total: sub - disc, lbl, hasD, hasF, combo };
+  return { sub, disc, total: sub - disc, lbl, hasD, hasF, combo, discBase };
 }
 
 function updateCartBars() {
@@ -1992,6 +2094,8 @@ function updateCartBars() {
 function openCart() {
   haptic("light");
   document.getElementById("baristaCardMount").innerHTML = "";
+  const _ph = document.getElementById("mcPhone");
+  if (_ph && !_ph.value && S.phone) _ph.value = formatPhonePretty(S.phone);
   if (S._promoMsg === "NEED_REG" && isGuestRegistered()) S._promoMsg = null;
   if (S.promo && !isPromoAllowed(S.promo)) {
     if (isPromoUsed(S.promo, S.phone)) S._promoMsg = "USED";
@@ -2009,19 +2113,21 @@ function renderCart() {
   const cBar = document.getElementById("comboBarBox");
   syncPromoNote();
 
+  const _cw = document.getElementById("mcCheckoutWrap");
   if (!S.cart.length) {
     list.innerHTML = `<p style="color:var(--muted);padding:14px 0;">Корзина пока пуста</p>`;
     cBar.style.display = "none";
     document.getElementById("mcUpsell").style.display = "none";
+    if (_cw) _cw.style.display = "none";
+    const _bcm = document.getElementById("baristaCardMount"); if (_bcm) _bcm.innerHTML = "";
     document.getElementById("mcSub").textContent = "0 ₽";
     document.getElementById("mcDiscRow").style.display = "none";
     document.getElementById("mcTotal").textContent = "0 ₽";
-    document.querySelectorAll("#modCart .btn-caramel, #modCart .btn-outline").forEach(b => b.style.display = "none");
     return;
   }
+  if (_cw) _cw.style.display = "block";
 
   cBar.style.display = "block";
-  document.querySelectorAll("#modCart .btn-caramel, #modCart .btn-outline").forEach(b => b.style.display = "");
   if (c.combo) {
     document.getElementById("cpText").textContent = "Комбо −10% активировано!";
     document.getElementById("cpPct").textContent = "100%";
@@ -2094,15 +2200,16 @@ function renderCart() {
     document.getElementById("mcDiscVal").textContent = `−${c.disc} ₽`;
   } else dRow.style.display = "none";
   document.getElementById("mcTotal").textContent = `${c.total} ₽`;
-  if (S.phone) document.getElementById("mcPhone").value = formatPhonePretty(S.phone);
+  const _mcPh = document.getElementById("mcPhone"); if (_mcPh && !_mcPh.value && S.phone) _mcPh.value = formatPhonePretty(S.phone);
 }
 
 function cartQty(i, d) {
-  S.cart[i].qty += d;
+  if (!S.cart[i]) return;
+  S.cart[i].qty = Math.min(15, S.cart[i].qty + d);
   if (S.cart[i].qty <= 0) S.cart.splice(i, 1);
   saveCart(); renderCart(); renderMenu();
 }
-function emptyCart() { S.cart = []; saveCart(); renderCart(); renderMenu(); }
+function emptyCart() { S.cart = []; const b = document.getElementById("baristaCardMount"); if (b) b.innerHTML = ""; saveCart(); renderCart(); renderMenu(); }
 function addUpsell() {
   const t = window._upItem; if (!t) return;
   haptic("medium"); pushCart(t, t.vars[0], MILKS[0], [], []);
@@ -2216,11 +2323,20 @@ function syncPromoNote() {
     box.style.color = "#8b2d26";
     box.textContent = "Промокод не найден.";
   } else if (S.promo && isPromoAllowed(S.promo)) {
-    box.style.display = "block";
-    box.style.background = "rgba(46, 125, 79, 0.10)";
-    box.style.border = "1px solid rgba(46, 125, 79, 0.28)";
-    box.style.color = "var(--green)";
-    box.textContent = `Промокод ${S.promo} применён (−10%, сработает один раз при оформлении).`;
+    const _cc = calcCart();
+    if (S.cart.length && _cc.discBase <= 0) {
+      box.style.display = "block";
+      box.style.background = "rgba(184, 122, 58, 0.12)";
+      box.style.border = "1px solid rgba(184, 122, 58, 0.35)";
+      box.style.color = "var(--ink)";
+      box.textContent = `Промокод ${S.promo} введён, но в корзине только позиции с фикс. ценой — скидка 0 ₽ (код не сгорит).`;
+    } else {
+      box.style.display = "block";
+      box.style.background = "rgba(46, 125, 79, 0.10)";
+      box.style.border = "1px solid rgba(46, 125, 79, 0.28)";
+      box.style.color = "var(--green)";
+      box.textContent = `Промокод ${S.promo} применён (−10%, сработает один раз при оформлении).`;
+    }
   } else {
     box.style.display = "none";
     box.innerHTML = "";
@@ -2284,7 +2400,7 @@ function showBaristaScreen() {
       </div>
       ${S.cart.map(x => `<div style="padding:5px 0;border-bottom:1px dashed #ccc;font-size:14px;font-weight:800;">${x.qty} × ${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? " [В ЗАЛЕ]" : ""}${x.modTxt ? `<div style="font-size:12px;font-weight:600;color:#555;">+ ${escHtml(x.modTxt)}</div>` : ""}</div>`).join("")}
       ${note ? `<div style="margin-top:6px;font-size:12px;font-weight:700;">Комментарий: ${escHtml(note)}</div>` : ""}
-      <div style="margin-top:6px;font-size:12px;color:var(--muted);">Карта гостя (последние 4): <strong style="color:var(--ink);">${last4}</strong></div>
+      <div style="margin-top:6px;font-size:12px;color:var(--muted);">Телефон (последние 4): <strong style="color:var(--ink);">${last4}</strong>${isGuestRegistered() ? ` • Код дня: <strong style="color:var(--caramel-dark);">${calcDailyGuestCode(normalizePromoPhone(S.phone), getMskDailyInfo().iso)}</strong>` : ""}</div>
       ${c.disc > 0 ? `<div style="margin-top:4px;font-size:12px;color:var(--green);font-weight:700;">${escHtml(c.lbl)}: −${c.disc} ₽</div>` : ""}
       <div style="margin-top:8px;font-size:18px;font-weight:900;">ИТОГО: ${c.total} ₽</div>
     </div>`;
@@ -2292,13 +2408,14 @@ function showBaristaScreen() {
 }
 
 function submitOrder() {
-  if (!S.cart.length) { toast("Корзина пуста"); return; }
+  if (window._ordBusy) return false;
+  if (!S.cart.length) { toast("Корзина пуста"); return false; }
   const phRaw = document.getElementById("mcPhone").value.trim();
   const phDig = normalizePromoPhone(phRaw);
   if (!isValidPromoPhone(phDig)) {
-    toast("Введите корректный номер телефона");
+    toast("Введите корректный номер РФ (+7 9XX XXX-XX-XX)");
     document.getElementById("mcPhone").focus();
-    return;
+    return false;
   }
   const activePromo = String(S.promo || "").trim().toUpperCase();
   if (activePromo) {
@@ -2310,47 +2427,91 @@ function submitOrder() {
       S._promoMsg = "NEED_REG";
       renderCart();
       toast("Для промокода нужна регистрация в карте гостя");
-      return;
+      return false;
     } else if (isPromoUsed(activePromo, phDig) || isPromoUsed(activePromo, S.phone)) {
       S.promo = "";
       S._promoMsg = "USED";
       renderCart();
       toast("Этот промокод уже был использован");
-      return;
+      return false;
     }
   }
   const regPhoneBefore = S.phone;
   const c = calcCart();
-  const promoWasApplied = !!(activePromo && isPromoAllowed(activePromo));
-  S.phone = formatPhonePretty(phDig);
-  lsSetStr("hb3_phone", S.phone);
-  renderCard();
+  const promoWasApplied = !!(activePromo && isPromoAllowed(activePromo) && c.discBase > 0);
+  const noteVal = (document.getElementById("mcNote").value || "").trim().slice(0, 140);
 
-  const ord = {
-    id: "ХБ-" + Math.floor(100 + Math.random() * 899),
-    at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    pick: S.pickTime,
-    mode: S.mode === "TOGO" ? "С собой" : "В зале",
-    total: c.total,
-    promo: promoWasApplied ? activePromo : "",
-    step: 1,
-    items: JSON.parse(JSON.stringify(S.cart))
+  const finalizeLocal = (ordId, finalTotal, finalDisc, serverStatus) => {
+    if (serverStatus && typeof window._hbBumpRateGuard === "function") window._hbBumpRateGuard();
+    S.phone = formatPhonePretty(phDig);
+    lsSetStr("hb3_phone", S.phone);
+    renderCard();
+    const ord = {
+      id: ordId,
+      at: new Date().toLocaleTimeString("ru-RU", { timeZone: "Europe/Moscow", hour: "2-digit", minute: "2-digit" }),
+      pick: S.pickTime,
+      mode: S.mode === "TOGO" ? "С собой" : "В зале",
+      total: finalTotal,
+      disc: finalDisc,
+      promo: promoWasApplied ? activePromo : "",
+      step: 1,
+      server: !!serverStatus,
+      items: JSON.parse(JSON.stringify(S.cart))
+    };
+    if (promoWasApplied) {
+      markPromoUsed(activePromo, phDig, regPhoneBefore);
+      S.promo = "";
+      S._promoMsg = null;
+      const promoInp = document.getElementById("mcPromo");
+      if (promoInp) promoInp.value = "";
+    }
+    S.last = ord.items; lsSet("hb3_last", S.last); updateRepeatPerk();
+    S.activeOrd = ord; lsSet("hb3_act", ord);
+    S.hist.unshift(ord); if (S.hist.length > 10) S.hist.pop(); lsSet("hb3_hist", S.hist);
+    S.cart = []; saveCart(); renderMenu(); renderOrders();
+    closeModal("modCart");
+    switchView("orders");
+    haptic("medium");
+    toast(`Предзаказ ${ord.id} оформлен!`);
   };
-  if (promoWasApplied) {
-    markPromoUsed(activePromo, phDig, regPhoneBefore);
-    S.promo = "";
-    S._promoMsg = null;
-    const promoInp = document.getElementById("mcPromo");
-    if (promoInp) promoInp.value = "";
+
+  const apiBase = String(CONFIG.apiBaseUrl || "").trim().replace(/\/+$/, "");
+  if (!apiBase) {
+    finalizeLocal("ХБ-" + Math.floor(100 + Math.random() * 899), c.total, c.disc, false);
+    return true;
   }
-  S.last = ord.items; lsSet("hb3_last", S.last); updateRepeatPerk();
-  S.activeOrd = ord; lsSet("hb3_act", ord);
-  S.hist.unshift(ord); if (S.hist.length > 10) S.hist.pop(); lsSet("hb3_hist", S.hist);
-  S.cart = []; saveCart(); renderMenu(); renderOrders();
-  closeModal("modCart");
-  switchView("orders");
-  haptic("medium");
-  toast(`Предзаказ ${ord.id} оформлен!`);
+
+  const payload = {
+    mode: S.mode,
+    pickTime: S.pickTime,
+    phone: phDig,
+    guestName: String(S.guestName || "").trim(),
+    note: noteVal,
+    promo: promoWasApplied ? activePromo : "",
+    items: S.cart.map(x => ({
+      itemGuid: x.itemGuid, rGuid: x.rGuid, mode: x.mode || (x.inOnly ? "IN" : S.mode),
+      name: x.name, vol: x.vol, ml: x.ml || 0, qty: x.qty,
+      milkId: x.milkId || "std", milkGuid: x.milkGuid || null,
+      addonIds: x.addonIds || [], addonGuids: x.addonGuids || [],
+      prefs: x.prefs || []
+    }))
+  };
+
+  window._ordBusy = true;
+  toast("Отправляем заказ на кассу…");
+  fetch(apiBase + "/api/order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+    .then(async r => {
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.ok) throw new Error(data.error || ("Ошибка сервера (" + r.status + ")"));
+      finalizeLocal(String(data.orderId || "ХБ-API"), Number(data.total ?? c.total), Number(data.disc ?? c.disc), true);
+    })
+    .catch(err => toast("Не удалось отправить заказ: " + err.message))
+    .finally(() => { window._ordBusy = false; });
+  return "ASYNC";
 }
 
 function updateRepeatPerk() {
@@ -2361,13 +2522,11 @@ function updateRepeatPerk() {
 }
 function repeatLast() {
   if (!S.last || !S.last.length) { toast("Сделайте первый заказ"); return; }
-  // Refresh img from current MENU in case cached order had old image paths
-  S.cart = JSON.parse(JSON.stringify(S.last)).map(x => {
-    const cur = findItem(x.itemGuid);
-    if (cur) x.img = cur.img;
-    return x;
-  });
-  saveCart(); renderMenu(); openCart();
+  S.cart = JSON.parse(JSON.stringify(S.last));
+  const res = syncCartWithMenu(true);
+  if (!res.count) { toast("Позиции из прошлого заказа больше не в меню"); return; }
+  if (res.removed) toast(`Обновлено (недоступных поз.: ${res.removed})`);
+  renderMenu(); openCart();
 }
 
 // ==================== SOMMELIER ====================
@@ -2386,7 +2545,7 @@ function calcSommelier() {
   document.getElementById("gMilkVal").textContent = mk + "%";
   const arr = [];
   MENU.forEach(c => c.items.forEach(it => {
-    if (!it.taste) return;
+    if (!it.taste || !Array.isArray(it.vars) || !it.vars.length) return;
     const cold = it.tags && it.tags.includes("COLD");
     if (S.guideTemp === "HOT" && cold) return;
     if (S.guideTemp === "COLD" && !cold) return;
@@ -2504,10 +2663,20 @@ window.syncLoyaltyFromPOS = function(realStamps) {
 function saveCardProfile() {
   const nameInp = document.getElementById("cardNameInp");
   const phoneInp = document.getElementById("cardPhoneInp");
+  const bdayInp = document.getElementById("cardBdayInp");
   const nameVal = (nameInp ? nameInp.value : "").trim().replace(/[<>]/g, "").slice(0, 40);
   const phoneDig = normalizePromoPhone(phoneInp ? phoneInp.value : "");
-  const bdayInp = document.getElementById("cardBdayInp");
   const bdayVal = (bdayInp ? bdayInp.value : "").trim();
+  if (nameVal.length < 2) {
+    toast("Укажите ваше имя (минимум 2 буквы)");
+    if (nameInp) nameInp.focus();
+    return;
+  }
+  if (!isValidPromoPhone(phoneDig)) {
+    toast("Введите корректный номер РФ (+7 9XX XXX-XX-XX)");
+    if (phoneInp) phoneInp.focus();
+    return;
+  }
   if (bdayVal) {
     const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(bdayVal);
     if (!m) {
@@ -2523,16 +2692,6 @@ function saveCardProfile() {
       if (bdayInp) bdayInp.focus();
       return;
     }
-  }
-  if (nameVal.length < 2) {
-    toast("Укажите ваше имя (минимум 2 буквы)");
-    if (nameInp) nameInp.focus();
-    return;
-  }
-  if (!isValidPromoPhone(phoneDig)) {
-    toast("Введите корректный номер РФ (+7 9XX XXX-XX-XX)");
-    if (phoneInp) phoneInp.focus();
-    return;
   }
   S.phone = formatPhonePretty(phoneDig);
   S.guestName = nameVal;
@@ -2579,7 +2738,7 @@ function renderOrders() {
       <div style="min-width:0;">
         <div style="font-size:11px;color:var(--muted);">${escHtml(h.id)} • ${escHtml(h.at)}${h.mode ? ` • ${escHtml(h.mode)}` : ""}</div>
         <div style="font-size:13px;font-weight:700;margin-top:2px;">${h.items.map(x => `${x.qty}× ${escHtml(x.name)}`).join(", ")}</div>
-        <strong style="font-size:13px;color:var(--caramel-dark);">${h.total} ₽</strong>
+        <strong style="font-size:13px;color:var(--caramel-dark);">${h.total} ₽</strong>${h.disc > 0 ? `<span style="font-size:11px;color:var(--green);font-weight:700;margin-left:6px;">−${h.disc} ₽${h.promo ? " (" + escHtml(h.promo) + ")" : ""}</span>` : ""}
       </div>
       <button class="p-buy-btn" onclick="reOrder(${i})">Повторить</button>
     </div>`).join("") : `<div class="card-paper" style="margin-top:0;color:var(--muted);font-size:13px;">Здесь появятся прошлые заказы для повтора в 1 тап.</div>`;
@@ -2593,12 +2752,11 @@ function finishOrd() {
 }
 function reOrder(i) {
   if (!S.hist[i]) return;
-  S.cart = JSON.parse(JSON.stringify(S.hist[i].items)).map(x => {
-    const cur = findItem(x.itemGuid);
-    if (cur) x.img = cur.img;
-    return x;
-  });
-  saveCart(); renderMenu(); openCart();
+  S.cart = JSON.parse(JSON.stringify(S.hist[i].items));
+  const res = syncCartWithMenu(true);
+  if (!res.count) { toast("Позиции из этого заказа больше не в меню"); return; }
+  if (res.removed) toast(`Обновлено (недоступных поз.: ${res.removed})`);
+  renderMenu(); openCart();
 }
 
 function openReview() {
@@ -2711,7 +2869,7 @@ init();
     initGarlandAndSnow();
     decorateNewYearCards();
     const obs = new MutationObserver(() => decorateNewYearCards());
-    obs.observe(document.body, { childList: true, subtree: true });
+    ["menuMount", "heroBestMount"].forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el, { childList: true }); });
   });
 })();
 </script>
@@ -2720,7 +2878,8 @@ init();
   'use strict';
 
   // 1. Анти-кликджекинг (запрет открытия в чужом iframe)
-  if (window.top !== window.self) {
+  const _inTg = !!(window.Telegram && window.Telegram.WebApp && (window.Telegram.WebApp.initData || (window.Telegram.WebApp.platform && window.Telegram.WebApp.platform !== 'unknown')));
+  if (!_inTg && window.top !== window.self) {
     try { window.top.location = window.self.location; } catch (e) { document.body.innerHTML = ''; }
   }
 
@@ -2780,27 +2939,11 @@ init();
   // 3. Проверка и пересчёт корзины по эталонному MENU (защита от подмены цен в localStorage/консоли)
   function validateCartIntegrity() {
     if (typeof S === 'undefined' || !Array.isArray(S.cart) || typeof MENU === 'undefined') return true;
-    const byGuid = new Map();
-    MENU.forEach(cat => (cat.items || []).forEach(it => byGuid.set(it.guid, it)));
-
-    const cleanCart = [];
-    for (const row of S.cart) {
-      const qty = Math.floor(Number(row && row.qty));
-      if (!row || !Number.isFinite(qty) || qty < 1) continue;
-      const _gid = row.itemGuid || row.guid; const realItem = _gid ? byGuid.get(_gid) : null;
-      if (realItem) {
-        const realVar = (realItem.vars || []).find(v => v.lbl === row.vol) || realItem.vars[0];
-        if (!realVar) continue;
-        row.qty = Math.min(qty, 15);
-        if (typeof row.baseP === 'number') row.baseP = realVar.p;
-        if (typeof row.p === 'number' && row.p < realVar.p) row.p = realVar.p;
-      } else {
-        row.qty = Math.min(qty, 15);
-      }
-      cleanCart.push(row);
+    if (typeof window.syncCartWithMenu === 'function') {
+      const res = window.syncCartWithMenu(true);
+      return res.count > 0;
     }
-    S.cart = cleanCart;
-    return cleanCart.length > 0;
+    return S.cart.length > 0;
   }
 
   // 4. Защита оформления заказа (рабочее время, телефон, анти-спам, санитайзинг)
@@ -2851,11 +2994,16 @@ init();
         return;
       }
 
-      guard.lastTs = now;
-      guard.countHour += 1;
-      try { localStorage.setItem(RATE_KEY, JSON.stringify(guard)); } catch (e) {}
-
-      return origSubmit.apply(this, arguments);
+      window._hbBumpRateGuard = function() {
+        const t = Date.now();
+        if (t - guard.hourStart > 3600000) { guard.hourStart = t; guard.countHour = 0; }
+        guard.lastTs = t;
+        guard.countHour += 1;
+        try { localStorage.setItem(RATE_KEY, JSON.stringify(guard)); } catch (e) {}
+      };
+      const _res = origSubmit.apply(this, arguments);
+      if (_res === true) window._hbBumpRateGuard();
+      return _res;
     };
   }
 
@@ -2880,7 +3028,7 @@ init();
     const resetEl = document.getElementById('vipResetTimer');
     let lastMskIso = typeof getMskDailyInfo === 'function' ? getMskDailyInfo().iso : '';
     const tick = () => {
-      if (clockEl) clockEl.textContent = new Date().toTimeString().slice(0, 8);
+      if (clockEl) clockEl.textContent = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
       if (typeof getMskDailyInfo === 'function') {
         const info = getMskDailyInfo();
         if (info.iso !== lastMskIso) {
@@ -2905,20 +3053,70 @@ init();
 <script id="hb-live-menu-script">
 (function() {
   'use strict';
+  var TITLE_TO_CAT = {
+    "классика": "основное меню",
+    "авторское": "авторское меню",
+    "десерты и еда": "кондитерка и съестное",
+    "чаи": "чаи"
+  };
+  function setTotal(n) {
+    if (typeof n !== "number" || n <= 0) return;
+    var st = document.getElementById("statTotalCount");
+    if (st) st.textContent = String(n);
+    document.querySelectorAll("[data-hb-count]").forEach(function(el) { el.textContent = String(n); });
+  }
+  function applyCategories(arr) {
+    var byGuid = Object.create(null);
+    var byName = Object.create(null);
+    arr.forEach(function(c) {
+      if (!c || !Array.isArray(c.items)) return;
+      var cnt = c.items.length;
+      var gid = String(c.guid || c.id || "").trim().toLowerCase();
+      var nm = String(c.name || "").trim().toLowerCase();
+      if (gid) byGuid[gid] = cnt;
+      if (nm) byName[nm] = cnt;
+    });
+    document.querySelectorAll(".cat-editorial").forEach(function(card) {
+      var btn = card.querySelector(".cat-ed-btn");
+      if (!btn) return;
+      var oc = card.getAttribute("onclick") || "";
+      var m = oc.match(/jumpToCat\(['"]([^'"]+)['"]\)/);
+      var cnt;
+      if (m) {
+        var gid = m[1].trim().toLowerCase();
+        if (gid in byGuid) cnt = byGuid[gid];
+      }
+      if (cnt === undefined) {
+        var h3 = card.querySelector("h3");
+        var mapped = TITLE_TO_CAT[h3 ? h3.textContent.trim().toLowerCase() : ""] || (h3 ? h3.textContent.trim().toLowerCase() : "");
+        if (mapped in byName) cnt = byName[mapped];
+      }
+      if (typeof cnt === "number") btn.textContent = "Смотреть " + cnt + " поз.";
+    });
+  }
   fetch('./menu.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
-    .then(r => r.ok ? r.json() : null)
-    .then(data => {
-      if (!Array.isArray(data) || !data.length) return;
-      const valid = data.filter(c => c && typeof c.name === 'string' && Array.isArray(c.items) && c.items.length > 0);
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      if (!data) return;
+      var arr = Array.isArray(data) ? data : (data.categories || data.rows || []);
+      var valid = arr.filter(function(c) { return c && typeof c.name === 'string' && Array.isArray(c.items) && c.items.length > 0; });
       if (!valid.length) return;
       MENU = valid;
-      const total = MENU.reduce((acc, c) => acc + c.items.length, 0);
+      setTotal(MENU.reduce(function(acc, c) { return acc + c.items.length; }, 0));
+      applyCategories(MENU);
+      if (typeof window.syncCartWithMenu === 'function') {
+        var sr = window.syncCartWithMenu(true);
+        if (sr && sr.removed > 0 && typeof window.toast === 'function') {
+          window.toast('Часть позиций в корзине снята с меню (' + sr.removed + ')');
+        }
+      }
       if (typeof window.renderCatTabs === 'function') window.renderCatTabs();
       if (typeof window.renderHeroBest === 'function') window.renderHeroBest();
       if (typeof window.renderMenu === 'function') window.renderMenu();
       if (typeof window.calcSommelier === 'function') window.calcSommelier();
+      if (typeof window.updateCartBars === 'function') window.updateCartBars();
     })
-    .catch(() => {});
+    .catch(function() {});
 })();
 </script>
 <script id="hb-dynamic-fixes">
@@ -2931,71 +3129,6 @@ init();
     document.addEventListener("DOMContentLoaded", applyAsyncImgs);
   } else { applyAsyncImgs(); }
   window.addEventListener("load", function(){ setTimeout(applyAsyncImgs, 800); });
-})();
-</script>
-<script id="hb-live-counts">
-(function(){
-  var FALLBACK_TOTAL = 67;
-  var TITLE_TO_CAT = {
-    "классика": "основное меню",
-    "авторское": "авторское меню",
-    "десерты и еда": "кондитерка и съестное",
-    "чаи": "чаи"
-  };
-  function setTotal(n){
-    if (typeof n !== "number" || n <= 0) return;
-    var st = document.getElementById("statTotalCount");
-    if (st) st.textContent = String(n);
-    document.querySelectorAll("[data-hb-count]").forEach(function(el){
-      el.textContent = String(n);
-    });
-  }
-  function applyCategories(arr){
-    var byGuid = Object.create(null);
-    var byName = Object.create(null);
-    arr.forEach(function(c){
-      if (!c || !Array.isArray(c.items)) return;
-      var cnt = c.items.length;
-      var gid = String(c.guid || c.id || "").trim().toLowerCase();
-      var nm = String(c.name || "").trim().toLowerCase();
-      if (gid) byGuid[gid] = cnt;
-      if (nm) byName[nm] = cnt;
-    });
-    document.querySelectorAll(".cat-editorial").forEach(function(card){
-      var btn = card.querySelector(".cat-ed-btn");
-      if (!btn) return;
-      var oc = card.getAttribute("onclick") || "";
-      var m = oc.match(/jumpToCat\(['"]([^'"]+)['"]\)/);
-      var cnt = undefined;
-      if (m) {
-        var gid = m[1].trim().toLowerCase();
-        if (gid in byGuid) cnt = byGuid[gid];
-      }
-      if (cnt === undefined) {
-        var h3 = card.querySelector("h3");
-        var t = h3 ? h3.textContent.trim().toLowerCase() : "";
-        var mapped = TITLE_TO_CAT[t] || t;
-        if (mapped in byName) cnt = byName[mapped];
-      }
-      if (typeof cnt === "number") {
-        btn.textContent = "Смотреть " + cnt + " поз.";
-      }
-    });
-  }
-  setTotal(FALLBACK_TOTAL);
-  var bucket = Math.floor(Date.now() / 60000);
-  fetch("./menu.json?v=" + bucket, { cache: "no-store" })
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(data){
-      if (!data) return;
-      var arr = Array.isArray(data) ? data : (data.categories || data.rows || []);
-      var sum = arr.reduce(function(acc, c){
-        return acc + ((c && Array.isArray(c.items)) ? c.items.length : 0);
-      }, 0);
-      if (sum > 0) setTotal(sum);
-      if (arr.length) applyCategories(arr);
-    })
-    .catch(function(){});
 })();
 </script>
 <script id="hb-poster-preload">
