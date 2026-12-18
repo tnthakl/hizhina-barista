@@ -1028,8 +1028,8 @@ footer, .footer {
         <span id="vipLiveClock" style="font-family:monospace;font-weight:800;color:#E5B483;">--:--:--</span>
       </div>
 
-      
-        <p style="margin:6px 0 0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,0.8);">
+      <div class="hb-card-info">
+        <p style="margin:0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,0.8);">
           Сканер и штрих-код не нужны — просто назовите бариста 4 цифры выше. Реальное число чашек хранится на кассе по вашему номеру телефона.
         </p>
       </div>
@@ -2016,10 +2016,12 @@ function renderCart() {
     document.getElementById("mcSub").textContent = "0 ₽";
     document.getElementById("mcDiscRow").style.display = "none";
     document.getElementById("mcTotal").textContent = "0 ₽";
+    document.querySelectorAll("#modCart .btn-caramel, #modCart .btn-outline").forEach(b => b.style.display = "none");
     return;
   }
 
   cBar.style.display = "block";
+  document.querySelectorAll("#modCart .btn-caramel, #modCart .btn-outline").forEach(b => b.style.display = "");
   if (c.combo) {
     document.getElementById("cpText").textContent = "Комбо −10% активировано!";
     document.getElementById("cpPct").textContent = "100%";
@@ -2293,7 +2295,7 @@ function submitOrder() {
   if (!S.cart.length) { toast("Корзина пуста"); return; }
   const phRaw = document.getElementById("mcPhone").value.trim();
   const phDig = normalizePromoPhone(phRaw);
-  if (phDig.length < 11) {
+  if (!isValidPromoPhone(phDig)) {
     toast("Введите корректный номер телефона");
     document.getElementById("mcPhone").focus();
     return;
@@ -2914,6 +2916,7 @@ init();
       if (typeof window.renderCatTabs === 'function') window.renderCatTabs();
       if (typeof window.renderHeroBest === 'function') window.renderHeroBest();
       if (typeof window.renderMenu === 'function') window.renderMenu();
+      if (typeof window.calcSommelier === 'function') window.calcSommelier();
     })
     .catch(() => {});
 })();
