@@ -1719,7 +1719,7 @@ function jumpToCat(catGuid) {
 function renderCatTabs() {
   let html = `<button class="cat-tab ${S.cat === 'ALL' ? 'active' : ''}" onclick="setCat('ALL')">Все разделы</button>`;
   MENU.forEach(c => {
-    html += `<button class="cat-tab ${S.cat === c.guid ? 'active' : ''}" onclick="setCat('${c.guid}')">${escHtml(c.name)}</button>`;
+    const safeCatGuid = safeGuid(c.guid); html += `<button class="cat-tab ${S.cat === c.guid ? 'active' : ''}" onclick="setCat('${safeCatGuid}')">${escHtml(c.name)}</button>`;
   });
   document.getElementById("catTabsMount").innerHTML = html;
 }
@@ -2407,7 +2407,7 @@ function showBaristaScreen() {
         <span>ЗАКАЗ • ${S.mode === "TOGO" ? "С СОБОЙ" : "В ЗАЛЕ"}</span>
         <span style="color:var(--caramel-dark);">${escHtml(S.pickTime)}</span>
       </div>
-      ${S.cart.map(x => `<div style="padding:5px 0;border-bottom:1px dashed #ccc;font-size:14px;font-weight:800;">${x.qty} × ${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? " [В ЗАЛЕ]" : ""}${x.modTxt ? `<div style="font-size:12px;font-weight:600;color:#555;">+ ${escHtml(x.modTxt)}</div>` : ""}</div>`).join("")}
+      ${S.cart.map(x => `<div style="padding:5px 0;border-bottom:1px dashed #ccc;font-size:14px;font-weight:800;">${Number(x.qty) || 0} × ${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? " [В ЗАЛЕ]" : ""}${x.modTxt ? `<div style="font-size:12px;font-weight:600;color:#555;">+ ${escHtml(x.modTxt)}</div>` : ""}</div>`).join("")}
       ${note ? `<div style="margin-top:6px;font-size:12px;font-weight:700;">Комментарий: ${escHtml(note)}</div>` : ""}
       <div style="margin-top:6px;font-size:12px;color:var(--muted);">Телефон (последние 4): <strong style="color:var(--ink);">${last4}</strong>${isGuestRegistered() ? ` • Код дня: <strong style="color:var(--caramel-dark);">${calcDailyGuestCode(normalizePromoPhone(S.phone), getMskDailyInfo().iso)}</strong>` : ""}</div>
       ${c.disc > 0 ? `<div style="margin-top:4px;font-size:12px;color:var(--green);font-weight:700;">${escHtml(c.lbl)}: −${c.disc} ₽</div>` : ""}
@@ -2563,8 +2563,8 @@ function calcSommelier() {
   }));
   arr.sort((a, b) => b.pct - a.pct);
   document.getElementById("guideResults").innerHTML = arr.slice(0, 3).map(r => `
-    <div class="match-item" onclick="openItem('${r.it.guid}')">
-      <img src="${r.it.img}" alt="${escHtml(r.it.name)}" onerror="imgFallback(this)">
+    <div class="match-item" onclick="openItem('${safeGuid(r.it.guid)}')">
+      <img src="${safeImgUrl(r.it.img)}" alt="${escHtml(r.it.name)}" onerror="imgFallback(this)">
       <div style="flex:1;min-width:0;">
         <span class="match-badge">${r.pct}% совпадение</span>
         <div style="font-size:15px;font-weight:800;">${escHtml(r.it.name)}</div>
@@ -2734,7 +2734,7 @@ function renderOrders() {
           <div style="height:5px;border-radius:99px;background:${o.step>=2?'#34D35C':'rgba(255,255,255,0.2)'}"></div>
           <div style="height:5px;border-radius:99px;background:${o.step>=3?'#34D35C':'rgba(255,255,255,0.2)'}"></div>
         </div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.75);">${o.items.map(i => `${i.qty}× ${escHtml(i.name)}`).join(", ")} • <strong>${o.total} ₽</strong></div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.75);">${o.items.map(i => `${Number(i.qty) || 0}× ${escHtml(i.name)}`).join(", ")} • <strong>${Number(o.total) || 0} ₽</strong></div>
         <div style="margin-top:12px;">
           <button class="btn-caramel" style="width:100%;padding:10px;font-size:12px;" onclick="finishOrd()">Забрал кофе</button>
         </div>
