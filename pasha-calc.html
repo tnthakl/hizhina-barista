@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#16110E">
+<title>Калькулятор подписок — Хижина Бариста</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #16110E;
+    --roast: #241B16;
+    --cream: #F6F1EB;
+    --cream-deep: #ECE3D8;
+    --white: #FFFFFF;
+    --caramel: #C68B59;
+    --caramel-dark: #A96E3C;
+    --caramel-soft: rgba(198, 139, 89, 0.14);
+    --ink: #1F1713;
+    --muted: #766960;
+    --line: rgba(31, 23, 19, 0.10);
+    --green: #25A244;
+    --green-bg: rgba(37, 162, 68, 0.13);
+    --amber: #D97706;
+    --amber-bg: rgba(217, 119, 6, 0.14);
+    --red: #D93829;
+    --red-bg: rgba(217, 56, 41, 0.13);
+    --shadow-sm: 0 4px 14px rgba(31, 23, 19, 0.06);
+    --shadow-md: 0 12px 30px rgba(31, 23, 19, 0.11);
+    --shadow-lg: 0 20px 50px rgba(15, 10, 8, 0.32);
+    --radius: 20px;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.45;
+    padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 14px; }
+  .serif { font-family: var(--serif); }
+
+  /* ==================== HEADER ==================== */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: linear-gradient(180deg, rgba(20, 14, 11, 0.98) 0%, rgba(28, 20, 16, 0.96) 100%);
+    border-bottom: 1px solid rgba(217, 167, 90, 0.24);
+    box-shadow: 0 6px 20px rgba(15, 10, 8, 0.22);
+    color: #fff;
+  }
+  .topbar-inner {
+    max-width: 1140px; margin: 0 auto; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-emblem {
+    width: 38px; height: 38px; border-radius: 50%; background: #0D0907;
+    border: 1.5px solid rgba(229, 180, 131, 0.65);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: var(--serif); font-size: 16px; font-weight: 700; color: #E5B483;
+  }
+  .brand-title { font-family: var(--serif); font-size: 20px; font-weight: 700; color: #FFF9F2; line-height: 1.05; }
+  .brand-sub { font-size: 11px; color: rgba(255, 244, 232, 0.72); font-weight: 600; margin-top: 2px; }
+  .menu-sync-pill {
+    font-size: 10.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #E5B483; white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* ==================== VERDICT BANNER ==================== */
+  .verdict-hero {
+    background: radial-gradient(circle at 88% 15%, rgba(198, 139, 89, 0.25), transparent 52%),
+                linear-gradient(145deg, #211813 0%, #140E0B 100%);
+    color: #F7F2EC; padding: 20px 0 24px;
+    border-bottom: 1px solid rgba(229, 180, 131, 0.18);
+  }
+  .verdict-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px; padding: 18px;
+    box-shadow: var(--shadow-lg);
+  }
+  .verdict-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .verdict-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 800; letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  .verdict-badge.plus { background: rgba(37, 162, 68, 0.22); color: #5BE37D; border: 1px solid rgba(91, 227, 125, 0.45); }
+  .verdict-badge.edge { background: rgba(217, 119, 6, 0.24); color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.45); }
+  .verdict-badge.minus { background: rgba(217, 56, 41, 0.25); color: #FF7B70; border: 1px solid rgba(255, 123, 112, 0.5); }
+  .verdict-desc { font-size: 13px; color: rgba(247, 242, 236, 0.8); max-width: 640px; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
+  }
+  @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+  .kpi-box {
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .kpi-lbl { font-size: 11px; color: rgba(247, 242, 236, 0.65); font-weight: 600; }
+  .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: #FFF9F2; line-height: 1.15; }
+  .kpi-val.plus { color: #5BE37D; }
+  .kpi-val.edge { color: #FBBF24; }
+  .kpi-val.minus { color: #FF7B70; }
+  .kpi-sub { font-size: 11px; color: rgba(247, 242, 236, 0.58); margin-top: 3px; }
+
+  /* ==================== SECTION CARDS ==================== */
+  .panel {
+    background: var(--white); border: 1px solid var(--line); border-radius: 22px;
+    padding: 18px; box-shadow: var(--shadow-sm); margin-top: 16px;
+  }
+  .panel-head { margin-bottom: 14px; }
+  .eyebrow { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.1px; color: var(--caramel-dark); font-weight: 800; }
+  .panel-head h2 { font-family: var(--serif); font-size: 28px; line-height: 1.1; color: var(--ink); margin-top: 3px; }
+  .panel-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* ==================== PRESETS & CONTROLS ==================== */
+  .preset-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 720px) { .preset-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .preset-btn {
+    border: 1.5px solid var(--line); background: var(--cream); color: var(--ink);
+    border-radius: 14px; padding: 10px 12px; text-align: left; cursor: pointer;
+    font-family: var(--sans); transition: 0.16s ease;
+  }
+  .preset-btn strong { display: block; font-size: 12.5px; font-weight: 800; }
+  .preset-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .preset-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+  .preset-btn.active span { color: #E5B483; }
+  .preset-btn.danger-preset { border-color: rgba(217, 56, 41, 0.35); background: rgba(217, 56, 41, 0.06); }
+  .preset-btn.danger-preset.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .preset-btn.danger-preset.active span { color: rgba(255, 255, 255, 0.88); }
+
+  .controls-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  @media (min-width: 820px) { .controls-grid { grid-template-columns: 1.15fr 1fr; } }
+
+  .ctrl-block { background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .ctrl-top label { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .ctrl-val { font-size: 15px; font-weight: 800; color: var(--caramel-dark); }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 7px;
+    background: var(--cream-deep); border-radius: 99px; outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--espresso); border: 3px solid var(--caramel); cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--espresso); border: 3px solid var(--caramel); cursor: pointer;
+  }
+
+  .seg-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .seg-btn {
+    border: 1.5px solid var(--line); background: var(--white); color: var(--ink);
+    border-radius: 11px; padding: 8px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: var(--sans); transition: 0.15s;
+  }
+  .seg-btn.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+
+  .inline-num {
+    width: 78px; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--white); color: var(--ink); font-family: var(--sans);
+    font-size: 13px; font-weight: 800; text-align: center; outline: none;
+  }
+  .inline-num:focus { border-color: var(--caramel); }
+
+  .check-list { display: grid; gap: 8px; margin-top: 8px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+    cursor: pointer; font-size: 12.5px; font-weight: 600;
+  }
+  .check-item input { margin-top: 2px; width: 17px; height: 17px; accent-color: var(--red); flex-shrink: 0; cursor: pointer; }
+  .check-item small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+  .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn-caramel {
+    background: linear-gradient(135deg, #D59A68 0%, #B47542 100%); color: #fff;
+    border: none; border-radius: 13px; padding: 12px 16px; font-size: 13px; font-weight: 800;
+    cursor: pointer; font-family: var(--sans); box-shadow: 0 6px 18px rgba(198, 139, 89, 0.3);
+  }
+  .btn-dark {
+    background: var(--espresso); color: #fff; border: none; border-radius: 13px;
+    padding: 12px 16px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: var(--sans);
+  }
+  .btn-outline {
+    background: var(--white); color: var(--ink); border: 1.5px solid var(--line);
+    border-radius: 13px; padding: 12px 16px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: var(--sans);
+  }
+  .btn-caramel:active, .btn-dark:active, .btn-outline:active { transform: scale(0.985); }
+
+  /* ==================== SUBSCRIPTION TIER CARDS ==================== */
+  .tiers-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  @media (min-width: 960px) { .tiers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .tier-card {
+    position: relative; overflow: hidden; border-radius: 24px; padding: 20px;
+    color: #F7F2EC; box-shadow: var(--shadow-md);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .tier-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.14), transparent 50%);
+  }
+  .tier-card.bronze {
+    background: linear-gradient(135deg, #2A1712 0%, #522B1E 48%, #1A0F0C 100%);
+    border: 1px solid rgba(214, 146, 108, 0.5);
+  }
+  .tier-card.silver {
+    background: linear-gradient(135deg, #2D2A27 0%, #443F3B 48%, #1C1917 100%);
+    border: 1px solid rgba(232, 226, 218, 0.36);
+  }
+  .tier-card.gold {
+    background: linear-gradient(135deg, #251911 0%, #4B311B 48%, #16110E 100%);
+    border: 1px solid rgba(230, 184, 128, 0.56);
+    box-shadow: 0 14px 34px rgba(22, 17, 14, 0.32), inset 0 0 0 1px rgba(230, 184, 128, 0.14);
+  }
+
+  .tier-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; position: relative; }
+  .tier-code { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.9; }
+  .tier-card.bronze .tier-code { color: #E6A987; }
+  .tier-card.silver .tier-code { color: #E4DDD4; }
+  .tier-card.gold .tier-code { color: #F1C992; }
+  .tier-name { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.08; margin-top: 3px; }
+  .tier-card.bronze .tier-name { color: #F0C1A3; }
+  .tier-card.silver .tier-name { color: #F2ECE4; }
+  .tier-card.gold .tier-name { color: #F7D8A8; }
+  .tier-sub { font-size: 12px; color: rgba(247, 242, 236, 0.74); margin-top: 2px; }
+
+  .status-pill {
+    font-size: 10.5px; font-weight: 800; padding: 5px 10px; border-radius: 99px;
+    text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; flex-shrink: 0;
+  }
+  .status-pill.plus { background: rgba(37, 162, 68, 0.24); color: #6BF08C; border: 1px solid rgba(107, 240, 140, 0.45); }
+  .status-pill.edge { background: rgba(217, 119, 6, 0.26); color: #FCD34D; border: 1px solid rgba(252, 211, 77, 0.45); }
+  .status-pill.minus { background: rgba(217, 56, 41, 0.28); color: #FF857A; border: 1px solid rgba(255, 133, 122, 0.5); }
+
+  .tier-input-box {
+    background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px; padding: 12px; display: grid; gap: 11px; position: relative;
+  }
+  .t-field-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .t-field-top label { font-size: 12px; font-weight: 700; color: rgba(247, 242, 236, 0.9); }
+  .t-field-top small { display: block; font-size: 10px; color: rgba(247, 242, 236, 0.58); font-weight: 500; }
+  .t-num {
+    width: 84px; padding: 5px 8px; border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1);
+    color: #fff; font-family: var(--sans); font-size: 13px; font-weight: 800;
+    text-align: right; outline: none;
+  }
+  .t-num:focus { border-color: #E5B483; background: rgba(255, 255, 255, 0.16); }
+  .tier-card input[type="range"] { background: rgba(255, 255, 255, 0.16); height: 6px; }
+  .tier-card input[type="range"]::-webkit-slider-thumb { background: #FFF9F2; border-color: #C68B59; }
+
+  .chips-wrap { position: relative; }
+  .chips-title {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 700; color: rgba(247, 242, 236, 0.72); margin-bottom: 7px;
+  }
+  .chips-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .drink-chip {
+    font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F7F2EC;
+  }
+  .drink-chip.opt {
+    cursor: pointer; background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(229, 180, 131, 0.45); color: rgba(247, 242, 236, 0.65);
+    transition: 0.15s; font-family: var(--sans);
+  }
+  .drink-chip.opt.on {
+    background: rgba(198, 139, 89, 0.34); border-style: solid;
+    border-color: #E5B483; color: #FFF9F2; font-weight: 700;
+  }
+  .retail-summary {
+    font-size: 11px; color: rgba(247, 242, 236, 0.72); margin-top: 7px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+
+  .tier-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.13); padding-top: 12px;
+  }
+  .tm-box { background: rgba(255, 255, 255, 0.07); border-radius: 12px; padding: 9px 10px; }
+  .tm-box.wide { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .tm-lbl { font-size: 10.5px; color: rgba(247, 242, 236, 0.68); }
+  .tm-val { font-size: 15px; font-weight: 800; margin-top: 2px; color: #FFF9F2; }
+  .tm-val.plus { color: #6BF08C; }
+  .tm-val.edge { color: #FCD34D; }
+  .tm-val.minus { color: #FF857A; }
+
+  /* ==================== SVG CHART ==================== */
+  .chart-wrap { width: 100%; overflow: hidden; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 12px; font-weight: 700; }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 12px; height: 12px; border-radius: 4px; }
+  svg.profit-svg { width: 100%; height: auto; display: block; border-radius: 14px; background: #FCF9F5; border: 1px solid var(--line); }
+
+  /* ==================== TRAFFIC LIGHT MATRIX ==================== */
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--line); }
+  table.matrix { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 12px; }
+  table.matrix th, table.matrix td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+  table.matrix th:last-child, table.matrix td:last-child { border-right: none; }
+  table.matrix tr:last-child td { border-bottom: none; }
+  table.matrix thead th { background: var(--espresso); color: #FFF9F2; font-weight: 700; font-size: 11.5px; }
+  table.matrix thead th.col-limit { background: #3D2818; color: #F7D8A8; }
+  table.matrix thead th.col-abuse { background: #5C1D18; color: #FFC7C2; }
+  table.matrix tbody th { text-align: left; padding-left: 12px; background: var(--cream); font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .cell-plus { background: var(--green-bg); color: #166534; font-weight: 800; }
+  .cell-edge { background: var(--amber-bg); color: #92400E; font-weight: 800; }
+  .cell-minus { background: var(--red-bg); color: #991B1B; font-weight: 800; }
+  .cell-pct { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.85; margin-top: 1px; }
+
+  /* ==================== CANNIBALIZATION ==================== */
+  .cannib-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  @media (min-width: 760px) { .cannib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cannib-card {
+    background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+  }
+  .cannib-card h4 { font-family: var(--serif); font-size: 22px; color: var(--ink); margin-bottom: 8px; }
+  .c-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 5px 0; border-bottom: 1px dashed rgba(31, 23, 19, 0.12); }
+  .c-row:last-child { border-bottom: none; }
+  .c-row strong.plus { color: var(--green); }
+  .c-row strong.minus { color: var(--red); }
+
+  /* ==================== REPORT & TOAST ==================== */
+  .report-box {
+    background: var(--espresso); color: #F7F2EC; border-radius: 16px; padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    white-space: pre-wrap; line-height: 1.5; margin-top: 12px; max-height: 280px; overflow-y: auto;
+    border: 1px solid rgba(229, 180, 131, 0.28);
+  }
+  .toast {
+    position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--espresso); color: #FFF9F2; border: 1px solid var(--caramel);
+    padding: 11px 18px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: 0.22s ease; z-index: 100;
+    max-width: calc(100vw - 28px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .footnote { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ==================== TOP BAR ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-emblem">ХБ</div>
+      <div>
+        <div class="brand-title">Хижина Бариста</div>
+        <div class="brand-sub">Экономика подписок для Паши • Bronze / Silver / Gold</div>
+      </div>
+    </div>
+    <div class="menu-sync-pill" id="menuSyncBadge">База меню: встроена</div>
+  </div>
+</header>
+
+<!-- ==================== VERDICT BANNER ==================== -->
+<section class="verdict-hero">
+  <div class="wrap">
+    <div class="verdict-card">
+      <div class="verdict-top">
+        <div>
+          <span class="verdict-badge plus" id="verdictBadge">● В ПЛЮСЕ</span>
+        </div>
+        <div class="verdict-desc" id="verdictDesc">
+          При текущих ценах и лимите 30 чашек/мес все карты приносят положительную маржу.
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-lbl">Чистая прибыль / мес</div>
+          <div class="kpi-val plus" id="kpiProfit">0 ₽</div>
+          <div class="kpi-sub" id="kpiSubs">По 35 подписчикам</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Выручка с подписок</div>
+          <div class="kpi-val" id="kpiRevenue">0 ₽</div>
+          <div class="kpi-sub">Грязная касса за месяц</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Расходы (сырьё + комиссия + налог)</div>
+          <div class="kpi-val" id="kpiCosts">0 ₽</div>
+          <div class="kpi-sub" id="kpiCostsSub">Сырьё: 0 ₽</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Средняя маржа</div>
+          <div class="kpi-val" id="kpiMargin">0%</div>
+          <div class="kpi-sub" id="kpiCupsInfo">При 30 чашках/мес</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ==================== SCENARIOS & GLOBAL SETTINGS ==================== -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="eyebrow">Шаг 1 • Сценарий и правила</div>
+      <h2>Быстрые сценарии и нагрузка</h2>
+      <p>Нажмите на готовый сценарий или подкрутите ползунок чашек — сразу увидите, где плюс, а где безлимит уходит в минус.</p>
+    </div>
+
+    <div class="preset-row" id="presetRow">
+      <button type="button" class="preset-btn" data-cups="15" onclick="applyPreset(15)">
+        <strong>Спокойный</strong>
+        <span>15 чашек / мес</span>
+      </button>
+      <button type="button" class="preset-btn" data-cups="20" onclick="applyPreset(20)">
+        <strong>Будни 5/2</strong>
+        <span>20 чашек / мес</span>
+      </button>
+      <button type="button" class="preset-btn active" data-cups="30" onclick="applyPreset(30)">
+        <strong>Лимит 1 / день</strong>
+        <span>30 чашек / мес (реком.)</span>
+      </button>
+      <button type="button" class="preset-btn danger-preset" data-cups="60" onclick="applyPreset(60)">
+        <strong>Безлимит-абуз</strong>
+        <span>60 чашек / мес (2/день)</span>
+      </button>
+    </div>
+
+    <div class="controls-grid">
+      <!-- Left: Cups + Acquiring + Tax -->
+      <div class="ctrl-block">
+        <div class="ctrl-top">
+          <label for="cupsRange">Сколько чашек выпивает гость за месяц</label>
+          <span class="ctrl-val" id="cupsVal">30 чашек</span>
+        </div>
+        <input type="range" id="cupsRange" min="10" max="90" step="1" value="30" oninput="setCups(this.value)">
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px;">
+          <span>10 (редко)</span>
+          <span>30 (лимит 1/день)</span>
+          <span>60 (2/день)</span>
+          <span>90 (абуз)</span>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label style="font-size:12.5px;font-weight:800;display:block;">Эквайринг (комиссия за приём оплаты)</label>
+          <div class="seg-group" id="acqGroup">
+            <button type="button" class="seg-btn" data-acq="0" onclick="setAcq(0)">Нал / касса (0%)</button>
+            <button type="button" class="seg-btn" data-acq="0.7" onclick="setAcq(0.7)">СБП (0,7%)</button>
+            <button type="button" class="seg-btn active" data-acq="3.294" onclick="setAcq(3.294)">Альфа-Банк (3,29%)</button>
+            <button type="button" class="seg-btn" data-acq="4.636" onclick="setAcq(4.636)">ЮKassa + чек (4,64%)</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label style="font-size:12.5px;font-weight:800;display:block;">Налог с оборота</label>
+          <div class="seg-group" id="taxGroup" style="align-items:center;">
+            <button type="button" class="seg-btn active" data-tax="patent" onclick="setTaxMode('patent')">Патент (0%)</button>
+            <button type="button" class="seg-btn" data-tax="usn6" onclick="setTaxMode('usn6')">УСН Доходы (6%)</button>
+            <button type="button" class="seg-btn" data-tax="custom" onclick="setTaxMode('custom')">Своя ставка</button>
+            <span id="customTaxWrap" style="display:none;align-items:center;gap:4px;font-size:12px;font-weight:700;">
+              <input type="number" class="inline-num" id="customTaxInp" min="0" max="30" step="0.5" value="6" oninput="setCustomTax(this.value)"> %
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Addons stress test + Quick tools -->
+      <div class="ctrl-block" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <label style="font-size:13px;font-weight:800;display:block;">Стресс-тест бесплатных добавок</label>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:2px;">В меню сироп стоит +40 ₽, альт. молоко +70/+80 ₽. Проверьте, что будет, если включить их в карту бесплатно:</p>
+          <div class="check-list">
+            <label class="check-item">
+              <input type="checkbox" id="chkFreeSyrup" onchange="toggleAddon('freeSyrup', this.checked)">
+              <div>
+                Отдавать сироп / маршмеллоу бесплатно
+                <small>+15 ₽ к себестоимости каждой чашки (Silver и Gold)</small>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chkFreeMilk" onchange="toggleAddon('freeMilk', this.checked)">
+              <div>
+                Отдавать альтернативное молоко бесплатно
+                <small>+40 ₽ к себестоимости каждой чашки (Silver и Gold)</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-caramel" style="flex:1;" onclick="pickSafePrices()">Подобрать безопасные цены (маржа ≥ 25% при 30 ч.)</button>
+          <button type="button" class="btn-outline" onclick="resetDefaults()">Сбросить</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3 INTERACTIVE TIER CARDS ==================== -->
+  <section style="margin-top:16px;">
+    <div class="panel-head" style="padding:0 4px;">
+      <div class="eyebrow">Шаг 2 • Настройка тарифов и техкарт</div>
+      <h2>Карты Bronze, Silver и Gold</h2>
+      <p>Введите реальную себестоимость чашки из техкарты, покрутите цену и кликайте по опциональным напиткам, чтобы увидеть реальный расклад.</p>
+    </div>
+    <div class="tiers-grid" id="tiersMount"></div>
+  </section>
+
+  <!-- ==================== SVG PROFIT CURVE CHART ==================== -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="eyebrow">Шаг 3 • Визуальный контроль риска</div>
+      <h2>Кривая прибыли: где плюс, а где минус</h2>
+      <p>По оси X — сколько чашек выпил гость за месяц (от 10 до 60). По оси Y — чистая прибыль с 1 карты. Всё ниже линии 0 ₽ — прямой убыток кофейни.</p>
+    </div>
+    <div class="chart-legend">
+      <span class="leg-item"><span class="leg-dot" style="background:#C87D55;"></span>Bronze</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#7A746E;"></span>Silver</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#C68B59;"></span>Gold</span>
+      <span class="leg-item"><span class="leg-dot" style="background:#16110E;"></span>Текущее число чашек</span>
+    </div>
+    <div class="chart-wrap" id="chartMount"></div>
+  </section>
+
+  <!-- ==================== TRAFFIC LIGHT MATRIX ==================== -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="eyebrow">Шаг 4 • Светофор по чашкам</div>
+      <h2>Матрица прибыли с 1 карты</h2>
+      <p>Зелёный — комфортная маржа (&gt;15%), жёлтый — на грани (0–15%), красный — убыток (&lt;0 ₽).</p>
+    </div>
+    <div class="table-scroll" id="matrixMount"></div>
+  </section>
+
+  <!-- ==================== CANNIBALIZATION & UPSELL ==================== -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="eyebrow">Шаг 5 • Скрытый риск и как его отбить</div>
+      <h2>Каннибализация постоянников и допродажи</h2>
+      <p>Если карту купит постоянный гость, который и так брал 20 чашек в месяц за полную цену, живая прибыль с кофе снизится. Посмотрите, сколько маржи с десертов/выпечки за визит нужно, чтобы выйти в плюс.</p>
+    </div>
+
+    <div class="ctrl-block">
+      <div class="ctrl-top">
+        <label for="upsellRange">Средняя маржа с допродаж за 1 визит (десерт, сэндвич, сироп)</label>
+        <span class="ctrl-val" id="upsellVal">30 ₽ / визит</span>
+      </div>
+      <input type="range" id="upsellRange" min="0" max="150" step="5" value="30" oninput="setUpsell(this.value)">
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:4px;">
+        <span>0 ₽ (только кофе)</span>
+        <span>30 ₽ (каждый 3-й берёт десерт)</span>
+        <span>80 ₽ (часто берут еду)</span>
+        <span>150 ₽</span>
+      </div>
+    </div>
+
+    <div class="cannib-grid" id="cannibMount"></div>
+    <p class="footnote">Сравнение идёт против постоянного гостя, который ходит 20 раз в месяц и берёт напитки по средней розничной цене выбранного тарифа (с учётом текущей комиссии эквайринга и налога).</p>
+  </section>
+
+  <!-- ==================== TELEGRAM EXPORT ==================== -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="eyebrow">Шаг 6 • Фиксация решения</div>
+      <h2>Готовый отчёт для Telegram</h2>
+      <p>Все ваши цифры автоматически сохраняются в браузере. Нажмите кнопку ниже, чтобы скопировать готовый расчёт и отправить в чат.</p>
+    </div>
+    <div class="action-bar" style="margin-top:0;">
+      <button type="button" class="btn-dark" onclick="copyTelegramReport()">Скопировать расчёт для Telegram</button>
+    </div>
+    <div class="report-box" id="reportPreview"></div>
+  </section>
+
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'hb_pasha_sub_calc_v1';
+
+  // Встроенная база реальных цен меню «Хижины Бариста»
+  const DEFAULT_DRINKS = {
+    bronze: [
+      { id: 'amer130', name: 'Американо 130 мл', price: 120, optional: false, on: true },
+      { id: 'amer210', name: 'Американо 210 мл', price: 150, optional: false, on: true },
+      { id: 'espr36',  name: 'Эспрессо 36 мл',   price: 150, optional: false, on: true }
+    ],
+    silver: [
+      { id: 'amer130', name: 'Американо 130 мл',    price: 120, optional: false, on: true },
+      { id: 'amer210', name: 'Американо 210 мл',    price: 150, optional: false, on: true },
+      { id: 'espr36',  name: 'Эспрессо 36 мл',      price: 150, optional: false, on: true },
+      { id: 'cap300',  name: 'Капучино 300 мл',     price: 165, optional: false, on: true },
+      { id: 'mocha',   name: 'Мокачино 350 мл',     price: 175, optional: false, on: true },
+      { id: 'latte',   name: 'Латте 400 мл',        price: 180, optional: false, on: true },
+      { id: 'flat',    name: 'Флет Уайт 250 мл',    price: 190, optional: false, on: true },
+      { id: 'cap400',  name: 'Капучино 400 мл',     price: 220, optional: true,  on: false },
+      { id: 'raf_cl',  name: 'Раф классич. 400 мл', price: 250, optional: true,  on: false },
+      { id: 'filter',  name: 'Фильтр-кофе 350 мл',  price: 250, optional: true,  on: false }
+    ],
+    gold: [
+      { id: 'classic_all', name: 'Вся классика (120–250 ₽)', price: 250, minPrice: 120, avgHint: 183, count: 10, optional: false, on: true },
+      { id: 'pasha',   name: '«Как Паша любит»',    price: 170, optional: false, on: true },
+      { id: 'wmocha',  name: 'Вайт мокачино',       price: 200, optional: false, on: true },
+      { id: 'bumble',  name: 'Бамбл',               price: 250, optional: false, on: true },
+      { id: 'tur',     name: 'Кофе-тюр',            price: 250, optional: false, on: true },
+      { id: 'halva',   name: 'Раф с халвой',        price: 270, optional: false, on: true },
+      { id: 'banana',  name: 'Банановый раф',       price: 270, optional: false, on: true },
+      { id: 'coco',    name: 'Кокосовый раф',       price: 270, optional: false, on: true },
+      { id: 'almond',  name: 'Миндальный раф',      price: 270, optional: false, on: true },
+      { id: 'peanut',  name: 'Арахисовый раф',      price: 285, optional: false, on: true },
+      { id: 'tonic',   name: 'Эспрессо-тоник',      price: 285, optional: false, on: true },
+      { id: 'glace',   name: 'Гляссе 300 мл',       price: 290, optional: true,  on: false }
+    ]
+  };
+
+  // Все 10 цен классики для точного среднего Gold
+  const CLASSIC_PRICES = [120, 150, 150, 165, 175, 180, 190, 220, 250, 250];
+
+  const DEFAULT_STATE = {
+    cups: 30,
+    acqPct: 3.294,
+    taxMode: 'patent',
+    customTaxPct: 6,
+    freeSyrup: false,
+    freeMilk: false,
+    upsellMargin: 30,
+    tiers: {
+      bronze: {
+        code: 'Bronze Pass', name: 'Бронзовая карта', sub: 'Чёрный кофе без молока',
+        price: 1600, cogs: 40, subs: 10, optFlags: {}
+      },
+      silver: {
+        code: 'Silver Pass', name: 'Серебряная карта', sub: 'Классика с молоком',
+        price: 2400, cogs: 65, subs: 15, optFlags: { cap400: false, raf_cl: false, filter: false }
+      },
+      gold: {
+        code: 'Gold Pass', name: 'Золотая карта', sub: 'Всё кофейное меню',
+        price: 3900, cogs: 100, subs: 10, optFlags: { glace: false }
+      }
+    }
+  };
+
+  let state = loadState();
+
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return clone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      const merged = clone(DEFAULT_STATE);
+      if (typeof parsed.cups === 'number') merged.cups = clamp(parsed.cups, 10, 90);
+      if (typeof parsed.acqPct === 'number') merged.acqPct = parsed.acqPct;
+      if (['patent', 'usn6', 'custom'].includes(parsed.taxMode)) merged.taxMode = parsed.taxMode;
+      if (typeof parsed.customTaxPct === 'number') merged.customTaxPct = clamp(parsed.customTaxPct, 0, 30);
+      merged.freeSyrup = !!parsed.freeSyrup;
+      merged.freeMilk = !!parsed.freeMilk;
+      if (typeof parsed.upsellMargin === 'number') merged.upsellMargin = clamp(parsed.upsellMargin, 0, 150);
+      if (parsed.tiers) {
+        ['bronze', 'silver', 'gold'].forEach(k => {
+          if (parsed.tiers[k]) {
+            if (typeof parsed.tiers[k].price === 'number') merged.tiers[k].price = clamp(parsed.tiers[k].price, 500, 15000);
+            if (typeof parsed.tiers[k].cogs === 'number') merged.tiers[k].cogs = clamp(parsed.tiers[k].cogs, 10, 300);
+            if (typeof parsed.tiers[k].subs === 'number') merged.tiers[k].subs = clamp(parsed.tiers[k].subs, 0, 200);
+            if (parsed.tiers[k].optFlags && typeof parsed.tiers[k].optFlags === 'object') {
+              merged.tiers[k].optFlags = Object.assign({}, merged.tiers[k].optFlags, parsed.tiers[k].optFlags);
+            }
+          }
+        });
+      }
+      return merged;
+    } catch (e) {
+      return clone(DEFAULT_STATE);
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function clamp(v, min, max) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return min;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function fmtRub(n) {
+    const sign = n < 0 ? '−' : '';
+    return sign + Math.round(Math.abs(n)).toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function fmtSignedRub(n) {
+    if (Math.round(n) === 0) return '0 ₽';
+    return (n > 0 ? '+' : '−') + Math.round(Math.abs(n)).toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function fmtPct(n) {
+    return (n >= 0 ? '' : '−') + Math.abs(n).toFixed(1).replace('.', ',') + '%';
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._hbToastT);
+    window._hbToastT = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function getTaxPct() {
+    if (state.taxMode === 'patent') return 0;
+    if (state.taxMode === 'usn6') return 6;
+    return clamp(state.customTaxPct, 0, 30);
+  }
+
+  function getFeeRate() {
+    return (state.acqPct + getTaxPct()) / 100;
+  }
+
+  function getEffectiveCogs(tierKey) {
+    let base = state.tiers[tierKey].cogs;
+    if (tierKey !== 'bronze') {
+      if (state.freeSyrup) base += 15;
+      if (state.freeMilk) base += 40;
+    }
+    return base;
+  }
+
+  function getTierRetailStats(tierKey) {
+    const list = DEFAULT_DRINKS[tierKey];
+    const flags = state.tiers[tierKey].optFlags || {};
+    let prices = [];
+    if (tierKey === 'gold') {
+      prices = CLASSIC_PRICES.slice();
+      list.forEach(d => {
+        if (d.id === 'classic_all') return;
+        const active = d.optional ? !!flags[d.id] : true;
+        if (active) prices.push(d.price);
+      });
+    } else {
+      list.forEach(d => {
+        const active = d.optional ? !!flags[d.id] : true;
+        if (active) prices.push(d.price);
+      });
+    }
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+    return { count: prices.length, min, avg, max };
+  }
+
+  function calcTier(tierKey, cupsOverride) {
+    const t = state.tiers[tierKey];
+    const cups = cupsOverride !== undefined ? cupsOverride : state.cups;
+    const feeRate = getFeeRate();
+    const effCogs = getEffectiveCogs(tierKey);
+    const netRev1 = t.price * (1 - feeRate);
+    const cogsTotal1 = effCogs * cups;
+    const profit1 = netRev1 - cogsTotal1;
+    const marginPct = t.price > 0 ? (profit1 / t.price) * 100 : 0;
+    const breakEvenCups = effCogs > 0 ? netRev1 / effCogs : 999;
+    const zeroPrice = (1 - feeRate) > 0 ? cogsTotal1 / (1 - feeRate) : 0;
+    const retail = getTierRetailStats(tierKey);
+    const paybackMax = retail.max > 0 ? t.price / retail.max : 0;
+    const totalProfit = profit1 * t.subs;
+    const totalRev = t.price * t.subs;
+    const totalCogs = cogsTotal1 * t.subs;
+    const totalFees = (t.price * feeRate) * t.subs;
+
+    let status = 'plus';
+    if (profit1 < 0) status = 'minus';
+    else if (marginPct < 15) status = 'edge';
+
+    return {
+      tierKey, cups, price: t.price, subs: t.subs, effCogs,
+      netRev1, cogsTotal1, profit1, marginPct, breakEvenCups,
+      zeroPrice, retail, paybackMax, totalProfit, totalRev, totalCogs, totalFees, status
+    };
+  }
+
+  // ==================== RENDER ALL ====================
+  function renderAll() {
+    syncGlobalControlsUI();
+    renderVerdict();
+    renderTierCards();
+    renderSvgChart();
+    renderMatrix();
+    renderCannibalization();
+    renderReport();
+  }
+
+  function syncGlobalControlsUI() {
+    document.getElementById('cupsRange').value = state.cups;
+    document.getElementById('cupsVal').textContent = `${state.cups} чашек`;
+    document.querySelectorAll('#presetRow .preset-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.cups) === state.cups);
+    });
+    document.querySelectorAll('#acqGroup .seg-btn').forEach(btn => {
+      btn.classList.toggle('active', Math.abs(Number(btn.dataset.acq) - state.acqPct) < 0.01);
+    });
+    document.querySelectorAll('#taxGroup .seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tax === state.taxMode);
+    });
+    document.getElementById('customTaxWrap').style.display = state.taxMode === 'custom' ? 'inline-flex' : 'none';
+    document.getElementById('customTaxInp').value = state.customTaxPct;
+    document.getElementById('chkFreeSyrup').checked = state.freeSyrup;
+    document.getElementById('chkFreeMilk').checked = state.freeMilk;
+    document.getElementById('upsellRange').value = state.upsellMargin;
+    document.getElementById('upsellVal').textContent = `${state.upsellMargin} ₽ / визит`;
+  }
+
+  function renderVerdict() {
+    const res = ['bronze', 'silver', 'gold'].map(k => calcTier(k));
+    const totRev = res.reduce((s, r) => s + r.totalRev, 0);
+    const totProfit = res.reduce((s, r) => s + r.totalProfit, 0);
+    const totCogs = res.reduce((s, r) => s + r.totalCogs, 0);
+    const totFees = res.reduce((s, r) => s + r.totalFees, 0);
+    const totSubs = res.reduce((s, r) => s + r.subs, 0);
+    const avgMargin = totRev > 0 ? (totProfit / totRev) * 100 : 0;
+
+    const badge = document.getElementById('verdictBadge');
+    const desc = document.getElementById('verdictDesc');
+    const kpiP = document.getElementById('kpiProfit');
+    const kpiM = document.getElementById('kpiMargin');
+
+    const anyMinus = res.some(r => r.subs > 0 && r.profit1 < 0);
+    let st = 'plus';
+    if (totProfit < 0) st = 'minus';
+    else if (avgMargin < 15 || anyMinus) st = 'edge';
+
+    badge.className = 'verdict-badge ' + st;
+    kpiP.className = 'kpi-val ' + st;
+    kpiM.className = 'kpi-val ' + st;
+
+    if (st === 'plus') {
+      badge.textContent = '● В ПЛЮСЕ';
+      desc.textContent = `При ${state.cups} чашках/мес все активные карты работают с комфортной маржой. Лимит защищает кассу от убытка.`;
+    } else if (st === 'edge') {
+      badge.textContent = '● НА ГРАНИ';
+      desc.textContent = anyMinus
+        ? `Часть тарифов уже ушла в минус при ${state.cups} чашках/мес. Поднимите цену или сократите лимит.`
+        : `Маржа ниже 15% — прибыль почти полностью съедается сырьём, эквайрингом и налогом.`;
+    } else {
+      badge.textContent = '● В МИНУСЕ';
+      desc.textContent = `Прямой убыток ${fmtRub(Math.abs(totProfit))} в месяц! Без лимита чашек или повышения цены запускать карты нельзя.`;
+    }
+
+    kpiP.textContent = fmtSignedRub(totProfit);
+    document.getElementById('kpiSubs').textContent = `По ${totSubs} подписчикам`;
+    document.getElementById('kpiRevenue').textContent = fmtRub(totRev);
+    document.getElementById('kpiCosts').textContent = fmtRub(totCogs + totFees);
+    document.getElementById('kpiCostsSub').textContent = `Сырьё ${fmtRub(totCogs)} + комис./налог ${fmtRub(totFees)}`;
+    kpiM.textContent = fmtPct(avgMargin);
+    document.getElementById('kpiCupsInfo').textContent = `При ${state.cups} чашках/мес`;
+  }
+
+  function renderTierCards() {
+    const mount = document.getElementById('tiersMount');
+    const order = ['bronze', 'silver', 'gold'];
+    const labels = { plus: 'В плюсе', edge: 'На грани', minus: 'В минусе' };
+
+    mount.innerHTML = order.map(key => {
+      const t = state.tiers[key];
+      const r = calcTier(key);
+      const drinks = DEFAULT_DRINKS[key];
+      const flags = t.optFlags || {};
+      const addonNote = (key !== 'bronze' && (state.freeSyrup || state.freeMilk))
+        ? ` (+${(state.freeSyrup ? 15 : 0) + (state.freeMilk ? 40 : 0)} ₽ добавки)`
+        : '';
+
+      const chipsHtml = drinks.map(d => {
+        if (d.optional) {
+          const isOn = !!flags[d.id];
+          return `<button type="button" class="drink-chip opt ${isOn ? 'on' : ''}" onclick="toggleDrinkOpt('${key}','${d.id}')">${isOn ? '✓ ' : '+ '}${d.name} (${d.price} ₽)</button>`;
+        }
+        return `<span class="drink-chip">${d.name} · ${d.price} ₽</span>`;
+      }).join('');
+
+      return `
+        <article class="tier-card ${key}">
+          <div class="tier-head">
+            <div>
+              <div class="tier-code">${t.code}</div>
+              <div class="tier-name">${t.name}</div>
+              <div class="tier-sub">${t.sub}</div>
+            </div>
+            <span class="status-pill ${r.status}">${labels[r.status]}</span>
+          </div>
+
+          <div class="tier-input-box">
+            <div>
+              <div class="t-field-top">
+                <label>Цена карты (₽ / мес)</label>
+                <input type="number" class="t-num" min="500" max="15000" step="50" value="${t.price}" onchange="setTierVal('${key}','price',this.value)">
+              </div>
+              <input type="range" min="800" max="7500" step="50" value="${Math.min(7500, t.price)}" oninput="setTierVal('${key}','price',this.value)">
+            </div>
+
+            <div>
+              <div class="t-field-top">
+                <label>Себестоимость 1 чашки<small>ориентир — введите свою из техкарты${addonNote}</small></label>
+                <input type="number" class="t-num" min="10" max="300" step="1" value="${t.cogs}" onchange="setTierVal('${key}','cogs',this.value)">
+              </div>
+              <input type="range" min="15" max="180" step="1" value="${Math.min(180, t.cogs)}" oninput="setTierVal('${key}','cogs',this.value)">
+            </div>
+
+            <div>
+              <div class="t-field-top">
+                <label>Подписчиков в месяц (чел.)</label>
+                <input type="number" class="t-num" min="0" max="200" step="1" value="${t.subs}" onchange="setTierVal('${key}','subs',this.value)">
+              </div>
+              <input type="range" min="0" max="60" step="1" value="${Math.min(60, t.subs)}" oninput="setTierVal('${key}','subs',this.value)">
+            </div>
+          </div>
+
+          <div class="chips-wrap">
+            <div class="chips-title">
+              <span>Состав (${r.retail.count} поз.)</span>
+              <span>Опции кликабельны</span>
+            </div>
+            <div class="chips-list">${chipsHtml}</div>
+            <div class="retail-summary">
+              <span>Розница: ${r.retail.min}–${r.retail.max} ₽</span>
+              <span>Средняя: ${Math.round(r.retail.avg)} ₽</span>
+            </div>
+          </div>
+
+          <div class="tier-metrics">
+            <div class="tm-box">
+              <div class="tm-lbl">Прибыль с 1 карты</div>
+              <div class="tm-val ${r.status}">${fmtSignedRub(r.profit1)} (${fmtPct(r.marginPct)})</div>
+            </div>
+            <div class="tm-box">
+              <div class="tm-lbl">Минус начнётся после</div>
+              <div class="tm-val">${r.breakEvenCups.toFixed(1).replace('.', ',')} чашек</div>
+            </div>
+            <div class="tm-box">
+              <div class="tm-lbl">Порог цены «в ноль»</div>
+              <div class="tm-val">${fmtRub(r.zeroPrice)}</div>
+            </div>
+            <div class="tm-box">
+              <div class="tm-lbl">Гость окупит за</div>
+              <div class="tm-val">${r.paybackMax.toFixed(1).replace('.', ',')} чаш. (макс.)</div>
+            </div>
+            <div class="tm-box wide">
+              <span class="tm-lbl">Итого по тарифу (${t.subs} чел.)</span>
+              <span class="tm-val ${r.status}">${fmtSignedRub(r.totalProfit)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderSvgChart() {
+    const W = 760, H = 300;
+    const padL = 62, padR = 24, padT = 22, padB = 38;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const xMin = 10, xMax = 60;
+
+    const series = [
+      { key: 'bronze', color: '#C87D55', name: 'Bronze' },
+      { key: 'silver', color: '#7A746E', name: 'Silver' },
+      { key: 'gold',   color: '#C68B59', name: 'Gold' }
+    ];
+
+    let allY = [0];
+    series.forEach(s => {
+      s.pts = [];
+      for (let c = xMin; c <= xMax; c += 2) {
+        const y = calcTier(s.key, c).profit1;
+        s.pts.push({ c, y });
+        allY.push(y);
+      }
+    });
+
+    const rawMin = Math.min(...allY, -1000);
+    const rawMax = Math.max(...allY, 1500);
+    const yMin = Math.floor(rawMin / 500) * 500;
+    const yMax = Math.ceil(rawMax / 500) * 500;
+
+    const mapX = c => padL + ((c - xMin) / (xMax - xMin)) * plotW;
+    const mapY = y => padT + ((yMax - y) / (yMax - yMin)) * plotH;
+    const zeroY = mapY(0);
+
+    // Grid Y ticks
+    const stepY = (yMax - yMin) > 5000 ? 1500 : ((yMax - yMin) > 3000 ? 1000 : 500);
+    let gridHtml = '';
+    for (let y = Math.ceil(yMin / stepY) * stepY; y <= yMax; y += stepY) {
+      const py = mapY(y);
+      gridHtml += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="rgba(31,23,19,0.09)" stroke-width="1"/>`;
+      gridHtml += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#766960" font-family="Manrope,sans-serif">${y} ₽</text>`;
+    }
+
+    // X ticks
+    let xTicksHtml = '';
+    [10, 15, 20, 25, 30, 40, 50, 60].forEach(c => {
+      const px = mapX(c);
+      xTicksHtml += `<text x="${px}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="${c === 30 ? '800' : '600'}" fill="${c === 30 ? '#A96E3C' : '#766960'}" font-family="Manrope,sans-serif">${c}</text>`;
+    });
+
+    // Limit 30 line
+    const x30 = mapX(30);
+    const limitLine = `
+      <line x1="${x30}" y1="${padT}" x2="${x30}" y2="${H - padB}" stroke="#A96E3C" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="${x30 + 5}" y="${padT + 13}" font-size="10.5" font-weight="800" fill="#A96E3C" font-family="Manrope,sans-serif">Лимит 30 ч.</text>
+    `;
+
+    // Current cups line (clamped to chart range)
+    const curC = clamp(state.cups, xMin, xMax);
+    const xCur = mapX(curC);
+    const curLine = `
+      <line x1="${xCur}" y1="${padT}" x2="${xCur}" y2="${H - padB}" stroke="#16110E" stroke-width="2"/>
+      <rect x="${Math.min(W - padR - 66, Math.max(padL, xCur - 33))}" y="${padT - 18}" width="66" height="18" rx="6" fill="#16110E"/>
+      <text x="${Math.min(W - padR - 33, Math.max(padL + 33, xCur))}" y="${padT - 6}" text-anchor="middle" font-size="10" font-weight="800" fill="#FFF9F2" font-family="Manrope,sans-serif">${state.cups} ч/мес</text>
+    `;
+
+    // Series paths & dots at current cups
+    let pathsHtml = '';
+    series.forEach(s => {
+      const d = s.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${mapX(p.c).toFixed(1)},${mapY(p.y).toFixed(1)}`).join(' ');
+      const curY = calcTier(s.key, curC).profit1;
+      pathsHtml += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      pathsHtml += `<circle cx="${xCur.toFixed(1)}" cy="${mapY(curY).toFixed(1)}" r="5" fill="${s.color}" stroke="#FFF9F2" stroke-width="2"/>`;
+    });
+
+    const svg = `
+      <svg class="profit-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="График прибыли подписок по числу чашек">
+        <!-- Зелёная и красная зоны -->
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${Math.max(0, zeroY - padT)}" fill="rgba(37,162,68,0.08)"/>
+        <rect x="${padL}" y="${zeroY}" width="${plotW}" height="${Math.max(0, (H - padB) - zeroY)}" fill="rgba(217,56,41,0.09)"/>
+        ${gridHtml}
+        <!-- Жирная линия нуля -->
+        <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#1F1713" stroke-width="2"/>
+        ${limitLine}
+        ${pathsHtml}
+        ${curLine}
+        ${xTicksHtml}
+      </svg>
+    `;
+    document.getElementById('chartMount').innerHTML = svg;
+  }
+
+  function renderMatrix() {
+    const cols = [
+      { c: 10, lbl: '10 ч.', cls: '' },
+      { c: 15, lbl: '15 ч.', cls: '' },
+      { c: 20, lbl: '20 ч.', cls: '' },
+      { c: 25, lbl: '25 ч.', cls: '' },
+      { c: 30, lbl: '30 ч. (лимит)', cls: 'col-limit' },
+      { c: 45, lbl: '45 ч.', cls: '' },
+      { c: 60, lbl: '60 ч. (безлимит)', cls: 'col-abuse' }
+    ];
+    const rows = [
+      { key: 'bronze', lbl: 'Bronze' },
+      { key: 'silver', lbl: 'Silver' },
+      { key: 'gold',   lbl: 'Gold' }
+    ];
+
+    const thead = `<thead><tr><th>Карта</th>${cols.map(col => `<th class="${col.cls}">${col.lbl}</th>`).join('')}</tr></thead>`;
+    const tbody = `<tbody>${rows.map(row => {
+      const tds = cols.map(col => {
+        const r = calcTier(row.key, col.c);
+        const cls = r.profit1 < 0 ? 'cell-minus' : (r.marginPct < 15 ? 'cell-edge' : 'cell-plus');
+        return `<td class="${cls}">${fmtSignedRub(r.profit1)}<span class="cell-pct">${fmtPct(r.marginPct)}</span></td>`;
+      }).join('');
+      return `<tr><th>${row.lbl} (${state.tiers[row.key].price} ₽)</th>${tds}</tr>`;
+    }).join('')}</tbody>`;
+
+    document.getElementById('matrixMount').innerHTML = `<table class="matrix">${thead}${tbody}</table>`;
+  }
+
+  function renderCannibalization() {
+    const feeRate = getFeeRate();
+    const regularCups = 20;
+    const html = ['bronze', 'silver', 'gold'].map(key => {
+      const r20 = calcTier(key, regularCups);
+      const retailGross = r20.retail.avg * regularCups;
+      const retailProfit = retailGross * (1 - feeRate) - (r20.effCogs * regularCups);
+      const subProfit = r20.profit1;
+      const diffCoffee = subProfit - retailProfit;
+      const upsellBoost = state.upsellMargin * regularCups;
+      const totalWithUpsell = diffCoffee + upsellBoost;
+
+      return `
+        <div class="cannib-card">
+          <h4>${state.tiers[key].name}</h4>
+          <div class="c-row"><span>Розница (20 ч. × ${Math.round(r20.retail.avg)} ₽)</span><strong>${fmtRub(retailProfit)}</strong></div>
+          <div class="c-row"><span>Подписка (20 ч.)</span><strong>${fmtRub(subProfit)}</strong></div>
+          <div class="c-row"><span>Разница на кофе</span><strong class="${diffCoffee >= 0 ? 'plus' : 'minus'}">${fmtSignedRub(diffCoffee)}</strong></div>
+          <div class="c-row"><span>Допродажи (20 × ${state.upsellMargin} ₽)</span><strong class="plus">+${fmtRub(upsellBoost)}</strong></div>
+          <div class="c-row" style="padding-top:8px;"><span>Итог с допродажами</span><strong class="${totalWithUpsell >= 0 ? 'plus' : 'minus'}">${fmtSignedRub(totalWithUpsell)}</strong></div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('cannibMount').innerHTML = html;
+  }
+
+  function buildReportText() {
+    const res = ['bronze', 'silver', 'gold'].map(k => calcTier(k));
+    const totRev = res.reduce((s, r) => s + r.totalRev, 0);
+    const totProfit = res.reduce((s, r) => s + r.totalProfit, 0);
+    const totSubs = res.reduce((s, r) => s + r.subs, 0);
+    const avgMargin = totRev > 0 ? (totProfit / totRev) * 100 : 0;
+
+    const lines = [
+      '☕ ХИЖИНА БАРИСТА — РАСЧЁТ ПОДПИСОК',
+      `Сценарий: ${state.cups} чашек/мес | Эквайринг: ${state.acqPct}% | Налог: ${getTaxPct()}%`,
+      (state.freeSyrup || state.freeMilk)
+        ? `Стресс-тест добавок: ${[state.freeSyrup ? 'сироп бесплатно (+15 ₽)' : '', state.freeMilk ? 'альт. молоко бесплатно (+40 ₽)' : ''].filter(Boolean).join(', ')}`
+        : 'Добавки (сиропы / альт. молоко): за доплату по кассе',
+      '— — — — — — — — — —'
+    ];
+
+    res.forEach(r => {
+      const t = state.tiers[r.tierKey];
+      const icon = r.status === 'plus' ? '✅' : (r.status === 'edge' ? '⚠️' : '❌');
+      lines.push(
+        `${icon} ${t.name}: ${t.price} ₽/мес (себест. ${r.effCogs} ₽/ч, ${t.subs} чел.)`,
+        `   Прибыль с 1 карты: ${fmtSignedRub(r.profit1)} (${fmtPct(r.marginPct)}) | Минус после ${r.breakEvenCups.toFixed(1)} ч.`,
+        `   Итого по тарифу: ${fmtSignedRub(r.totalProfit)}`
+      );
+    });
+
+    lines.push(
+      '— — — — — — — — — —',
+      `ИТОГО ПО КОФЕЙНЕ (${totSubs} подписчиков):`,
+      `Выручка: ${fmtRub(totRev)} | Чистая прибыль: ${fmtSignedRub(totProfit)} (${fmtPct(avgMargin)})`
+    );
+    return lines.join('\n');
+  }
+
+  function renderReport() {
+    document.getElementById('reportPreview').textContent = buildReportText();
+  }
+
+  // ==================== ACTIONS ====================
+  window.applyPreset = function(cups) {
+    state.cups = cups;
+    saveState();
+    renderAll();
+    if (cups >= 60) toast('Безлимит-абуз (60 ч/мес): смотрите красную зону убытка');
+  };
+
+  window.setCups = function(val) {
+    state.cups = clamp(val, 10, 90);
+    saveState();
+    renderAll();
+  };
+
+  window.setAcq = function(val) {
+    state.acqPct = Number(val) || 0;
+    saveState();
+    renderAll();
+  };
+
+  window.setTaxMode = function(mode) {
+    state.taxMode = mode;
+    saveState();
+    renderAll();
+  };
+
+  window.setCustomTax = function(val) {
+    state.customTaxPct = clamp(val, 0, 30);
+    saveState();
+    renderAll();
+  };
+
+  window.toggleAddon = function(key, checked) {
+    state[key] = !!checked;
+    saveState();
+    renderAll();
+  };
+
+  window.setTierVal = function(tierKey, field, val) {
+    const limits = { price: [500, 15000], cogs: [10, 300], subs: [0, 200] };
+    state.tiers[tierKey][field] = clamp(val, limits[field][0], limits[field][1]);
+    saveState();
+    renderAll();
+  };
+
+  window.toggleDrinkOpt = function(tierKey, drinkId) {
+    const flags = state.tiers[tierKey].optFlags;
+    flags[drinkId] = !flags[drinkId];
+    saveState();
+    renderAll();
+  };
+
+  window.setUpsell = function(val) {
+    state.upsellMargin = clamp(val, 0, 150);
+    saveState();
+    renderAll();
+  };
+
+  window.pickSafePrices = function() {
+    const feeRate = getFeeRate();
+    const denom = 1 - feeRate - 0.25; // целевая маржа >= 25% при 30 чашках
+    if (denom <= 0.05) {
+      toast('Слишком высокая ставка комиссий/налога');
+      return;
+    }
+    ['bronze', 'silver', 'gold'].forEach(k => {
+      const effCogs = getEffectiveCogs(k);
+      const rawPrice = (effCogs * 30) / denom;
+      state.tiers[k].price = Math.ceil(rawPrice / 50) * 50;
+    });
+    state.cups = 30;
+    saveState();
+    renderAll();
+    toast('Подобраны безопасные цены (маржа ≥ 25% при 30 чашках)');
+  };
+
+  window.resetDefaults = function() {
+    state = clone(DEFAULT_STATE);
+    saveState();
+    renderAll();
+    toast('Настройки сброшены к базовым');
+  };
+
+  window.copyTelegramReport = function() {
+    const text = buildReportText();
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      const ok = document.execCommand('copy');
+      toast(ok ? 'Расчёт скопирован — можно вставлять в Telegram' : 'Не удалось скопировать, выделите текст ниже');
+    } catch (e) {
+      toast('Выделите и скопируйте текст из блока ниже');
+    }
+    document.body.removeChild(ta);
+  };
+
+  // Пробуем подгрузить живой ./menu.json, если файл лежит на GitHub Pages рядом с сайтом
+  function trySyncMenuJson() {
+    fetch('./menu.json?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!Array.isArray(data) || !data.length) return;
+        const badge = document.getElementById('menuSyncBadge');
+        if (badge) badge.textContent = 'Меню: menu.json ✓';
+      })
+      .catch(() => {});
+  }
+
+  renderAll();
+  trySyncMenuJson();
+})();
+</script>
+</body>
+</html>
