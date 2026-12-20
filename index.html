@@ -50,6 +50,61 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
   .serif { font-family: var(--serif); }
 
+  /* HB_SUB_CARDS_START */
+  .hb-sub-sec { margin-top: 22px; }
+  .hb-sub-eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--caramel-dark); font-weight: 800; }
+  .hb-sub-head h3 { font-family: var(--serif); font-size: 28px; line-height: 1.1; color: var(--ink); margin-top: 4px; }
+  .hb-sub-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .hb-sub-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+  @media (min-width: 720px) { .hb-sub-grid { grid-template-columns: 1fr 1fr; } }
+  .hb-sub-card {
+    position: relative; overflow: hidden; border-radius: 22px; padding: 20px;
+    color: #F7F2EC; box-shadow: var(--shadow-md);
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 242px;
+  }
+  .hb-sub-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 88% 14%, rgba(255,255,255,0.16), transparent 52%);
+  }
+  .hb-sub-card.silver {
+    background: linear-gradient(135deg, #2D2A27 0%, #443F3B 48%, #1C1917 100%);
+    border: 1px solid rgba(232, 226, 218, 0.34);
+  }
+  .hb-sub-card.gold {
+    background: linear-gradient(135deg, #251911 0%, #4B311B 48%, #16110E 100%);
+    border: 1px solid rgba(230, 184, 128, 0.54);
+    box-shadow: 0 14px 34px rgba(22, 17, 14, 0.28), inset 0 0 0 1px rgba(230, 184, 128, 0.14);
+  }
+  .hb-sub-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; }
+  .hb-sub-tier { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.9; }
+  .hb-sub-card.silver .hb-sub-tier { color: #E4DDD4; }
+  .hb-sub-card.gold .hb-sub-tier { color: #F1C992; }
+  .hb-sub-pill {
+    font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 99px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #F7F2EC;
+  }
+  .hb-sub-title { font-family: var(--serif); font-size: 27px; font-weight: 700; line-height: 1.1; margin-top: 12px; position: relative; }
+  .hb-sub-card.silver .hb-sub-title { color: #F2ECE4; }
+  .hb-sub-card.gold .hb-sub-title { color: #F7D8A8; }
+  .hb-sub-sub { font-size: 13px; color: rgba(247, 242, 236, 0.78); margin-top: 4px; position: relative; }
+  .hb-sub-list { list-style: none; margin: 14px 0 16px; display: grid; gap: 6px; font-size: 12.5px; color: rgba(247, 242, 236, 0.9); position: relative; }
+  .hb-sub-list li::before { content: "•"; margin-right: 7px; font-weight: 800; }
+  .hb-sub-card.silver .hb-sub-list li::before { color: #D7CFC5; }
+  .hb-sub-card.gold .hb-sub-list li::before { color: #E5B483; }
+  .hb-sub-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.13); padding-top: 12px; position: relative;
+  }
+  .hb-sub-price { font-size: 13px; font-weight: 800; color: #F7F2EC; }
+  .hb-sub-price span { display: block; font-size: 10.5px; font-weight: 500; color: rgba(247,242,236,0.65); }
+  .hb-sub-btn {
+    border-radius: 12px; padding: 9px 14px; font-size: 12px; font-weight: 800;
+    font-family: var(--sans); cursor: pointer; white-space: nowrap;
+  }
+  .hb-sub-card.silver .hb-sub-btn { background: rgba(242,236,228,0.14); color: #F5F0E9; border: 1px solid rgba(242,236,228,0.3); }
+  .hb-sub-card.gold .hb-sub-btn { background: linear-gradient(135deg, #E8BC8A, #C68B59); color: #16110E; border: none; }
+  /* HB_SUB_CARDS_END */
+
   /* ==================== TOP BAR ==================== */
   .topbar {
     position: sticky; top: 0; z-index: 50; height: var(--topbar-h);
@@ -1045,6 +1100,56 @@ footer, .footer {
       <button class="btn-dark" onclick="saveCardProfile()">Сохранить данные карты</button>
     </div>
 
+
+    <!-- HB_SUB_CARDS_START -->
+    <section class="hb-sub-sec" id="subCardsPreview">
+      <div class="hb-sub-head">
+        <div class="hb-sub-eyebrow">Клубные абонементы • Скоро запуск</div>
+        <h3>Кофейные карты на месяц</h3>
+        <p>Предпросмотр форматов Silver и Gold. Точные цены и условия появятся к старту.</p>
+      </div>
+      <div class="hb-sub-grid">
+        <article class="hb-sub-card silver">
+          <div>
+            <div class="hb-sub-top">
+              <span class="hb-sub-tier">Silver Pass</span>
+              <span class="hb-sub-pill">30 дней • Классика</span>
+            </div>
+            <div class="hb-sub-title">Серебряная карта</div>
+            <div class="hb-sub-sub">Классический кофе по месячной подписке</div>
+            <ul class="hb-sub-list">
+              <li>Базовые кофейные напитки меню</li>
+              <li>Срок действия — 1 месяц</li>
+              <li>Лимит и список позиций уточняются</li>
+            </ul>
+          </div>
+          <div class="hb-sub-foot">
+            <div class="hb-sub-price">Цена уточняется<span>абонемент на 30 дней</span></div>
+            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Серебряная карта скоро появится в продаже')">Скоро запуск</button>
+          </div>
+        </article>
+        <article class="hb-sub-card gold">
+          <div>
+            <div class="hb-sub-top">
+              <span class="hb-sub-tier">Gold Pass</span>
+              <span class="hb-sub-pill">30 дней • Всё кофейное</span>
+            </div>
+            <div class="hb-sub-title">Золотая карта</div>
+            <div class="hb-sub-sub">Полный выбор кофейного меню на месяц</div>
+            <ul class="hb-sub-list">
+              <li>Классика, авторские и сезонные напитки</li>
+              <li>Срок действия — 1 месяц</li>
+              <li>Лимит и условия добавок уточняются</li>
+            </ul>
+          </div>
+          <div class="hb-sub-foot">
+            <div class="hb-sub-price">Цена уточняется<span>абонемент на 30 дней</span></div>
+            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Золотая карта скоро появится в продаже')">Скоро запуск</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- HB_SUB_CARDS_END -->
 </div>
 </div>
 
