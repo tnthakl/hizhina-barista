@@ -56,7 +56,7 @@
   .hb-sub-head h3 { font-family: var(--serif); font-size: 28px; line-height: 1.1; color: var(--ink); margin-top: 4px; }
   .hb-sub-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
   .hb-sub-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
-  @media (min-width: 720px) { .hb-sub-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 720px) { .hb-sub-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
   .hb-sub-card {
     position: relative; overflow: hidden; border-radius: 22px; padding: 20px;
     color: #F7F2EC; box-shadow: var(--shadow-md);
@@ -65,6 +65,10 @@
   .hb-sub-card::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(circle at 88% 14%, rgba(255,255,255,0.16), transparent 52%);
+  }
+  .hb-sub-card.bronze {
+    background: linear-gradient(135deg, #2A1712 0%, #522B1E 48%, #1A0F0C 100%);
+    border: 1px solid rgba(214, 146, 108, 0.48);
   }
   .hb-sub-card.silver {
     background: linear-gradient(135deg, #2D2A27 0%, #443F3B 48%, #1C1917 100%);
@@ -77,6 +81,7 @@
   }
   .hb-sub-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; }
   .hb-sub-tier { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.9; }
+  .hb-sub-card.bronze .hb-sub-tier { color: #E6A987; }
   .hb-sub-card.silver .hb-sub-tier { color: #E4DDD4; }
   .hb-sub-card.gold .hb-sub-tier { color: #F1C992; }
   .hb-sub-pill {
@@ -84,11 +89,13 @@
     background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #F7F2EC;
   }
   .hb-sub-title { font-family: var(--serif); font-size: 27px; font-weight: 700; line-height: 1.1; margin-top: 12px; position: relative; }
+  .hb-sub-card.bronze .hb-sub-title { color: #F0C1A3; }
   .hb-sub-card.silver .hb-sub-title { color: #F2ECE4; }
   .hb-sub-card.gold .hb-sub-title { color: #F7D8A8; }
   .hb-sub-sub { font-size: 13px; color: rgba(247, 242, 236, 0.78); margin-top: 4px; position: relative; }
   .hb-sub-list { list-style: none; margin: 14px 0 16px; display: grid; gap: 6px; font-size: 12.5px; color: rgba(247, 242, 236, 0.9); position: relative; }
   .hb-sub-list li::before { content: "•"; margin-right: 7px; font-weight: 800; }
+  .hb-sub-card.bronze .hb-sub-list li::before { color: #D99672; }
   .hb-sub-card.silver .hb-sub-list li::before { color: #D7CFC5; }
   .hb-sub-card.gold .hb-sub-list li::before { color: #E5B483; }
   .hb-sub-foot {
@@ -101,6 +108,7 @@
     border-radius: 12px; padding: 9px 14px; font-size: 12px; font-weight: 800;
     font-family: var(--sans); cursor: pointer; white-space: nowrap;
   }
+  .hb-sub-card.bronze .hb-sub-btn { background: rgba(230,169,135,0.16); color: #F6DFD0; border: 1px solid rgba(230,169,135,0.36); }
   .hb-sub-card.silver .hb-sub-btn { background: rgba(242,236,228,0.14); color: #F5F0E9; border: 1px solid rgba(242,236,228,0.3); }
   .hb-sub-card.gold .hb-sub-btn { background: linear-gradient(135deg, #E8BC8A, #C68B59); color: #16110E; border: none; }
   /* HB_SUB_CARDS_END */
@@ -1106,9 +1114,28 @@ footer, .footer {
       <div class="hb-sub-head">
         <div class="hb-sub-eyebrow">Клубные абонементы • Скоро запуск</div>
         <h3>Кофейные карты на месяц</h3>
-        <p>Предпросмотр форматов Silver и Gold. Точные цены и условия появятся к старту.</p>
+        <p>Предпросмотр форматов Bronze, Silver и Gold. Точные цены и условия появятся к старту.</p>
       </div>
       <div class="hb-sub-grid">
+        <article class="hb-sub-card bronze">
+          <div>
+            <div class="hb-sub-top">
+              <span class="hb-sub-tier">Bronze Pass</span>
+              <span class="hb-sub-pill">30 дней • Без молока</span>
+            </div>
+            <div class="hb-sub-title">Бронзовая карта</div>
+            <div class="hb-sub-sub">Чёрный кофе без молока на месяц</div>
+            <ul class="hb-sub-list">
+              <li>Только 2 позиции: Эспрессо и Американо</li>
+              <li>Срок действия — 1 месяц</li>
+              <li>Лимит по чашкам уточняется</li>
+            </ul>
+          </div>
+          <div class="hb-sub-foot">
+            <div class="hb-sub-price">Цена уточняется<span>абонемент на 30 дней</span></div>
+            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Бронзовая карта скоро появится в продаже')">Скоро запуск</button>
+          </div>
+        </article>
         <article class="hb-sub-card silver">
           <div>
             <div class="hb-sub-top">
