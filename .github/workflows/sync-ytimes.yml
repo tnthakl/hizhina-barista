@@ -15,6 +15,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,6 +31,20 @@ jobs:
         run: |
           python3 sync_ytimes.py
           python3 normalize_menu.py
+
+      - name: Validate menu and image assets
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          cats = json.loads(Path("menu.json").read_text(encoding="utf-8"))
+          assert isinstance(cats, list) and sum(len(c.get("items", [])) for c in cats) > 0, "Empty menu.json"
+          for p in Path("img").rglob("*"):
+              if p.is_file():
+                  assert p.suffix.lower() in (".webp", ".jpg", ".jpeg", ".png"), f"Unexpected file in img/: {p}"
+                  assert p.stat().st_size <= 5 * 1024 * 1024, f"File too large in img/: {p}"
+          print("[OK] Validation passed")
+          PY
 
       - name: Commit updated menu and photos
         run: |

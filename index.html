@@ -1318,6 +1318,15 @@ const PHOTO = {
   "water": "img/water.webp"
 };
 
+function safeImgUrl(u) {
+  const s = String(u || "").trim();
+  if (/^img\/[A-Za-z0-9._\/-]+(?:\?[A-Za-z0-9=&._-]+)?$/.test(s) && !s.includes("..")) return s;
+  if (/^https:\/\/[^\s"'<>`]+$/.test(s)) return s;
+  return "img/cappuccino.webp";
+}
+function safeGuid(g) {
+  return String(g || "").replace(/[^A-Za-z0-9_-]/g, "");
+}
 function escHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -1659,8 +1668,8 @@ function renderHeroBest() {
     const it = findItem(id);
     if (!it || !Array.isArray(it.vars) || !it.vars.length) return "";
     return `
-      <div class="best-row" onclick="openItem('${it.guid}')">
-        <img src="${it.img}" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
+      <div class="best-row" onclick="openItem('${safeGuid(it.guid)}')">
+        <img src="${safeImgUrl(it.img)}" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
         <div class="best-row-info">
           <div class="best-row-name">${escHtml(it.name)}</div>
           <div class="best-row-sub">${escHtml(it.vars[0].lbl)} • ${escHtml(it.desc)}</div>
@@ -1781,18 +1790,18 @@ function renderMenu() {
 
       const actionBtn = qty > 0 && !it.isDrink && it.vars.length === 1
         ? `<div class="inline-stepper" onclick="event.stopPropagation()">
-             <button onclick="quickDelta('${it.guid}', -1)">−</button>
-             <span>${qty}</span>
-             <button onclick="quickDelta('${it.guid}', 1)">+</button>
+             <button onclick="quickDelta('${safeGuid(it.guid)}', -1)">−</button>
+             <span>${Number(qty) || 0}</span>
+             <button onclick="quickDelta('${safeGuid(it.guid)}', 1)">+</button>
            </div>`
-        : `<button class="p-buy-btn" onclick="event.stopPropagation(); quickBuy('${it.guid}')">${qty > 0 ? `Ещё (${qty})` : "+ В заказ"}</button>`;
+        : `<button class="p-buy-btn" onclick="event.stopPropagation(); quickBuy('${safeGuid(it.guid)}')">${qty > 0 ? `Ещё (${Number(qty) || 0})` : "+ В заказ"}</button>`;
 
       html += `
-        <article class="p-card" onclick="openItem('${it.guid}')">
+        <article class="p-card" onclick="openItem('${safeGuid(it.guid)}')">
           <div class="p-media">
-            <img src="${it.img}" loading="lazy" decoding="async" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
+            <img src="${safeImgUrl(it.img)}" loading="lazy" decoding="async" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
             ${badge}
-            <button class="p-fav ${isFav ? 'active' : ''}" onclick="toggleFav('${it.guid}', event)" aria-label="В избранное">${isFav ? '♥' : '♡'}</button>
+            <button class="p-fav ${isFav ? 'active' : ''}" onclick="toggleFav('${safeGuid(it.guid)}', event)" aria-label="В избранное">${isFav ? '♥' : '♡'}</button>
           </div>
           <div class="p-body">
             <div class="p-name">${escHtml(it.name)}</div>
@@ -2140,15 +2149,15 @@ function renderCart() {
 
   list.innerHTML = S.cart.map((x, i) => `
     <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);">
-      <img src="${x.img}" alt="${escHtml(x.name)}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="imgFallback(this)">
+      <img src="${safeImgUrl(x.img)}" alt="${escHtml(x.name)}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="imgFallback(this)">
       <div style="flex:1;min-width:0;">
         <div style="font-size:13px;font-weight:800;">${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? `<span class="cart-mode-tag">В зале</span>` : ""}</div>
         ${x.modTxt ? `<div style="font-size:11px;color:var(--muted);">${escHtml(x.modTxt)}</div>` : ""}
-        <div style="font-size:13px;font-weight:800;color:var(--caramel-dark);">${(x.baseP + x.modP) * x.qty} ₽</div>
+        <div style="font-size:13px;font-weight:800;color:var(--caramel-dark);">${(Number(x.baseP) + Number(x.modP)) * (Number(x.qty) || 0)} ₽</div>
       </div>
       <div class="inline-stepper">
         <button onclick="cartQty(${i},-1)">−</button>
-        <span>${x.qty}</span>
+        <span>${Number(x.qty) || 0}</span>
         <button onclick="cartQty(${i},1)">+</button>
       </div>
     </div>
@@ -2737,8 +2746,8 @@ function renderOrders() {
     <div class="card-paper" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;">
       <div style="min-width:0;">
         <div style="font-size:11px;color:var(--muted);">${escHtml(h.id)} • ${escHtml(h.at)}${h.mode ? ` • ${escHtml(h.mode)}` : ""}</div>
-        <div style="font-size:13px;font-weight:700;margin-top:2px;">${h.items.map(x => `${x.qty}× ${escHtml(x.name)}`).join(", ")}</div>
-        <strong style="font-size:13px;color:var(--caramel-dark);">${h.total} ₽</strong>${h.disc > 0 ? `<span style="font-size:11px;color:var(--green);font-weight:700;margin-left:6px;">−${h.disc} ₽${h.promo ? " (" + escHtml(h.promo) + ")" : ""}</span>` : ""}
+        <div style="font-size:13px;font-weight:700;margin-top:2px;">${h.items.map(x => `${Number(x.qty) || 0}× ${escHtml(x.name)}`).join(", ")}</div>
+        <strong style="font-size:13px;color:var(--caramel-dark);">${Number(h.total) || 0} ₽</strong>${Number(h.disc) > 0 ? `<span style="font-size:11px;color:var(--green);font-weight:700;margin-left:6px;">−${Number(h.disc) || 0} ₽${h.promo ? " (" + escHtml(h.promo) + ")" : ""}</span>` : ""}
       </div>
       <button class="p-buy-btn" onclick="reOrder(${i})">Повторить</button>
     </div>`).join("") : `<div class="card-paper" style="margin-top:0;color:var(--muted);font-size:13px;">Здесь появятся прошлые заказы для повтора в 1 тап.</div>`;

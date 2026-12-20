@@ -1,16 +1,25 @@
+import hashlib
 import html
+import ipaddress
 import json
 import os
 import re
+import socket
 import ssl
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 TOKEN = os.environ.get("YTIMES_TOKEN", "").strip()
 SHOP_GUID = os.environ.get("YTIMES_SHOP_GUID", "e98b1863-786a-4ca7-9f2a-05c7ba25c2b5").strip()
-API_URL = f"https://api.ytimes.ru/ex/menu/item/list?shopGuid={SHOP_GUID}"
+if not re.fullmatch(r"[0-9a-fA-F-]{8,64}", SHOP_GUID):
+    print("[ERR] Некорректный формат YTIMES_SHOP_GUID.")
+    sys.exit(1)
+API_URL = f"https://api.ytimes.ru/ex/menu/item/list?shopGuid={urllib.parse.quote(SHOP_GUID, safe='-')}"
+MAX_IMG_BYTES = 5 * 1024 * 1024
+MAX_JSON_BYTES = 10 * 1024 * 1024
 
 if not TOKEN:
     print("[ERR] Переменная YTIMES_TOKEN не задана.")
@@ -128,11 +137,16 @@ def clean_desc(raw: str) -> str:
     if not raw:
         return ""
     s = str(raw)
+    for _ in range(3):
+        unesc = html.unescape(s)
+        if unesc == s:
+            break
+        s = unesc
     s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
     s = re.sub(r"<li[^>]*>", "• ", s, flags=re.I)
     s = re.sub(r"</li>", "\n", s, flags=re.I)
     s = re.sub(r"<[^>]+>", " ", s)
-    s = html.unescape(s)
+    s = s.replace("<", "").replace(">", "")
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in s.splitlines()]
     return "\n".join(ln for ln in lines if ln)
 
@@ -197,36 +211,113 @@ def load_index_metadata():
     return by_guid, by_name
 
 
+def is_safe_https_url(url: str) -> bool:
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except Exception:
+        return False
+    if parsed.scheme.lower() != "https" or not parsed.hostname:
+        return False
+    if parsed.username or parsed.password:
+        return False
+    port = parsed.port or 443
+    if port != 443:
+        return False
+    try:
+        infos = socket.getaddrinfo(parsed.hostname, port, type=socket.SOCK_STREAM)
+    except OSError:
+        return False
+    if not infos:
+        return False
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(info[4][0])
+        except ValueError:
+            return False
+        if not ip.is_global:
+            return False
+    return True
+
+
+def detect_image_ext(data: bytes) -> str:
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return ".webp"
+    return ""
+
+
+def is_safe_local_img(path_str: str) -> bool:
+    if not path_str or not isinstance(path_str, str):
+        return False
+    if any(ch in path_str for ch in ("?", "#", "\\", "\x00")):
+        return False
+    p = Path(path_str)
+    if p.is_absolute() or p.suffix.lower() not in (".webp", ".jpg", ".jpeg", ".png"):
+        return False
+    try:
+        base = Path("img").resolve()
+        resolved = p.resolve()
+        resolved.relative_to(base)
+        return resolved.is_file() and resolved.stat().st_size > 0
+    except Exception:
+        return False
+
+
+class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        hops = getattr(req, "_safe_hops", 0)
+        if hops >= 2:
+            raise urllib.error.HTTPError(newurl, code, "Too many redirects", headers, fp)
+        target = urllib.parse.urljoin(req.full_url, newurl)
+        if not is_safe_https_url(target):
+            raise urllib.error.HTTPError(target, 403, "Blocked unsafe redirect", headers, fp)
+        new_req = super().redirect_request(req, fp, code, msg, headers, target)
+        if new_req is not None:
+            new_req._safe_hops = hops + 1
+        return new_req
+
+
 def cache_image(image_link: str, item_guid: str, ctx: ssl.SSLContext) -> str:
     if not image_link or not isinstance(image_link, str):
         return ""
     url = image_link.strip()
-    if not url.startswith("http"):
-        return url
+    if not is_safe_https_url(url):
+        return ""
 
-    parsed = urllib.parse.urlparse(url)
-    ext = Path(parsed.path).suffix.lower()
-    if ext not in (".png", ".jpg", ".jpeg", ".webp"):
-        ext = ".png"
-
-    safe_id = re.sub(r"[^a-zA-Z0-9]", "", item_guid or "") or re.sub(r"[^a-zA-Z0-9]", "", Path(parsed.path).stem)
+    safe_id = re.sub(r"[^a-zA-Z0-9]", "", item_guid or "")[:48]
+    if not safe_id:
+        safe_id = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
     img_dir = Path("img")
     img_dir.mkdir(parents=True, exist_ok=True)
-    local_path = img_dir / f"yt_{safe_id}{ext}"
 
-    if local_path.exists() and local_path.stat().st_size > 0:
-        return local_path.as_posix()
+    for cand_ext in (".webp", ".jpg", ".png"):
+        cand = img_dir / f"yt_{safe_id}{cand_ext}"
+        if cand.exists() and cand.stat().st_size > 500:
+            return cand.as_posix()
 
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=ctx),
+        SafeRedirectHandler(),
+    )
     req = urllib.request.Request(url, headers={"User-Agent": "HizhinaBaristaSync/1.0"})
     try:
-        with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
-            data = resp.read()
-            if data and len(data) > 500:
-                local_path.write_bytes(data)
-                return local_path.as_posix()
+        with opener.open(req, timeout=15) as resp:
+            data = resp.read(MAX_IMG_BYTES + 1)
+            if not data or len(data) <= 500 or len(data) > MAX_IMG_BYTES:
+                return ""
+            ext = detect_image_ext(data)
+            if not ext:
+                return ""
+            local_path = img_dir / f"yt_{safe_id}{ext}"
+            tmp_path = local_path.with_suffix(ext + ".tmp")
+            tmp_path.write_bytes(data)
+            tmp_path.replace(local_path)
+            return local_path.as_posix()
     except Exception:
-        pass
-    return url
+        return ""
 
 
 def is_stopped(node: dict) -> bool:
@@ -362,7 +453,7 @@ def collect_section_items(node: dict, cat_name: str, by_guid: dict, by_name: dic
                     break
 
         local_hd = EXACT_PHOTO_MAP.get(n_key) or meta.get("img") or ""
-        if local_hd and Path(local_hd).exists():
+        if is_safe_local_img(local_hd):
             img = local_hd
         else:
             cached_img = cache_image(raw_item.get("imageLink") or "", guid, ctx)
@@ -405,7 +496,10 @@ def main():
         method="GET",
     )
     with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
-        payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+        raw_bytes = resp.read(MAX_JSON_BYTES + 1)
+        if len(raw_bytes) > MAX_JSON_BYTES:
+            raise RuntimeError("Ответ API YTimes превысил лимит размера.")
+        payload = json.loads(raw_bytes.decode("utf-8", errors="replace"))
 
     if not payload.get("success"):
         raise RuntimeError(f"Ошибка API YTimes: {payload.get('error')}")
