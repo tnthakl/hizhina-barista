@@ -17,13 +17,13 @@ if not TOKEN:
     sys.exit(1)
 
 SEASON_WORDS = (
-    "зимн", "новогод", "мандарин", "имбирн", "прянич",
+    "зимн", "новогод", "мандарин в шоколаде", "имбирн", "прянич",
     "хвойн", "глинтвейн", "елов", "рождеств", "снежн"
 )
 
 
 def norm_name(s: str) -> str:
-    s = str(s or "").lower().replace("ё", "е")
+    s = str(s or "").lower().replace("ё", "е").replace("э", "е")
     s = re.sub(r"[^a-zа-я0-9]+", "", s)
     return re.sub(r"([а-я])\1+", r"\1", s)
 
@@ -83,7 +83,7 @@ RAW_PHOTO_MAP = {
     "Кокосовый раф": "img/raf_coconut.webp",
     "Банановый раф": "img/raf_banana.webp",
     "Миндальный раф": "img/raf_almond.webp",
-    "Как Паша любит": "img/pasha_special.webp",
+    "Как Паша любит": "img/pasha_special_v2.webp",
     "Кофе-тюр": "img/coffee_tur.webp",
     "Медовик трюфелный": "img/medovik_truffle_real.jpg",
     "Медовик трюфельный": "img/medovik_truffle_real.jpg",
@@ -238,13 +238,20 @@ def is_stopped(node: dict) -> bool:
     return False
 
 
+def parse_price(raw_p) -> int:
+    if raw_p is None or isinstance(raw_p, bool):
+        return 0
+    try:
+        p = int(round(float(str(raw_p).strip().replace(",", "."))))
+        return p if p > 0 else 0
+    except (ValueError, TypeError, OverflowError):
+        return 0
+
+
 def build_variants(node: dict, is_good: bool):
     item_guid = str(node.get("guid") or "")
     if is_good:
-        raw_p = node.get("price")
-        if raw_p is None:
-            return []
-        price = int(round(float(raw_p)))
+        price = parse_price(node.get("price"))
         if price <= 0:
             return []
         return [{
@@ -258,12 +265,12 @@ def build_variants(node: dict, is_good: bool):
 
     type_list = node.get("typeList") or []
     if not type_list:
-        raw_p = node.get("price")
-        if raw_p is not None and float(raw_p) > 0:
+        price = parse_price(node.get("price"))
+        if price > 0:
             return [{
                 "ml": 0,
                 "lbl": "Стандарт",
-                "p": int(round(float(raw_p))),
+                "p": price,
                 "disc": True,
                 "inG": item_guid,
                 "toG": item_guid,
@@ -275,10 +282,7 @@ def build_variants(node: dict, is_good: bool):
     for vr in type_list:
         if not isinstance(vr, dict) or is_stopped(vr):
             continue
-        raw_p = vr.get("price")
-        if raw_p is None:
-            continue
-        price = int(round(float(raw_p)))
+        price = parse_price(vr.get("price"))
         if price <= 0:
             continue
 
@@ -362,7 +366,7 @@ def collect_section_items(node: dict, cat_name: str, by_guid: dict, by_name: dic
             img = local_hd
         else:
             cached_img = cache_image(raw_item.get("imageLink") or "", guid, ctx)
-            img = cached_img or local_hd or "img/cappuccino.webp"
+            img = cached_img or "img/cappuccino.webp"
 
         desc = clean_desc(raw_item.get("description") or "") or meta.get("desc") or ""
 
@@ -428,10 +432,13 @@ def main():
     if total_items == 0:
         raise RuntimeError("Выгрузка вернула 0 активных позиций — menu.json не перезаписан.")
 
-    Path("menu.json").write_text(
+    out_path = Path("menu.json")
+    tmp_path = out_path.with_suffix(".json.tmp")
+    tmp_path.write_text(
         json.dumps(categories, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    tmp_path.replace(out_path)
     print(f"[OK] Синхронизировано разделов: {len(categories)}, активных позиций: {total_items}")
 
 

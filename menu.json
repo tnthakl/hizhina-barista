@@ -432,8 +432,7 @@
         "name": "Чай «Мандарин-базилик»",
         "img": "img/tea_mandarin.webp",
         "tags": [
-          "SWEET",
-          "NEWYEAR"
+          "SWEET"
         ],
         "isDrink": true,
         "desc": "Цитрусово-пряный чай в чайнике 600 мл.",
@@ -1021,7 +1020,7 @@
       {
         "guid": "950a833b-abb9-42bb-b8e4-14c40ef3ff82",
         "name": "Как Паша любит",
-        "img": "img/pasha_special.webp",
+        "img": "img/pasha_special_v2.webp",
         "tags": [
           "HIT",
           "STRONG"
