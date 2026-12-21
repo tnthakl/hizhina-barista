@@ -1006,7 +1006,6 @@ footer, .footer {
     <div class="hero-bg"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="hero-eyebrow">Унеча • Луначарского, 1а • 10-й кофе бесплатно</span>
         <h1>Утро начинается<br>с <em>честного кофе</em></h1>
         <p class="hero-lead">Свежеобжаренное зерно, авторские рафы, домашняя кондитерка и предзаказ без очереди в кофейню «Хижина Бариста».</p>
         <div class="hero-actions">
@@ -3227,7 +3226,7 @@ init();
 
       const eyebrow = hero.querySelector('.hero-eyebrow');
       if (eyebrow && !eyebrow.dataset.nyDone) {
-        eyebrow.textContent = 'УНЕЧА • ЛУНАЧАРСКОГО 1А • НОВОГОДНЕЕ МЕНЮ';
+        eyebrow.remove();
         eyebrow.dataset.nyDone = '1';
       }
     }
