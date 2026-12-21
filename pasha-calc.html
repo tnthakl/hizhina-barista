@@ -438,9 +438,9 @@
         <strong>Будни 5/2</strong>
         <span>20 чашек / мес</span>
       </button>
-      <button type="button" class="preset-btn active" data-cups="30" onclick="applyPreset(30)">
+      <button type="button" class="preset-btn active" data-cups="31" onclick="applyPreset(30)">
         <strong>Лимит 1 / день</strong>
-        <span>30 чашек / мес (реком.)</span>
+        <span>31 чашек / мес (реком.)</span>
       </button>
       <button type="button" class="preset-btn danger-preset" data-cups="60" onclick="applyPreset(60)">
         <strong>Безлимит-абуз</strong>
@@ -598,7 +598,7 @@
 (function() {
   'use strict';
 
-  const STORAGE_KEY = 'hb_pasha_sub_calc_v1';
+  const STORAGE_KEY = 'hb_pasha_sub_calc_v2';
 
   // Встроенная база реальных цен меню «Хижины Бариста»
   const DEFAULT_DRINKS = {
@@ -615,7 +615,7 @@
       { id: 'mocha',   name: 'Мокачино 350 мл',     price: 175, optional: false, on: true },
       { id: 'latte',   name: 'Латте 400 мл',        price: 180, optional: false, on: true },
       { id: 'flat',    name: 'Флет Уайт 250 мл',    price: 190, optional: false, on: true },
-      { id: 'cap400',  name: 'Капучино 400 мл',     price: 220, optional: true,  on: false },
+      { id: 'cap400',  name: 'Капучино 400 мл',     price: 220, optional: true,  on: true },
       { id: 'raf_cl',  name: 'Раф классич. 400 мл', price: 250, optional: true,  on: false },
       { id: 'filter',  name: 'Фильтр-кофе 350 мл',  price: 250, optional: true,  on: false }
     ],
@@ -639,8 +639,8 @@
   const CLASSIC_PRICES = [120, 150, 150, 165, 175, 180, 190, 220, 250, 250];
 
   const DEFAULT_STATE = {
-    cups: 30,
-    acqPct: 3.294,
+    cups: 31,
+    acqPct: 4.636,
     taxMode: 'patent',
     customTaxPct: 6,
     freeSyrup: false,
@@ -648,16 +648,16 @@
     upsellMargin: 30,
     tiers: {
       bronze: {
-        code: 'Bronze Pass', name: 'Бронзовая карта', sub: 'Чёрный кофе без молока',
-        price: 1600, cogs: 40, subs: 10, optFlags: {}
+        code: 'Bronze Pass', name: 'Базовый', sub: 'Чёрный кофе без молока',
+        price: 1990, cogs: 35, subs: 10, optFlags: {}
       },
       silver: {
-        code: 'Silver Pass', name: 'Серебряная карта', sub: 'Классика с молоком',
-        price: 2400, cogs: 65, subs: 15, optFlags: { cap400: false, raf_cl: false, filter: false }
+        code: 'Silver Pass', name: 'Молочный', sub: 'Классика с молоком',
+        price: 3370, cogs: 58, subs: 10, optFlags: { cap400: true, raf_cl: false, filter: false }
       },
       gold: {
-        code: 'Gold Pass', name: 'Золотая карта', sub: 'Всё кофейное меню',
-        price: 3900, cogs: 100, subs: 10, optFlags: { glace: false }
+        code: 'Gold Pass', name: 'Всё включено', sub: 'Всё кофейное меню',
+        price: 4225, cogs: 73, subs: 10, optFlags: { glace: false }
       }
     }
   };
