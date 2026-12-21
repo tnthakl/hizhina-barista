@@ -855,6 +855,73 @@ footer, .footer {
   .slider-val-edit input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .hb-sub-list li.hb-sub-inherit { font-weight: 700; color: #FFF8F0; }
 </style>
+<style id="hb-sub-info-css">
+  .hb-sub-list li.hb-sub-inherit { font-weight: 700; color: #FFF8F0; }
+  .hb-sub-guide-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    background: var(--white); border: 1.5px solid rgba(198,139,89,0.45);
+    color: var(--caramel-dark); border-radius: 99px; padding: 7px 14px;
+    font-family: var(--sans); font-size: 12px; font-weight: 800; cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .hb-sub-card-more {
+    align-self: flex-start; margin: -6px 0 12px; padding: 0;
+    background: none; border: none; color: rgba(247,242,236,0.78);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    position: relative;
+  }
+  .hb-sub-trust {
+    margin-top: 14px; background: var(--white); border: 1px solid var(--line);
+    border-radius: 18px; padding: 14px 15px; box-shadow: var(--shadow-sm);
+  }
+  .hb-sub-trust-row {
+    display: flex; flex-wrap: wrap; gap: 8px 14px;
+    font-size: 12px; font-weight: 700; color: var(--ink);
+  }
+  .hb-sub-trust-row span { display: inline-flex; align-items: center; gap: 5px; }
+  .hb-sub-trust-row span::before { content: "✓"; color: var(--green); font-weight: 900; }
+  .hb-sub-trust-btn {
+    width: 100%; margin-top: 12px; background: var(--espresso); color: #FFF8F0;
+    border: none; border-radius: 13px; padding: 12px 14px;
+    font-family: var(--sans); font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .hb-info-lead { font-size: 13.5px; line-height: 1.5; color: var(--ink); margin-top: 8px; }
+  .hb-info-sec { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--caramel-dark); margin: 18px 0 8px; }
+  .hb-info-steps { display: grid; gap: 9px; }
+  .hb-info-step {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px;
+  }
+  .hb-info-num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: var(--espresso); color: #E5B483; font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .hb-info-step strong { display: block; font-size: 13px; color: var(--ink); }
+  .hb-info-step p { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .hb-info-tiers { display: grid; gap: 8px; }
+  .hb-info-tier {
+    background: var(--white); border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 11px 12px; transition: border-color 0.2s, background 0.2s;
+  }
+  .hb-info-tier.hl { border-color: var(--caramel); background: #FFFBF5; }
+  .hb-info-tier-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .hb-info-tier strong { font-size: 13.5px; color: var(--ink); }
+  .hb-info-tier span { font-size: 12.5px; font-weight: 800; color: var(--caramel-dark); white-space: nowrap; }
+  .hb-info-tier p { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .hb-faq { display: grid; gap: 7px; }
+  .hb-faq details { background: var(--white); border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+  .hb-faq summary {
+    list-style: none; padding: 11px 13px; font-size: 13px; font-weight: 700; color: var(--ink);
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .hb-faq summary::-webkit-details-marker { display: none; }
+  .hb-faq summary::after { content: "+"; font-size: 17px; font-weight: 700; color: var(--caramel-dark); flex-shrink: 0; }
+  .hb-faq details[open] summary::after { content: "−"; }
+  .hb-faq details p { font-size: 12.5px; color: var(--muted); line-height: 1.45; padding: 0 13px 12px; }
+  .hb-info-foot { margin-top: 14px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.4; }
+</style>
 </head>
 <body>
 
@@ -1143,19 +1210,21 @@ footer, .footer {
         <div class="hb-sub-eyebrow">Кофейный абонемент • Скоро запуск</div>
         <h3>Твой кофе без границ</h3>
         <p>1 напиток в день на 31 день по именной карте + скидка 10% на второй кофе и выпечку.</p>
+        <button type="button" class="hb-sub-guide-link" onclick="openSubInfo('all')">Как это работает? Подробнее →</button>
       </div>
       <div class="hb-sub-grid">
         <article class="hb-sub-card bronze">
           <div>
             <div class="hb-sub-top"><span class="hb-sub-tier">Bronze Pass</span><span class="hb-sub-pill">31 день • 1 в день</span></div>
             <div class="hb-sub-title">Базовый</div>
-            <div class="hb-sub-sub">Чёрный кофе без молока</div>
+            <div class="hb-sub-sub">Всё классическое меню кофейни</div>
             <ul class="hb-sub-list">
-              <li>Эспрессо и Американо</li>
+              <li>Всё классическое меню (все позиции из вкладки «Классика»)</li>
               <li>1 напиток в день, 31 день с покупки</li>
               <li>−10% на второй кофе и выпечку</li>
               <li>Именная карта по номеру телефона</li>
             </ul>
+            <button type="button" class="hb-sub-card-more" onclick="openSubInfo('bronze')">Подробнее о карте →</button>
           </div>
           <div class="hb-sub-foot">
             <div class="hb-sub-price">1 990 ₽<span>абонемент на 31 день</span></div>
@@ -1172,6 +1241,7 @@ footer, .footer {
               <li>Капучино и Латте</li>
               <li>Флет Уайт и Мокачино</li>
             </ul>
+            <button type="button" class="hb-sub-card-more" onclick="openSubInfo('silver')">Подробнее о карте →</button>
           </div>
           <div class="hb-sub-foot">
             <div class="hb-sub-price">3 370 ₽<span>абонемент на 31 день</span></div>
@@ -1188,12 +1258,22 @@ footer, .footer {
               <li>Авторские рафы и сезонные напитки</li>
               <li>Все остальные напитки из меню</li>
             </ul>
+            <button type="button" class="hb-sub-card-more" onclick="openSubInfo('gold')">Подробнее о карте →</button>
           </div>
           <div class="hb-sub-foot">
             <div class="hb-sub-price">4 225 ₽<span>абонемент на 31 день</span></div>
             <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Абонемент «Всё включено» (4 225 ₽ / 31 день) скоро появится в продаже')">Скоро запуск</button>
           </div>
         </article>
+      </div>
+      <div class="hb-sub-trust">
+        <div class="hb-sub-trust-row">
+          <span>31 день с даты покупки</span>
+          <span>Без скрытых автосписаний</span>
+          <span>Личная карта по номеру</span>
+          <span>−10% на второй кофе и выпечку</span>
+        </div>
+        <button type="button" class="hb-sub-trust-btn" onclick="openSubInfo('all')">Почитать подробнее — честно и без мелкого шрифта</button>
       </div>
     </section>
     <!-- HB_SUB_CARDS_END -->
@@ -1361,6 +1441,75 @@ footer, .footer {
     </div>
   </div>
 </div>
+
+<!-- HB_SUB_MODAL_START -->
+<div class="modal-bg" id="modSubInfo" onclick="closeBg(event,'modSubInfo')">
+  <div class="sheet" style="padding-top:16px;">
+    <div class="sheet-pad">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:var(--caramel-dark);font-weight:800;">Без мелкого шрифта • По-дружески</div>
+          <h3 class="serif" style="font-size:28px;line-height:1.08;margin-top:2px;">Как работает абонемент</h3>
+        </div>
+        <button type="button" onclick="closeModal('modSubInfo')" style="background:var(--cream-deep);border:none;width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;color:var(--ink);flex-shrink:0;" aria-label="Закрыть">✕</button>
+      </div>
+
+      <p class="hb-info-lead">Привет! Мы не хотим вручать тебе карту со словами «вот 31 кофе, разбирайся сам». Поэтому честно и просто рассказываем, как всё устроено, чтобы ты спокойно выбрал то, что подходит именно тебе — и не переживал ни за один рубль.</p>
+
+      <div class="hb-info-sec">Как всё происходит — 4 шага</div>
+      <div class="hb-info-steps">
+        <div class="hb-info-step"><div class="hb-info-num">1</div><div><strong>Выбираешь свой привычный ритм</strong><p>Берёшь ту карту, куда входит кофе, который ты и так пьёшь чаще всего — без переплат за лишнее.</p></div></div>
+        <div class="hb-info-step"><div class="hb-info-num">2</div><div><strong>Карта привязывается к твоему номеру</strong><p>Никаких пластиковых карточек, которые теряются в куртке. Действует честные 31 день с даты покупки — купишь 20-го, ходишь до 20-го следующего месяца.</p></div></div>
+        <div class="hb-info-step"><div class="hb-info-num">3</div><div><strong>Заходишь за кофе раз в день</strong><p>На Луначарского, 1а просто называешь бариста свой 4-значный код дня из вкладки «Карта» (или номер телефона). Можно с собой или в зале.</p></div></div>
+        <div class="hb-info-step"><div class="hb-info-num">4</div><div><strong>Захотел ещё — получаешь −10%</strong><p>На второй напиток в этот же день и на любую выпечку с витрины сразу действует скидка 10%. Удобно, если заглянул с другом или к кофе хочется десерт.</p></div></div>
+      </div>
+
+      <div class="hb-info-sec">Когда карта себя окупает</div>
+      <div class="hb-info-tiers">
+        <div class="hb-info-tier" id="subInfoTier-bronze">
+          <div class="hb-info-tier-top"><strong>Bronze · Базовый</strong><span>1 990 ₽ / 31 день</span></div>
+          <p>Входит всё классическое меню (вкладка «Классика»). На примере чёрного кофе (120–150 ₽) карта окупается примерно за 14–17 чашек — всё остальное время пьёшь в плюс.</p>
+        </div>
+        <div class="hb-info-tier" id="subInfoTier-silver">
+          <div class="hb-info-tier-top"><strong>Silver · Молочный</strong><span>3 370 ₽ / 31 день</span></div>
+          <p>Молочная классика (Капучино, Латте, Флет Уайт, Мокачино). Окупается примерно с 16–18 чашек (для Флет Уайт 190 ₽ и Капучино 400 мл 220 ₽) — если заходишь 4–5 раз в неделю, экономия очевидна.</p>
+        </div>
+        <div class="hb-info-tier" id="subInfoTier-gold">
+          <div class="hb-info-tier-top"><strong>Gold · Всё включено</strong><span>4 225 ₽ / 31 день</span></div>
+          <p>Классика, авторские рафы и остальные напитки меню. Например, при любимом Арахисовом рафе или Эспрессо-тонике (285 ₽) карта отбивается уже на 15-й чашке.</p>
+        </div>
+      </div>
+
+      <div class="hb-info-sec">Частые страхи — отвечаем по-честному</div>
+      <div class="hb-faq">
+        <details open>
+          <summary>А если я заболею или пропущу пару дней?</summary>
+          <p>Никаких штрафов и чувства вины. Правило простое: 1 напиток в день, и пропущенные дни не копятся «на потом». Поэтому советуем честно: если заглядываешь к нам хотя бы 15–18 раз в месяц — бери, точно выгодно. Если бываешь редко, лучше просто копи чашки по обычной карте гостя (10-й кофе бесплатно) — так для тебя выгоднее.</p>
+        </details>
+        <details>
+          <summary>С карты потом тайно спишут деньги за следующий месяц?</summary>
+          <p>Нет. Мы не любим скрытые подписки: когда пройдут 31 день, ты сам решаешь, нужна ли карта снова. Никаких неожиданных списаний.</p>
+        </details>
+        <details>
+          <summary>А вдруг кто-то чужой назовёт мой номер и заберёт кофе?</summary>
+          <p>Карта именная и привязана к твоему номеру телефона и ежедневному 4-значному коду дня, который обновляется каждые сутки прямо в приложении.</p>
+        </details>
+        <details>
+          <summary>Сиропы, альтернативное молоко и добавки входят?</summary>
+          <p>Точный список добавок и особых позиций зафиксируем к старту продаж, чтобы не завышать цену карты для всех. Всё покажем заранее прямо здесь, без сюрпризов на кассе.</p>
+        </details>
+        <details>
+          <summary>Что если я ошибусь с картой или что-то пойдёт не так?</summary>
+          <p>Никаких ботов и долгих заявок. Просто подойди к бариста на Луначарского, 1а — мы живые люди, всё спокойно подскажем и решим по-человечески.</p>
+        </details>
+      </div>
+
+      <button type="button" class="btn-dark" onclick="closeModal('modSubInfo')">Всё понятно, спасибо!</button>
+      <div class="hb-info-foot">Сейчас это предпросмотр — оплата пока закрыта, ничего не списывается.<br>Как только откроем продажи, сразу напишем здесь.</div>
+    </div>
+  </div>
+</div>
+<!-- HB_SUB_MODAL_END -->
 
 <!-- ==================== MODAL: REVIEW SHIELD ==================== -->
 <div class="modal-bg" id="modReview" onclick="closeBg(event,'modReview')">
@@ -3386,6 +3535,28 @@ window.addEventListener("load", function(){
     });
   }, 1500);
 });
+</script>
+<script id="hb-sub-info-js">
+function openSubInfo(tier) {
+  if (typeof haptic === 'function') haptic('light');
+  ['bronze', 'silver', 'gold'].forEach(function(k) {
+    var el = document.getElementById('subInfoTier-' + k);
+    if (el) el.classList.toggle('hl', k === tier);
+  });
+  if (typeof openModal === 'function') {
+    openModal('modSubInfo');
+  } else {
+    var m = document.getElementById('modSubInfo');
+    if (m) { m.classList.add('open'); document.body.classList.add('modal-open'); }
+  }
+  if (tier && tier !== 'all') {
+    setTimeout(function() {
+      var target = document.getElementById('subInfoTier-' + tier);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 180);
+  }
+}
+window.openSubInfo = openSubInfo;
 </script>
 </body>
 </html>
