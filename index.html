@@ -837,6 +837,24 @@ footer, .footer {
   display: block !important;
 }
 </style>
+<style id="hb-ui-tweaks">
+  .mnav-btn { flex: 1; min-width: 0; padding: 6px 2px !important; }
+  .mnav-dot { right: calc(50% - 16px) !important; }
+  #mn-favs.active svg { stroke: var(--red) !important; fill: rgba(217, 56, 41, 0.14); }
+  .slider-val-edit {
+    display: inline-flex; align-items: center; gap: 2px;
+    background: var(--cream); border: 1.5px solid var(--line); border-radius: 9px;
+    padding: 2px 7px; color: var(--caramel-dark); font-weight: 800; cursor: text;
+  }
+  .slider-val-edit:focus-within { border-color: var(--caramel); background: var(--white); }
+  .slider-val-edit input {
+    width: 34px; border: none; background: transparent; color: var(--caramel-dark);
+    font: inherit; text-align: right; outline: none; -moz-appearance: textfield;
+  }
+  .slider-val-edit input::-webkit-outer-spin-button,
+  .slider-val-edit input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .hb-sub-list li.hb-sub-inherit { font-weight: 700; color: #FFF8F0; }
+</style>
 </head>
 <body>
 
@@ -867,6 +885,7 @@ footer, .footer {
     <nav class="desktop-links">
       <a href="#menu" id="dn-menu" class="active" onclick="switchView('menu'); return false;">Меню</a>
       <a href="#guide" id="dn-guide" onclick="switchView('guide'); return false;">Подбор вкуса</a>
+      <a href="#favs" id="dn-favs" onclick="switchView('favs'); return false;">Избранное</a>
       <a href="#card" id="dn-card" onclick="switchView('card'); return false;">Карта гостя</a>
       <a href="#orders" id="dn-orders" onclick="switchView('orders'); return false;">Заказы и контакты</a>
     </nav>
@@ -986,7 +1005,6 @@ footer, .footer {
   <!-- Menu Title -->
   <div class="wrap" id="menu-anchor">
     <div class="section-title-block">
-      <small>Меню кофейни • Луначарского, 1а</small>
       <h2>Меню <em>Хижины Бариста</em></h2>
     </div>
   </div>
@@ -1002,7 +1020,6 @@ footer, .footer {
     <div class="tabs-scroll" id="moodTabsMount">
       <button class="mood-pill active" data-mood="ALL" onclick="setMood('ALL', this)">Все вкусы</button>
       <button class="mood-pill" data-mood="HIT" onclick="setMood('HIT', this)">Хиты</button>
-      <button class="mood-pill" data-mood="FAV" onclick="setMood('FAV', this)">Избранное</button>
       <button class="mood-pill" data-mood="STRONG" onclick="setMood('STRONG', this)">Бодрит</button>
       <button class="mood-pill" data-mood="SWEET" onclick="setMood('SWEET', this)">Сладкое</button>
       <button class="mood-pill" data-mood="COLD" onclick="setMood('COLD', this)">Холодное</button>
@@ -1042,15 +1059,15 @@ footer, .footer {
 
     <div class="card-paper">
       <div class="slider-row">
-        <div class="slider-top"><span>Крепость кофе</span><span id="gStrongVal">60%</span></div>
+        <div class="slider-top"><span>Крепость кофе</span><label class="slider-val-edit"><input type="number" id="gStrongVal" min="0" max="100" inputmode="numeric" value="60" onfocus="this.select()" oninput="setGuideNum('gStrong',this)" onblur="commitGuideNum('gStrong',this)"><span>%</span></label></div>
         <input type="range" id="gStrong" min="0" max="100" value="60" oninput="calcSommelier()">
       </div>
       <div class="slider-row">
-        <div class="slider-top"><span>Сладость</span><span id="gSweetVal">50%</span></div>
+        <div class="slider-top"><span>Сладость</span><label class="slider-val-edit"><input type="number" id="gSweetVal" min="0" max="100" inputmode="numeric" value="50" onfocus="this.select()" oninput="setGuideNum('gSweet',this)" onblur="commitGuideNum('gSweet',this)"><span>%</span></label></div>
         <input type="range" id="gSweet" min="0" max="100" value="50" oninput="calcSommelier()">
       </div>
       <div class="slider-row">
-        <div class="slider-top"><span>Молочность / сливки</span><span id="gMilkVal">65%</span></div>
+        <div class="slider-top"><span>Молочность / сливки</span><label class="slider-val-edit"><input type="number" id="gMilkVal" min="0" max="100" inputmode="numeric" value="65" onfocus="this.select()" oninput="setGuideNum('gMilk',this)" onblur="commitGuideNum('gMilk',this)"><span>%</span></label></div>
         <input type="range" id="gMilk" min="0" max="100" value="65" oninput="calcSommelier()">
       </div>
       <div class="opt-list" style="margin-top:14px;">
@@ -1062,6 +1079,17 @@ footer, .footer {
 
     <div class="cat-group-head"><h3>Идеально подойдут</h3><span>Топ-3</span></div>
     <div id="guideResults"></div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 2.5: ИЗБРАННОЕ ==================== -->
+<div class="view-panel" id="view-favs">
+  <div class="wrap" style="padding-top:18px;">
+    <div class="section-title-block" style="margin-top:6px;">
+      <small>Любимые напитки и десерты</small>
+      <h2>Ваше <em>избранное</em></h2>
+    </div>
+    <div id="favsMount"></div>
   </div>
 </div>
 
@@ -1140,10 +1168,9 @@ footer, .footer {
             <div class="hb-sub-title">Молочный</div>
             <div class="hb-sub-sub">Эспрессо и классика с молоком</div>
             <ul class="hb-sub-list">
-              <li>Эспрессо, Американо, Капучино, Латте, Флет Уайт, Мокачино</li>
-              <li>1 напиток в день, 31 день с покупки</li>
-              <li>−10% на второй кофе и выпечку</li>
-              <li>Именная карта по номеру телефона</li>
+              <li class="hb-sub-inherit">Всё то же самое, что в Bronze, плюс:</li>
+              <li>Капучино и Латте</li>
+              <li>Флет Уайт и Мокачино</li>
             </ul>
           </div>
           <div class="hb-sub-foot">
@@ -1157,10 +1184,9 @@ footer, .footer {
             <div class="hb-sub-title">Всё включено</div>
             <div class="hb-sub-sub">Полный ассортимент напитков меню</div>
             <ul class="hb-sub-list">
-              <li>Все напитки из меню кофейни</li>
-              <li>1 напиток в день, 31 день с покупки</li>
-              <li>−10% на второй кофе и выпечку</li>
-              <li>Именная карта по номеру телефона</li>
+              <li class="hb-sub-inherit">Всё то же самое, что в Silver, плюс:</li>
+              <li>Авторские рафы и сезонные напитки</li>
+              <li>Все остальные напитки из меню</li>
             </ul>
           </div>
           <div class="hb-sub-foot">
@@ -1213,6 +1239,11 @@ footer, .footer {
   <button class="mnav-btn" id="mn-guide" onclick="switchView('guide')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
     <span>Подбор</span>
+  </button>
+  <button class="mnav-btn" id="mn-favs" onclick="switchView('favs')">
+    <span class="mnav-dot" id="favBadge"></span>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>Избранное</span>
   </button>
   <button class="mnav-btn" id="mn-card" onclick="switchView('card')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -1444,11 +1475,17 @@ const PHOTO = {
   "water": "img/water.webp"
 };
 
-function safeImgUrl(u) {
+function itemPlaceholderSrc(label) {
+  const safe = escHtml(label || "Хижина Бариста");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2A1E17"/><stop offset="100%" stop-color="#4A3222"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="148" r="34" fill="none" stroke="#E5B483" stroke-width="2.5" opacity="0.65"/><text x="200" y="156" text-anchor="middle" fill="#E5B483" font-family="Georgia,serif" font-size="24" font-weight="700">ХБ</text><text x="200" y="232" text-anchor="middle" fill="#FFF8F0" font-family="Georgia,serif" font-size="23" font-weight="700">${safe}</text><text x="200" y="266" text-anchor="middle" fill="#E5B483" font-family="sans-serif" font-size="14" opacity="0.82">Фото скоро появится</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function safeImgUrl(u, label) {
   const s = String(u || "").trim();
+  if (s === "__NO_PHOTO__") return itemPlaceholderSrc(label);
   if (/^img\/[A-Za-z0-9._\/-]+(?:\?[A-Za-z0-9=&._-]+)?$/.test(s) && !s.includes("..")) return s;
   if (/^https:\/\/[^\s"'<>`]+$/.test(s)) return s;
-  return "img/cappuccino.webp";
+  return itemPlaceholderSrc(label);
 }
 function safeGuid(g) {
   return String(g || "").replace(/[^A-Za-z0-9_-]/g, "");
@@ -1795,7 +1832,7 @@ function renderHeroBest() {
     if (!it || !Array.isArray(it.vars) || !it.vars.length) return "";
     return `
       <div class="best-row" onclick="openItem('${safeGuid(it.guid)}')">
-        <img src="${safeImgUrl(it.img)}" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
+        <img src="${safeImgUrl(it.img, it.name)}" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
         <div class="best-row-info">
           <div class="best-row-name">${escHtml(it.name)}</div>
           <div class="best-row-sub">${escHtml(it.vars[0].lbl)} • ${escHtml(it.desc)}</div>
@@ -1817,6 +1854,7 @@ function switchView(v) {
   const dn = document.getElementById("dn-" + v);
   if (dn) dn.classList.add("active");
   if (v === "card") renderCard();
+  if (v === "favs") renderFavs();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1925,7 +1963,7 @@ function renderMenu() {
       html += `
         <article class="p-card" onclick="openItem('${safeGuid(it.guid)}')">
           <div class="p-media">
-            <img src="${safeImgUrl(it.img)}" loading="lazy" decoding="async" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
+            <img src="${safeImgUrl(it.img, it.name)}" loading="lazy" decoding="async" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
             ${badge}
             <button class="p-fav ${isFav ? 'active' : ''}" onclick="toggleFav('${safeGuid(it.guid)}', event)" aria-label="В избранное">${isFav ? '♥' : '♡'}</button>
           </div>
@@ -1948,7 +1986,53 @@ function renderMenu() {
       <div>Ничего не найдено по текущему фильтру</div>
       <button class="btn-outline" style="max-width:220px;margin:12px auto 0;" onclick="resetAllFilters()">Сбросить фильтры</button>
     </div>`;
+  if (typeof renderFavs === "function") renderFavs();
 }
+
+function renderFavs() {
+  const mount = document.getElementById("favsMount");
+  const badge = document.getElementById("favBadge");
+  const items = [];
+  const seen = new Set();
+  MENU.forEach(cat => (cat.items || []).forEach(it => {
+    if (it && S.favs.includes(it.guid) && !seen.has(it.guid)) {
+      seen.add(it.guid);
+      items.push(it);
+    }
+  }));
+  if (badge) badge.classList.toggle("show", items.length > 0);
+  if (!mount) return;
+  if (!items.length) {
+    mount.innerHTML = `<div class="card-paper" style="text-align:center;color:var(--muted);padding:26px 18px;">
+      <div style="font-size:15px;font-weight:800;color:var(--ink);">В избранном пока пусто</div>
+      <p style="font-size:12.5px;margin-top:6px;">Нажмите ♡ на любом напитке или десерте в меню — он сразу появится здесь.</p>
+      <button class="btn-caramel" style="margin-top:14px;" onclick="switchView('menu')">Открыть меню</button>
+    </div>`;
+    return;
+  }
+  mount.innerHTML = `<div class="cat-group-head" style="margin-top:8px;"><h3>Сохранённые позиции</h3><span>${items.length} поз.</span></div><div class="products-grid">` + items.map(it => {
+    const v0 = it.vars[0];
+    const qty = getItemQtyInCart(it.guid);
+    const b = it.inOnly ? `<span class="p-badge inonly">В зале</span>` : (it.tags && it.tags.includes("HIT") ? `<span class="p-badge hit">Хит</span>` : "");
+    const btn = qty > 0 && !it.isDrink && it.vars.length === 1
+      ? `<div class="inline-stepper" onclick="event.stopPropagation()"><button onclick="quickDelta('${safeGuid(it.guid)}',-1)">−</button><span>${Number(qty)||0}</span><button onclick="quickDelta('${safeGuid(it.guid)}',1)">+</button></div>`
+      : `<button class="p-buy-btn" onclick="event.stopPropagation(); quickBuy('${safeGuid(it.guid)}')">${qty > 0 ? `Ещё (${Number(qty)||0})` : "+ В заказ"}</button>`;
+    return `<article class="p-card" onclick="openItem('${safeGuid(it.guid)}')">
+      <div class="p-media">
+        <img src="${safeImgUrl(it.img, it.name)}" loading="lazy" decoding="async" alt="${escHtml(it.name)}" onerror="imgFallback(this)">
+        ${b}
+        <button class="p-fav active" onclick="toggleFav('${safeGuid(it.guid)}', event)" aria-label="Убрать из избранного">♥</button>
+      </div>
+      <div class="p-body">
+        <div class="p-name">${escHtml(it.name)}</div>
+        <div class="p-sub">${escHtml(it.vars.map(v => v.lbl).join(" • "))}</div>
+        <div class="p-desc-short">${escHtml(it.desc)}</div>
+        <div class="p-bottom"><span class="p-price">${it.vars.length > 1 ? "от " : ""}${v0.p} ₽</span>${btn}</div>
+      </div>
+    </article>`;
+  }).join("") + `</div>`;
+}
+window.renderFavs = renderFavs;
 
 function quickBuy(guid) {
   const it = findItem(guid);
@@ -1994,7 +2078,7 @@ function openItem(guid) {
     }
   } else {
     if (_ph) _ph.classList.remove("is-poster");
-    if (img.getAttribute("src") !== it.img) img.src = it.img;
+    const _isrc = safeImgUrl(it.img, it.name); if (img.getAttribute("src") !== _isrc) img.src = _isrc;
   }
   img.onerror = () => imgFallback(img, it.name);
 
@@ -2275,7 +2359,7 @@ function renderCart() {
 
   list.innerHTML = S.cart.map((x, i) => `
     <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);">
-      <img src="${safeImgUrl(x.img)}" alt="${escHtml(x.name)}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="imgFallback(this)">
+      <img src="${safeImgUrl(x.img, x.name)}" alt="${escHtml(x.name)}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;" onerror="imgFallback(this)">
       <div style="flex:1;min-width:0;">
         <div style="font-size:13px;font-weight:800;">${escHtml(x.name)} (${escHtml(x.vol)})${x.inOnly ? `<span class="cart-mode-tag">В зале</span>` : ""}</div>
         ${x.modTxt ? `<div style="font-size:11px;color:var(--muted);">${escHtml(x.modTxt)}</div>` : ""}
@@ -2316,7 +2400,7 @@ function renderCart() {
       window._upItem = target;
       const upImgEl = document.getElementById("upImg");
       const upNameEl = document.getElementById("upName");
-      if (upImgEl) upImgEl.src = target.img || "";
+      if (upImgEl) upImgEl.src = safeImgUrl(target.img, target.name);
       if (upNameEl) upNameEl.textContent = `${target.name} • ${target.vars[0].p} ₽`;
     } else {
       window._upItem = null;
@@ -2671,13 +2755,30 @@ function setGuideTemp(t) {
   document.getElementById({ ANY:"gtAny", HOT:"gtHot", COLD:"gtCold" }[t]).classList.add("selected");
   calcSommelier();
 }
+function setGuideNum(rangeId, inp) {
+  const raw = String(inp.value || "").replace(/[^\d]/g, "");
+  if (raw === "") return;
+  const v = Math.max(0, Math.min(100, parseInt(raw, 10)));
+  if (parseInt(raw, 10) > 100) inp.value = v;
+  const r = document.getElementById(rangeId);
+  if (r) r.value = v;
+  calcSommelier();
+}
+function commitGuideNum(rangeId, inp) {
+  const v = Math.max(0, Math.min(100, parseInt(inp.value, 10) || 0));
+  inp.value = v;
+  const r = document.getElementById(rangeId);
+  if (r) r.value = v;
+  calcSommelier();
+}
 function calcSommelier() {
   const st = +document.getElementById("gStrong").value;
   const sw = +document.getElementById("gSweet").value;
   const mk = +document.getElementById("gMilk").value;
-  document.getElementById("gStrongVal").textContent = st + "%";
-  document.getElementById("gSweetVal").textContent = sw + "%";
-  document.getElementById("gMilkVal").textContent = mk + "%";
+  [["gStrongVal", st], ["gSweetVal", sw], ["gMilkVal", mk]].forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (el && document.activeElement !== el) el.value = v;
+  });
   const arr = [];
   MENU.forEach(c => c.items.forEach(it => {
     if (!it.taste || !Array.isArray(it.vars) || !it.vars.length) return;
@@ -2690,7 +2791,7 @@ function calcSommelier() {
   arr.sort((a, b) => b.pct - a.pct);
   document.getElementById("guideResults").innerHTML = arr.slice(0, 3).map(r => `
     <div class="match-item" onclick="openItem('${safeGuid(r.it.guid)}')">
-      <img src="${safeImgUrl(r.it.img)}" alt="${escHtml(r.it.name)}" onerror="imgFallback(this)">
+      <img src="${safeImgUrl(r.it.img, r.it.name)}" alt="${escHtml(r.it.name)}" onerror="imgFallback(this)">
       <div style="flex:1;min-width:0;">
         <span class="match-badge">${r.pct}% совпадение</span>
         <div style="font-size:15px;font-weight:800;">${escHtml(r.it.name)}</div>
@@ -3237,6 +3338,17 @@ init();
       var valid = arr.filter(function(c) { return c && typeof c.name === 'string' && Array.isArray(c.items) && c.items.length > 0; });
       if (!valid.length) return;
       MENU = valid;
+      MENU.forEach(function(cat) {
+        (cat.items || []).forEach(function(it) {
+          var nm = String((it && it.name) || "").toLowerCase();
+          var im = String((it && it.img) || "").trim();
+          if (!im || (im === "img/cappuccino.webp" && nm.indexOf("капучин") === -1)) {
+            if (/син[ао]бон|синнабон/.test(nm)) it.img = "img/cinnabon.webp";
+            else if (/ор[ие]о/.test(nm)) it.img = "img/oreo_cake.webp";
+            else it.img = "__NO_PHOTO__";
+          }
+        });
+      });
       setTotal(MENU.reduce(function(acc, c) { return acc + c.items.length; }, 0));
       applyCategories(MENU);
       if (typeof window.syncCartWithMenu === 'function') {
