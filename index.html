@@ -102,7 +102,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     border-top: 1px solid rgba(255,255,255,0.13); padding-top: 12px; position: relative;
   }
-  .hb-sub-price { font-size: 13px; font-weight: 800; color: #F7F2EC; }
+  .hb-sub-price { font-size: 19px; font-weight: 800; line-height: 1.15; color: #F7F2EC; }
   .hb-sub-price span { display: block; font-size: 10.5px; font-weight: 500; color: rgba(247,242,236,0.65); }
   .hb-sub-btn {
     border-radius: 12px; padding: 9px 14px; font-size: 12px; font-weight: 800;
@@ -1112,66 +1112,60 @@ footer, .footer {
     <!-- HB_SUB_CARDS_START -->
     <section class="hb-sub-sec" id="subCardsPreview">
       <div class="hb-sub-head">
-        <div class="hb-sub-eyebrow">Клубные абонементы • Скоро запуск</div>
-        <h3>Кофейные карты на месяц</h3>
-        <p>Предпросмотр форматов Bronze, Silver и Gold. Точные цены и условия появятся к старту.</p>
+        <div class="hb-sub-eyebrow">Кофейный абонемент • Скоро запуск</div>
+        <h3>Твой кофе без границ</h3>
+        <p>1 напиток в день на 31 день по именной карте + скидка 10% на второй кофе и выпечку.</p>
       </div>
       <div class="hb-sub-grid">
         <article class="hb-sub-card bronze">
           <div>
-            <div class="hb-sub-top">
-              <span class="hb-sub-tier">Bronze Pass</span>
-              <span class="hb-sub-pill">30 дней • Без молока</span>
-            </div>
-            <div class="hb-sub-title">Бронзовая карта</div>
-            <div class="hb-sub-sub">Чёрный кофе без молока на месяц</div>
+            <div class="hb-sub-top"><span class="hb-sub-tier">Bronze Pass</span><span class="hb-sub-pill">31 день • 1 в день</span></div>
+            <div class="hb-sub-title">Базовый</div>
+            <div class="hb-sub-sub">Чёрный кофе без молока</div>
             <ul class="hb-sub-list">
-              <li>Только 2 позиции: Эспрессо и Американо</li>
-              <li>Срок действия — 1 месяц</li>
-              <li>Лимит по чашкам уточняется</li>
+              <li>Эспрессо и Американо</li>
+              <li>1 напиток в день, 31 день с покупки</li>
+              <li>−10% на второй кофе и выпечку</li>
+              <li>Именная карта по номеру телефона</li>
             </ul>
           </div>
           <div class="hb-sub-foot">
-            <div class="hb-sub-price">Цена уточняется<span>абонемент на 30 дней</span></div>
-            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Бронзовая карта скоро появится в продаже')">Скоро запуск</button>
+            <div class="hb-sub-price">1 990 ₽<span>абонемент на 31 день</span></div>
+            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Абонемент «Базовый» (1 990 ₽ / 31 день) скоро появится в продаже')">Скоро запуск</button>
           </div>
         </article>
         <article class="hb-sub-card silver">
           <div>
-            <div class="hb-sub-top">
-              <span class="hb-sub-tier">Silver Pass</span>
-              <span class="hb-sub-pill">30 дней • Классика</span>
-            </div>
-            <div class="hb-sub-title">Серебряная карта</div>
-            <div class="hb-sub-sub">Классический кофе по месячной подписке</div>
+            <div class="hb-sub-top"><span class="hb-sub-tier">Silver Pass</span><span class="hb-sub-pill">31 день • 1 в день</span></div>
+            <div class="hb-sub-title">Молочный</div>
+            <div class="hb-sub-sub">Эспрессо и классика с молоком</div>
             <ul class="hb-sub-list">
-              <li>Базовые кофейные напитки меню</li>
-              <li>Срок действия — 1 месяц</li>
-              <li>Лимит и список позиций уточняются</li>
+              <li>Эспрессо, Американо, Капучино, Латте, Флет Уайт, Мокачино</li>
+              <li>1 напиток в день, 31 день с покупки</li>
+              <li>−10% на второй кофе и выпечку</li>
+              <li>Именная карта по номеру телефона</li>
             </ul>
           </div>
           <div class="hb-sub-foot">
-            <div class="hb-sub-price">Цена уточняется<span>абонемент на 30 дней</span></div>
-            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Серебряная карта скоро появится в продаже')">Скоро запуск</button>
+            <div class="hb-sub-price">3 370 ₽<span>абонемент на 31 день</span></div>
+            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Абонемент «Молочный» (3 370 ₽ / 31 день) скоро появится в продаже')">Скоро запуск</button>
           </div>
         </article>
         <article class="hb-sub-card gold">
           <div>
-            <div class="hb-sub-top">
-              <span class="hb-sub-tier">Gold Pass</span>
-              <span class="hb-sub-pill">30 дней • Всё кофейное</span>
-            </div>
-            <div class="hb-sub-title">Золотая карта</div>
-            <div class="hb-sub-sub">Полный выбор кофейного меню на месяц</div>
+            <div class="hb-sub-top"><span class="hb-sub-tier">Gold Pass</span><span class="hb-sub-pill">31 день • 1 в день</span></div>
+            <div class="hb-sub-title">Всё включено</div>
+            <div class="hb-sub-sub">Полный ассортимент напитков меню</div>
             <ul class="hb-sub-list">
-              <li>Классика, авторские и сезонные напитки</li>
-              <li>Срок действия — 1 месяц</li>
-              <li>Лимит и условия добавок уточняются</li>
+              <li>Все напитки из меню кофейни</li>
+              <li>1 напиток в день, 31 день с покупки</li>
+              <li>−10% на второй кофе и выпечку</li>
+              <li>Именная карта по номеру телефона</li>
             </ul>
           </div>
           <div class="hb-sub-foot">
-            <div class="hb-sub-price">Цена уточняется<span>абонемент на 30 дней</span></div>
-            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Золотая карта скоро появится в продаже')">Скоро запуск</button>
+            <div class="hb-sub-price">4 225 ₽<span>абонемент на 31 день</span></div>
+            <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Абонемент «Всё включено» (4 225 ₽ / 31 день) скоро появится в продаже')">Скоро запуск</button>
           </div>
         </article>
       </div>
