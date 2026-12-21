@@ -1406,6 +1406,42 @@
             "toG": "fd1aab17-8aba-4880-95e7-d3c216ac2020"
           }
         ]
+      },
+      {
+        "guid": "cc4b59f7-0b71-4377-b304-3ac460890e75",
+        "name": "Кекс творожный",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 89,
+            "disc": false,
+            "inG": "cc4b59f7-0b71-4377-b304-3ac460890e75",
+            "toG": "cc4b59f7-0b71-4377-b304-3ac460890e75"
+          }
+        ]
+      },
+      {
+        "guid": "91220bc9-6eb4-457b-85f6-064790a86f36",
+        "name": "Булочка синабон",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 89,
+            "disc": false,
+            "inG": "91220bc9-6eb4-457b-85f6-064790a86f36",
+            "toG": "91220bc9-6eb4-457b-85f6-064790a86f36"
+          }
+        ]
       }
     ]
   },
