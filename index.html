@@ -922,6 +922,36 @@ footer, .footer {
   .hb-faq details p { font-size: 12.5px; color: var(--muted); line-height: 1.45; padding: 0 13px 12px; }
   .hb-info-foot { margin-top: 14px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.4; }
 </style>
+<style id="hb-ui-polish-css">
+  #favBadge { display: none !important; }
+  #view-favs .section-title-block { margin-bottom: 14px; }
+  .p-fav {
+    width: 40px !important; height: 40px !important;
+    top: 8px !important; right: 8px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 250, 244, 0.92) !important;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(31, 23, 19, 0.14) !important;
+    box-shadow: 0 4px 14px rgba(22, 17, 14, 0.2) !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: transparent !important;
+    cursor: pointer !important;
+    transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease !important;
+  }
+  .p-fav:active { transform: scale(0.9) !important; }
+  .p-fav::before {
+    content: ""; width: 21px; height: 21px; display: block;
+    background-repeat: no-repeat; background-position: center; background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A1E17' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
+  }
+  .p-fav.active {
+    background: #FFF2F0 !important;
+    border-color: rgba(201, 48, 36, 0.34) !important;
+  }
+  .p-fav.active::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C93024' stroke='%23C93024' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
+  }
+</style>
 </head>
 <body>
 
@@ -1153,7 +1183,6 @@ footer, .footer {
 <div class="view-panel" id="view-favs">
   <div class="wrap" style="padding-top:18px;">
     <div class="section-title-block" style="margin-top:6px;">
-      <small>Любимые напитки и десерты</small>
       <h2>Ваше <em>избранное</em></h2>
     </div>
     <div id="favsMount"></div>
@@ -1210,7 +1239,7 @@ footer, .footer {
         <div class="hb-sub-eyebrow">Кофейный абонемент • Скоро запуск</div>
         <h3>Твой кофе без границ</h3>
         <p>1 напиток в день на 31 день по именной карте + скидка 10% на второй кофе и выпечку.</p>
-        <button type="button" class="hb-sub-guide-link" onclick="openSubInfo('all')">Как это работает? Подробнее →</button>
+        <button type="button" class="hb-sub-guide-link" onclick="openSubInfo('all')">Как это работает?</button>
       </div>
       <div class="hb-sub-grid">
         <article class="hb-sub-card bronze">
@@ -1224,7 +1253,6 @@ footer, .footer {
               <li>−10% на второй кофе и выпечку</li>
               <li>Именная карта по номеру телефона</li>
             </ul>
-            <button type="button" class="hb-sub-card-more" onclick="openSubInfo('bronze')">Подробнее о карте →</button>
           </div>
           <div class="hb-sub-foot">
             <div class="hb-sub-price">1 990 ₽<span>абонемент на 31 день</span></div>
@@ -1240,7 +1268,6 @@ footer, .footer {
               <li class="hb-sub-inherit">Всё то же самое, что в Bronze, плюс:</li>
               <li>Всё классическое меню (вкладка «Классика»)</li>
             </ul>
-            <button type="button" class="hb-sub-card-more" onclick="openSubInfo('silver')">Подробнее о карте →</button>
           </div>
           <div class="hb-sub-foot">
             <div class="hb-sub-price">3 370 ₽<span>абонемент на 31 день</span></div>
@@ -1257,22 +1284,12 @@ footer, .footer {
               <li>Авторские рафы и сезонные напитки</li>
               <li>Все остальные напитки из меню</li>
             </ul>
-            <button type="button" class="hb-sub-card-more" onclick="openSubInfo('gold')">Подробнее о карте →</button>
           </div>
           <div class="hb-sub-foot">
             <div class="hb-sub-price">4 225 ₽<span>абонемент на 31 день</span></div>
             <button type="button" class="hb-sub-btn" onclick="if(typeof toast==='function')toast('Абонемент «Всё включено» (4 225 ₽ / 31 день) скоро появится в продаже')">Скоро запуск</button>
           </div>
         </article>
-      </div>
-      <div class="hb-sub-trust">
-        <div class="hb-sub-trust-row">
-          <span>31 день с даты покупки</span>
-          <span>Без скрытых автосписаний</span>
-          <span>Личная карта по номеру</span>
-          <span>−10% на второй кофе и выпечку</span>
-        </div>
-        <button type="button" class="hb-sub-trust-btn" onclick="openSubInfo('all')">Почитать подробнее — честно и без мелкого шрифта</button>
       </div>
     </section>
     <!-- HB_SUB_CARDS_END -->
@@ -1320,7 +1337,6 @@ footer, .footer {
     <span>Подбор</span>
   </button>
   <button class="mnav-btn" id="mn-favs" onclick="switchView('favs')">
-    <span class="mnav-dot" id="favBadge"></span>
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
     <span>Избранное</span>
   </button>
@@ -1447,13 +1463,12 @@ footer, .footer {
     <div class="sheet-pad">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
         <div>
-          <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:var(--caramel-dark);font-weight:800;">Без мелкого шрифта • По-дружески</div>
           <h3 class="serif" style="font-size:28px;line-height:1.08;margin-top:2px;">Как работает абонемент</h3>
         </div>
         <button type="button" onclick="closeModal('modSubInfo')" style="background:var(--cream-deep);border:none;width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;color:var(--ink);flex-shrink:0;" aria-label="Закрыть">✕</button>
       </div>
 
-      <p class="hb-info-lead">Привет! Мы не хотим вручать тебе карту со словами «вот 31 кофе, разбирайся сам». Поэтому честно и просто рассказываем, как всё устроено, чтобы ты спокойно выбрал то, что подходит именно тебе — и не переживал ни за один рубль.</p>
+      <p class="hb-info-lead">1 напиток в день на 31 день по номеру телефона. Без автосписаний и скрытых условий.</p>
 
       <div class="hb-info-sec">Как всё происходит — 4 шага</div>
       <div class="hb-info-steps">
@@ -2158,7 +2173,7 @@ function renderFavs() {
     </div>`;
     return;
   }
-  mount.innerHTML = `<div class="cat-group-head" style="margin-top:8px;"><h3>Сохранённые позиции</h3><span>${items.length} поз.</span></div><div class="products-grid">` + items.map(it => {
+  mount.innerHTML = `<div class="products-grid">` + items.map(it => {
     const v0 = it.vars[0];
     const qty = getItemQtyInCart(it.guid);
     const b = it.inOnly ? `<span class="p-badge inonly">В зале</span>` : (it.tags && it.tags.includes("HIT") ? `<span class="p-badge hit">Хит</span>` : "");
@@ -3440,7 +3455,7 @@ init();
   var TITLE_TO_CAT = {
     "классика": "основное меню",
     "авторское": "авторское меню",
-    "десерты и еда": "кондитерка и съестное",
+    "десерты и еда": "Закуски",
     "чаи": "чаи"
   };
   function setTotal(n) {
@@ -3487,6 +3502,7 @@ init();
       if (!valid.length) return;
       MENU = valid;
       MENU.forEach(function(cat) {
+        if (cat && /кондитерка\s+и\s+съестное/i.test(String(cat.name || ""))) cat.name = "Закуски";
         (cat.items || []).forEach(function(it) {
           var nm = String((it && it.name) || "").toLowerCase();
           var im = String((it && it.img) || "").trim();
