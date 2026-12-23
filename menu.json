@@ -1300,24 +1300,6 @@
         ]
       },
       {
-        "guid": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
-        "name": "Рулет малина",
-        "img": "img/roll_raspberry_real.jpg",
-        "tags": [],
-        "isDrink": false,
-        "desc": "",
-        "vars": [
-          {
-            "ml": 0,
-            "lbl": "1 шт",
-            "p": 160,
-            "disc": false,
-            "inG": "02f3fac4-b64c-433a-b105-a580d6d5dac8",
-            "toG": "02f3fac4-b64c-433a-b105-a580d6d5dac8"
-          }
-        ]
-      },
-      {
         "guid": "9fb35ed4-6076-456b-8564-0cc79edb9e01",
         "name": "Тирамису домашний",
         "img": "img/tiramisu.webp",
@@ -1356,7 +1338,7 @@
       {
         "guid": "44b60ad0-4030-4b82-b43d-c1a61cbaae0a",
         "name": "Панье",
-        "img": "img/cappuccino.webp",
+        "img": "img/yt_44b60ad040304b82b43dc1a61cbaae0a.png",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1392,7 +1374,7 @@
       {
         "guid": "fd1aab17-8aba-4880-95e7-d3c216ac2020",
         "name": "Сникерс",
-        "img": "img/cappuccino.webp",
+        "img": "img/yt_fd1aab178aba488095e7d3c216ac2020.png",
         "tags": [],
         "isDrink": false,
         "desc": "",
@@ -1410,7 +1392,7 @@
       {
         "guid": "cc4b59f7-0b71-4377-b304-3ac460890e75",
         "name": "Кекс творожный",
-        "img": "img/cappuccino.webp",
+        "img": "img/yt_cc4b59f70b714377b3043ac460890e75.png",
         "tags": [],
         "isDrink": false,
         "desc": "",
