@@ -1262,10 +1262,11 @@ footer, .footer {
           <div>
             <div class="hb-sub-top"><span class="hb-sub-tier">Silver Pass</span><span class="hb-sub-pill">31 день • 1 в день</span></div>
             <div class="hb-sub-title">Молочный</div>
-            <div class="hb-sub-sub">Всё классическое меню кофейни</div>
+            <div class="hb-sub-sub">Классика с молоком, какао и шоколад</div>
             <ul class="hb-sub-list">
               <li class="hb-sub-inherit">Всё то же самое, что в Bronze, плюс:</li>
-              <li>Всё классическое меню (вкладка «Классика»)</li>
+              <li>Капучино, Латте, Флет Уайт, Мокачино</li>
+              <li>Бэбичино, Какао и Горячий шоколад</li>
             </ul>
           </div>
           <div class="hb-sub-foot">
@@ -1277,11 +1278,11 @@ footer, .footer {
           <div>
             <div class="hb-sub-top"><span class="hb-sub-tier">Gold Pass</span><span class="hb-sub-pill">31 день • 1 в день</span></div>
             <div class="hb-sub-title">Всё включено</div>
-            <div class="hb-sub-sub">Полный ассортимент напитков меню</div>
+            <div class="hb-sub-sub">Все напитки меню и любые добавки</div>
             <ul class="hb-sub-list">
               <li class="hb-sub-inherit">Всё то же самое, что в Silver, плюс:</li>
-              <li>Авторские рафы и сезонные напитки</li>
               <li>Все остальные напитки из меню</li>
+              <li>Все добавки (сиропы, альт. молоко и др.)</li>
             </ul>
           </div>
           <div class="hb-sub-foot">
@@ -1485,11 +1486,11 @@ footer, .footer {
         </div>
         <div class="hb-info-tier" id="subInfoTier-silver">
           <div class="hb-info-tier-top"><strong>Silver · Молочный</strong><span>3 370 ₽ / 31 день</span></div>
-          <p>Всё классическое меню из вкладки «Классика» (включая Эспрессо и Американо из Bronze). Окупается примерно с 14–21 чашки на классическом кофе (от Рафа 250 ₽ до Капучино 300 мл за 165 ₽) — если заходишь 4–5 раз в неделю, экономия заметная.</p>
+          <p>9 позиций: Эспрессо, Американо, Капучино, Латте, Флет Уайт, Мокачино, Бэбичино, Какао и Горячий шоколад. Окупается за 16–21 чашку (165–220 ₽).</p>
         </div>
         <div class="hb-info-tier" id="subInfoTier-gold">
           <div class="hb-info-tier-top"><strong>Gold · Всё включено</strong><span>4 225 ₽ / 31 день</span></div>
-          <p>Классика, авторские рафы и остальные напитки меню. Например, при любимом Арахисовом рафе или Эспрессо-тонике (285 ₽) карта отбивается уже на 15-й чашке.</p>
+          <p>Все напитки меню и все добавки (сиропы, альт. молоко и др.). На авторских позициях (~285 ₽) отбивается на 15-й чашке.</p>
         </div>
       </div>
 
@@ -1509,7 +1510,7 @@ footer, .footer {
         </details>
         <details>
           <summary>Сиропы, альтернативное молоко и добавки входят?</summary>
-          <p>Точный список добавок и особых позиций зафиксируем к старту продаж, чтобы не завышать цену карты для всех. Всё покажем заранее прямо здесь, без сюрпризов на кассе.</p>
+          <p>В Gold («Всё включено») входят все напитки и добавки. В Bronze и Silver добавки по кассе.</p>
         </details>
         <details>
           <summary>Что если я ошибусь с картой или что-то пойдёт не так?</summary>
@@ -3508,6 +3509,9 @@ init();
           if (!im || (im === "img/cappuccino.webp" && nm.indexOf("капучин") === -1)) {
             if (/син[ао]бон|синнабон/.test(nm)) it.img = "img/cinnabon.webp";
             else if (/ор[ие]о/.test(nm)) it.img = "img/oreo_cake.webp";
+            else if (/творож.*кекс|кекс.*творож/.test(nm)) it.img = "img/tvorozhny_keks.webp";
+            else if (/сникерс/.test(nm)) it.img = "img/snickers.webp";
+            else if (/панье/.test(nm)) it.img = "img/panier.webp";
             else it.img = "__NO_PHOTO__";
           }
         });
