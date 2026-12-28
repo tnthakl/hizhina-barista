@@ -1171,7 +1171,7 @@
           {
             "ml": 0,
             "lbl": "1 шт",
-            "p": 85,
+            "p": 99,
             "disc": false,
             "inG": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a",
             "toG": "ba3f11d3-5e23-4419-b0e3-a4d531148f9a"
@@ -1535,27 +1535,6 @@
             "disc": false,
             "inG": "c01dc7a4-467c-422b-a8a4-150691c842aa",
             "toG": "c01dc7a4-467c-422b-a8a4-150691c842aa"
-          }
-        ]
-      },
-      {
-        "guid": "b819dbe1-4208-4365-aea1-032bba9bb3bd",
-        "name": "Медовые зерновые плитки",
-        "img": "img/honey_tiles.webp",
-        "tags": [
-          "FOOD",
-          "SWEET"
-        ],
-        "isDrink": false,
-        "desc": "Натуральные медовые плитки к чаю.",
-        "vars": [
-          {
-            "ml": 0,
-            "lbl": "1 шт",
-            "p": 45,
-            "disc": false,
-            "inG": "b819dbe1-4208-4365-aea1-032bba9bb3bd",
-            "toG": "b819dbe1-4208-4365-aea1-032bba9bb3bd"
           }
         ]
       },
