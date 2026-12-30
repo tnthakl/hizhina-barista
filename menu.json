@@ -1424,6 +1424,60 @@
             "toG": "91220bc9-6eb4-457b-85f6-064790a86f36"
           }
         ]
+      },
+      {
+        "guid": "92626ac3-954f-498a-b507-181ffe7152a0",
+        "name": "Каприз смородина",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 180,
+            "disc": false,
+            "inG": "92626ac3-954f-498a-b507-181ffe7152a0",
+            "toG": "92626ac3-954f-498a-b507-181ffe7152a0"
+          }
+        ]
+      },
+      {
+        "guid": "e3510f77-238a-4937-bd1c-1a826519f4a6",
+        "name": "Трайфл",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 220,
+            "disc": false,
+            "inG": "e3510f77-238a-4937-bd1c-1a826519f4a6",
+            "toG": "e3510f77-238a-4937-bd1c-1a826519f4a6"
+          }
+        ]
+      },
+      {
+        "guid": "61631841-fbfd-4ac8-bfc5-834b6d5c2d33",
+        "name": "Пирожное «Вишня»",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 200,
+            "disc": false,
+            "inG": "61631841-fbfd-4ac8-bfc5-834b6d5c2d33",
+            "toG": "61631841-fbfd-4ac8-bfc5-834b6d5c2d33"
+          }
+        ]
       }
     ]
   },
