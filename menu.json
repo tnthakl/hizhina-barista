@@ -1318,24 +1318,6 @@
         ]
       },
       {
-        "guid": "c3f8b963-d896-43bb-9bd0-694b715a0265",
-        "name": "Торт Трюфель",
-        "img": "img/truffle_cake_real.jpg",
-        "tags": [],
-        "isDrink": false,
-        "desc": "",
-        "vars": [
-          {
-            "ml": 0,
-            "lbl": "1 шт",
-            "p": 170,
-            "disc": false,
-            "inG": "c3f8b963-d896-43bb-9bd0-694b715a0265",
-            "toG": "c3f8b963-d896-43bb-9bd0-694b715a0265"
-          }
-        ]
-      },
-      {
         "guid": "44b60ad0-4030-4b82-b43d-c1a61cbaae0a",
         "name": "Панье",
         "img": "img/yt_44b60ad040304b82b43dc1a61cbaae0a.png",
