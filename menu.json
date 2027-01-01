@@ -1460,6 +1460,24 @@
             "toG": "61631841-fbfd-4ac8-bfc5-834b6d5c2d33"
           }
         ]
+      },
+      {
+        "guid": "c14d5f0e-8f84-49f6-9189-4d7f46f2363e",
+        "name": "Чизкейк творожный",
+        "img": "img/cappuccino.webp",
+        "tags": [],
+        "isDrink": false,
+        "desc": "",
+        "vars": [
+          {
+            "ml": 0,
+            "lbl": "1 шт",
+            "p": 113,
+            "disc": false,
+            "inG": "c14d5f0e-8f84-49f6-9189-4d7f46f2363e",
+            "toG": "c14d5f0e-8f84-49f6-9189-4d7f46f2363e"
+          }
+        ]
       }
     ]
   },
